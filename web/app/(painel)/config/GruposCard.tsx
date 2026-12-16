@@ -84,7 +84,7 @@ export function GruposCard({ aoResumir }: { aoResumir: AoResumir }) {
       ) : grupos.length === 0 ? (
         <EmptyState
           title={tx("Nenhum grupo ainda")}
-          description="Conecte o WhatsApp na seção Conexão. Os grupos aparecem aqui sozinhos."
+          description={tx("Conecte o WhatsApp na seção Conexão. Os grupos aparecem aqui sozinhos.")}
         />
       ) : (
         <>

@@ -53,7 +53,7 @@ export function SincronizacaoCard({ aoResumir }: { aoResumir: AoResumir }) {
   const info = !dados ? null : ultima ? (
     <span title={instanteLongo(ultima)}>{tx("Última execução")} {haQuanto(ultima)}</span>
   ) : (
-    "Ainda não rodou"
+    tx("Ainda não rodou")
   );
 
   return (

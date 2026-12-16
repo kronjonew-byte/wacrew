@@ -95,7 +95,7 @@ export function RodapeSalvar({
           {estado !== "salvo" && estado !== "erro" && alterado && <span className="text-fg-faint">{tx("Alterações não salvas")}</span>}
         </span>
         <Button size="sm" variant={alterado ? "primary" : "subtle"} loading={estado === "salvando"} onClick={aoSalvar}>
-          {rotulo}
+          {tx(rotulo)}
         </Button>
       </div>
     </>
@@ -104,9 +104,10 @@ export function RodapeSalvar({
 
 /** Corpo de card enquanto os dados chegam: barras discretas no lugar do conteúdo. */
 export function Carregando({ linhas = 3, rotulo = "Carregando…" }: { linhas?: number; rotulo?: string }) {
+  const tx = useTx();
   return (
     <div aria-busy="true" className="flex flex-col gap-2.5 py-1">
-      <span className="sr-only">{rotulo}</span>
+      <span className="sr-only">{tx(rotulo)}</span>
       {Array.from({ length: linhas }, (_, i) => (
         <span
           // biome-ignore lint/suspicious/noArrayIndexKey: barras fixas, sem identidade

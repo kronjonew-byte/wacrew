@@ -863,4 +863,11 @@ export const PHRASES: Record<string, { id: string; en: string }> = {
   "Como você quer entrar?": { id: "Bagaimana Anda ingin masuk?", en: "How do you want to sign in?" },
   "Entre com o seu usuário e a sua senha.": { id: "Masuk dengan username dan kata sandi Anda.", en: "Sign in with your username and password." },
   "Pedido de conexão inválido.": { id: "Permintaan koneksi tidak valid.", en: "Invalid connection request." },
+  "No celular, abra o WhatsApp.": { id: "Di ponsel Anda, buka WhatsApp.", en: "On your phone, open WhatsApp." },
+  "Conectando ao WhatsApp…": { id: "Menghubungkan ke WhatsApp…", en: "Connecting to WhatsApp…" },
+  "Ligado": { id: "Aktif", en: "On" },
+  "Desligado": { id: "Nonaktif", en: "Off" },
+  "ligado": { id: "aktif", en: "on" },
+  "desligado": { id: "nonaktif", en: "off" },
+  "Salvar": { id: "Simpan", en: "Save" },
 };

@@ -59,8 +59,8 @@ export function RadarCard({ aoResumir }: { aoResumir: AoResumir }) {
   }, [dados]);
 
   useEffect(() => {
-    if (dados) aoResumir("radar", { texto: ativo ? "ligado" : "desligado", tom: ativo ? "ok" : undefined });
-  }, [aoResumir, ativo, dados]);
+    if (dados) aoResumir("radar", { texto: tx(ativo ? "ligado" : "desligado"), tom: ativo ? "ok" : undefined });
+  }, [aoResumir, ativo, dados, tx]);
 
   async function alternar(v: boolean) {
     setAtivo(v);
@@ -111,7 +111,7 @@ export function RadarCard({ aoResumir }: { aoResumir: AoResumir }) {
       )}
     </span>
   ) : (
-    "Ainda não varreu"
+    tx("Ainda não varreu")
   );
 
   return (
@@ -124,7 +124,7 @@ export function RadarCard({ aoResumir }: { aoResumir: AoResumir }) {
       acoes={
         dados ? (
           <label className="flex cursor-pointer items-center gap-2.5 text-[12.5px] font-medium text-fg-dim">
-            {ativo ? "Ligado" : "Desligado"}
+            {tx(ativo ? "Ligado" : "Desligado")}
             <Toggle checked={ativo} onChange={(v) => void alternar(v)} disabled={mudandoAtivo} aria-label={tx("Radar de sem-resposta")} />
           </label>
         ) : undefined
@@ -143,13 +143,13 @@ export function RadarCard({ aoResumir }: { aoResumir: AoResumir }) {
             {tx("Avisa no seu próprio chat do WhatsApp e marca o cliente em Clientes quando alguém fica sem resposta além do prazo. Conversas paradas antes da data de corte ficam de fora.")} </p>
           {erroAtivo && <p className="mt-2 text-[12.5px] text-danger">{tx("Não deu para mudar o radar:")} {erroAtivo}</p>}
           <div className="mt-4 grid grid-cols-3 gap-4 max-[860px]:grid-cols-1">
-            <Field label={tx("Considerar a partir de")} htmlFor="radar-corte" hint="Sem data, entram todas as conversas.">
+            <Field label={tx("Considerar a partir de")} htmlFor="radar-corte" hint={tx("Sem data, entram todas as conversas.")}>
               <Input id="radar-corte" type="date" value={campos.dataCorte} onChange={(e) => mudar("dataCorte")(e.target.value)} className="font-mono tabular-nums" />
             </Field>
-            <Field label={tx("Cobrar depois de")} htmlFor="radar-prazo" error={invalidos.prazo} hint="Sem resposta por esse tempo vira aviso.">
+            <Field label={tx("Cobrar depois de")} htmlFor="radar-prazo" error={invalidos.prazo} hint={tx("Sem resposta por esse tempo vira aviso.")}>
               <CampoMinutos id="radar-prazo" valor={campos.prazo} aoMudar={mudar("prazo")} invalido={Boolean(invalidos.prazo)} />
             </Field>
-            <Field label={tx("Silêncio entre avisos")} htmlFor="radar-cooldown" error={invalidos.cooldown} hint="Tempo mínimo entre dois avisos no seu chat.">
+            <Field label={tx("Silêncio entre avisos")} htmlFor="radar-cooldown" error={invalidos.cooldown} hint={tx("Tempo mínimo entre dois avisos no seu chat.")}>
               <CampoMinutos id="radar-cooldown" valor={campos.cooldown} aoMudar={mudar("cooldown")} invalido={Boolean(invalidos.cooldown)} />
             </Field>
           </div>

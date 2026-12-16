@@ -20,30 +20,30 @@ const ESTADOS: Record<Conn, { selo: string; curto: string; badge: "ok" | "accent
   offline: { selo: "Coletor offline", curto: "offline", badge: "neutral" },
 };
 
-function explicacao(conn: Conn, status: CollectorStatus | null): ReactNode {
+function explicacao(conn: Conn, status: CollectorStatus | null, tx: (s: string) => string): ReactNode {
   switch (conn) {
     case "open": {
       const n = status?.watchedCount ?? 0;
       return (
         <>
-          Monitorando <span className="font-mono tabular-nums text-fg">{n}</span> {n === 1 ? "grupo" : "grupos"}.
+          {tx("Monitorando")} <span className="font-mono tabular-nums text-fg">{n}</span> {tx(n === 1 ? "grupo" : "grupos")}.
         </>
       );
     }
     case "connecting":
-      return "Conectando ao WhatsApp…";
+      return tx("Conectando ao WhatsApp…");
     case "close":
-      return "A conexão caiu. Com o coletor rodando, ele tenta reconectar sozinho.";
+      return tx("A conexão caiu. Com o coletor rodando, ele tenta reconectar sozinho.");
     case "logged_out":
-      return "A sessão foi encerrada no celular. Um QR novo aparece aqui em instantes para conectar de novo.";
+      return tx("A sessão foi encerrada no celular. Um QR novo aparece aqui em instantes para conectar de novo.");
     case "unknown":
-      return "O coletor ainda não informou o estado da conexão.";
+      return tx("O coletor ainda não informou o estado da conexão.");
     case "offline":
       return (
         <>
-          O coletor não está rodando. Inicie com{" "}
-          <code className="rounded-tag bg-elevated px-1.5 py-0.5 font-mono text-[12.5px] text-fg">npm run dev</code> na raiz do
-          projeto.
+          {tx("O coletor não está rodando. Inicie com")}{" "}
+          <code className="rounded-tag bg-elevated px-1.5 py-0.5 font-mono text-[12.5px] text-fg">npm run dev</code>{" "}
+          {tx("na raiz do projeto.")}
         </>
       );
     default:
@@ -79,8 +79,8 @@ export function ConexaoCard({ aoResumir }: { aoResumir: AoResumir }) {
   const estado = ESTADOS[conn];
 
   useEffect(() => {
-    aoResumir("conexao", { texto: estado.curto, tom: estado.tom });
-  }, [aoResumir, estado]);
+    aoResumir("conexao", { texto: tx(estado.curto), tom: estado.tom });
+  }, [aoResumir, estado, tx]);
 
   return (
     <Card
@@ -91,14 +91,14 @@ export function ConexaoCard({ aoResumir }: { aoResumir: AoResumir }) {
       icone={<Icone nome="phone" />}
       acoes={
         <Badge variant={estado.badge} dot>
-          {estado.selo}
+          {tx(estado.selo)}
         </Badge>
       }
     >
       {conn === "qr" && status?.qr ? (
         <Pareamento qr={status.qr} />
       ) : (
-        <p className="text-[13.5px] leading-relaxed text-fg-dim">{explicacao(conn, status)}</p>
+        <p className="text-[13.5px] leading-relaxed text-fg-dim">{explicacao(conn, status, tx)}</p>
       )}
     </Card>
   );
@@ -137,7 +137,7 @@ function Pareamento({ qr }: { qr: string }) {
               <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-elevated font-mono text-[12px] text-fg-dim">
                 {i + 1}
               </span>
-              <span className="pt-0.5">{passo}</span>
+              <span className="pt-0.5">{tx(passo)}</span>
             </li>
           ))}
         </ol>
