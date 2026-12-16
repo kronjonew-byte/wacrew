@@ -7,6 +7,7 @@ import { IcAtividade, IcBusca, IcColunas, IcFechar, IcMais, IcOrdem, IcSetaBaixo
 import { DivisorMenu, ItemMenu, MenuSuspenso, SecaoMenu } from "./MenuSuspenso";
 import { RadarBadge } from "./RadarBadge";
 import { SyncWidget } from "./SyncWidget";
+import { useTx } from "@/app/components/I18nProvider";
 
 export type FiltrosExtras = Pick<FiltrosClientes, "segmento" | "etiqueta" | "contrato">;
 
@@ -73,6 +74,7 @@ export function BarraClientes({
   metricasAbertas: boolean;
   aoAlternarMetricas: () => void;
 }) {
+  const tx = useTx();
   const mudar = (p: Partial<FiltrosExtras>) => aoMudarFiltros({ ...filtros, ...p });
   const contrato = filtros.contrato ? CONTRATOS.find((c) => c.valor === filtros.contrato)?.rotulo ?? filtros.contrato : null;
   const rotuloOrdem = ORDENS.find((o) => o.chave === ordem.chave)?.rotulo ?? "Ordem";
@@ -81,7 +83,7 @@ export function BarraClientes({
   return (
     <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-line bg-surface px-8 py-3 max-[860px]:gap-1 max-[860px]:px-4">
       <MenuSuspenso
-        rotulo="Quais conversas mostrar"
+        rotulo={tx("Quais conversas mostrar")}
         classeGatilho={BOTAO_BORDA}
         largura="w-72"
         conteudoGatilho={
@@ -103,8 +105,7 @@ export function BarraClientes({
                 fechar();
               }}
             >
-              Todos os clientes
-            </ItemMenu>
+              {tx("Todos os clientes")} </ItemMenu>
             <ItemMenu
               tipo="radio"
               marcado={contexto === "tudo"}
@@ -114,14 +115,13 @@ export function BarraClientes({
                 fechar();
               }}
             >
-              Todas as conversas
-            </ItemMenu>
+              {tx("Todas as conversas")} </ItemMenu>
           </>
         )}
       </MenuSuspenso>
 
       <Segmentado<Segmento>
-        rotulo="Recorte"
+        rotulo={tx("Recorte")}
         className="max-[860px]:order-2 max-[860px]:my-1"
         opcoes={[
           { valor: "todos", rotulo: "Todos", num: contagem.todos },
@@ -134,7 +134,7 @@ export function BarraClientes({
       />
 
       {etiquetas.length > 0 && (
-        <div role="group" aria-label="Filtrar por etiqueta" className="flex flex-wrap items-center gap-1 max-[860px]:hidden">
+        <div role="group" aria-label={tx("Filtrar por etiqueta")} className="flex flex-wrap items-center gap-1 max-[860px]:hidden">
           {etiquetas.map((e) => {
             const ativa = filtros.etiqueta === e;
             return (
@@ -159,7 +159,7 @@ export function BarraClientes({
 
       {filtros.etiqueta && (
         <span className="hidden h-10 items-center gap-1 rounded-control border border-line-2 bg-surface-2 pl-2.5 pr-1 text-[12.5px] text-fg max-[860px]:order-2 max-[860px]:inline-flex">
-          Etiqueta: {filtros.etiqueta}
+          {tx("Etiqueta:")} {filtros.etiqueta}
           <button
             type="button"
             onClick={() => mudar({ etiqueta: null })}
@@ -173,7 +173,7 @@ export function BarraClientes({
 
       {contrato && (
         <span className="inline-flex h-7 items-center gap-1 rounded-control border border-line-2 bg-surface-2 pl-2.5 pr-1 text-[12.5px] text-fg max-[860px]:order-2 max-[860px]:h-10">
-          Contrato: {contrato}
+          {tx("Contrato:")} {contrato}
           <button
             type="button"
             onClick={() => mudar({ contrato: null })}
@@ -186,19 +186,18 @@ export function BarraClientes({
       )}
 
       <MenuSuspenso
-        rotulo="Acrescentar filtro"
+        rotulo={tx("Acrescentar filtro")}
         className="max-[860px]:order-1"
         classeGatilho={`${BOTAO} border border-dashed border-line-2 text-fg-dim hover:border-fg-mute hover:text-fg`}
         conteudoGatilho={
           <>
             <IcMais className="h-3.5 w-3.5" />
-            Filtro
-          </>
+            {tx("Filtro")} </>
         }
       >
         {(fechar) => (
           <>
-            <SecaoMenu>Contrato</SecaoMenu>
+            <SecaoMenu>{tx("Contrato")}</SecaoMenu>
             {CONTRATOS.map((c) => (
               <ItemMenu
                 key={c.valor}
@@ -215,7 +214,7 @@ export function BarraClientes({
             {etiquetas.length > 0 && (
               <>
                 <DivisorMenu />
-                <SecaoMenu>Etiqueta</SecaoMenu>
+                <SecaoMenu>{tx("Etiqueta")}</SecaoMenu>
                 {etiquetas.map((e) => (
                   <ItemMenu
                     key={e}
@@ -237,12 +236,12 @@ export function BarraClientes({
 
       <label className="relative flex items-center max-[860px]:order-3 max-[860px]:w-full">
         <IcBusca className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-fg-faint" />
-        <span className="sr-only">Buscar cliente pelo nome</span>
+        <span className="sr-only">{tx("Buscar cliente pelo nome")}</span>
         <input
           type="search"
           value={busca}
           onChange={(e) => aoBuscar(e.target.value)}
-          placeholder="Buscar cliente…"
+          placeholder={tx("Buscar cliente…")}
           className="h-7 w-44 rounded-control border border-line bg-surface pl-8 pr-2.5 text-[12.5px] text-fg placeholder:text-fg-faint focus:border-line-2 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent max-[860px]:h-10 max-[860px]:w-full max-[860px]:text-[16px]"
         />
       </label>
@@ -258,11 +257,11 @@ export function BarraClientes({
           className={cn(BOTAO_FANTASMA, "px-2 max-[860px]:w-10 max-[860px]:justify-center", metricasAbertas && "bg-elevated text-fg")}
         >
           <IcAtividade className="h-4 w-4" />
-          <span className="sr-only">Resumo de atividade</span>
+          <span className="sr-only">{tx("Resumo de atividade")}</span>
         </button>
 
         <MenuSuspenso
-          rotulo="Ordenar clientes"
+          rotulo={tx("Ordenar clientes")}
           dica={`Ordem: ${rotuloOrdem}`}
           alinhar="direita"
           classeGatilho={BOTAO_FANTASMA}
@@ -292,7 +291,7 @@ export function BarraClientes({
               {ordem.chave !== "espera" && (
                 <>
                   <DivisorMenu />
-                  <SecaoMenu>Sentido</SecaoMenu>
+                  <SecaoMenu>{tx("Sentido")}</SecaoMenu>
                   <ItemMenu
                     tipo="radio"
                     marcado={ordem.desc}
@@ -321,14 +320,14 @@ export function BarraClientes({
 
         {mostrarColunas && (
           <MenuSuspenso
-            rotulo="Colunas da tabela"
+            rotulo={tx("Colunas da tabela")}
             dica="Escolher as colunas da tabela"
             alinhar="direita"
             classeGatilho={BOTAO_FANTASMA}
             conteudoGatilho={
               <>
                 <IcColunas className="h-4 w-4" />
-                <span className="max-[1599px]:sr-only">Colunas</span>
+                <span className="max-[1599px]:sr-only">{tx("Colunas")}</span>
               </>
             }
           >
@@ -342,7 +341,7 @@ export function BarraClientes({
                 {escolha && (
                   <>
                     <DivisorMenu />
-                    <ItemMenu aoEscolher={aoRestaurarColunas}>Voltar ao padrão</ItemMenu>
+                    <ItemMenu aoEscolher={aoRestaurarColunas}>{tx("Voltar ao padrão")}</ItemMenu>
                   </>
                 )}
               </>

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, ScanShimmer, Icone } from "../ui";
+import { useTx } from "@/app/components/I18nProvider";
 
 /** Sugestões dispensadas nesta sessão (não reaparecem ao repollar). */
 const dismissedSuggestions = new Set<string>();
@@ -29,6 +30,7 @@ export function SuggestionCard({
   followup?: boolean;
   onUseDraft?: (text: string) => void;
 }) {
+  const tx = useTx();
   const [text, setText] = useState("");
   const [grounded, setGrounded] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(false);
@@ -169,14 +171,12 @@ export function SuggestionCard({
             dismiss();
           }}
         >
-          Usar texto
-        </Button>
+          {tx("Usar texto")} </Button>
         <Button variant="subtle" size="sm" disabled={loading} onClick={() => void run(true)}>
           {error ? "Tentar de novo" : "Outra versão"}
         </Button>
         <Button variant="ghost" size="sm" onClick={dismiss}>
-          Descartar
-        </Button>
+          {tx("Descartar")} </Button>
       </div>
     </div>
   );

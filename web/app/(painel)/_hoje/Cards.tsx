@@ -9,33 +9,33 @@ import type { TomSinal } from "@/lib/hoje";
 import { rotasPainel } from "@/lib/rotas-painel";
 import { LinkRodape } from "./LinkBotao";
 import { FOCO, Linha, Texto, Vazio } from "./pecas";
+import { useTx } from "@/app/components/I18nProvider";
 
 const rotas = rotasPainel("dono");
 const foto = (avatarPath: string | null) => (avatarPath ? rotas.midia(avatarPath) : null);
 
 /** Quem está esperando resposta, o mais antigo primeiro (a mesma régua da Caixa). */
 export function CardEsperando({ esperando }: { esperando: DadosHoje["esperando"] }) {
+  const tx = useTx();
   return (
     <Card
       largura="g"
       altura="padrao"
       icone={<Icone nome="inbox" />}
-      titulo="Esperando você"
+      titulo={tx("Esperando você")}
       meta="mais antigo primeiro"
       rodape={
         <>
           <span className="font-mono tabular-nums">
-            {esperando.total} no total · {esperando.acimaDe4h} há mais de 4 h
-            {esperando.paradas > 0 && ` · ${esperando.paradas} parados há mais de 7 dias`}
+            {esperando.total} {tx("no total ·")} {esperando.acimaDe4h} {tx("há mais de 4 h")} {esperando.paradas > 0 && ` · ${esperando.paradas} parados há mais de 7 dias`}
           </span>
-          <LinkRodape href="/inbox">Ver na caixa</LinkRodape>
+          <LinkRodape href="/inbox">{tx("Ver na caixa")}</LinkRodape>
         </>
       }
     >
       {esperando.linhas.length === 0 ? (
-        <Vazio titulo="Ninguém esperando resposta">
-          Quando um cliente escrever e ficar sem resposta, ele aparece aqui, o mais antigo primeiro.
-        </Vazio>
+        <Vazio titulo={tx("Ninguém esperando resposta")}>
+          {tx("Quando um cliente escrever e ficar sem resposta, ele aparece aqui, o mais antigo primeiro.")} </Vazio>
       ) : (
         esperando.linhas.map((l) => (
           <Linha key={l.slug} href={rotas.chat(l.slug)}>
@@ -46,8 +46,7 @@ export function CardEsperando({ esperando }: { esperando: DadosHoje["esperando"]
                   <span className="truncate">{l.nome}</span>
                   {l.mencao ? (
                     <Badge variant="accent" className="h-5 px-1.5 text-[11.5px]">
-                      menção
-                    </Badge>
+                      {tx("menção")} </Badge>
                   ) : (
                     l.etiqueta && <Etiqueta nome={l.etiqueta} tamanho="sm" />
                   )}
@@ -78,6 +77,7 @@ async function postarTriagem(action: "resolved" | "muted" | "ignorarSinal", slug
 
 /** Contrato, prazo e silêncio: o que pede uma decisão hoje. */
 export function CardSinais({ sinais }: { sinais: DadosHoje["sinais"] }) {
+  const tx = useTx();
   const [itens, setItens] = useState(sinais.itens);
   const [removidos, setRemovidos] = useState(0);
 
@@ -117,17 +117,17 @@ export function CardSinais({ sinais }: { sinais: DadosHoje["sinais"] }) {
       largura="p"
       altura="padrao"
       icone={<Icone nome="flag" />}
-      titulo="Sinais"
+      titulo={tx("Sinais")}
       meta={<span className="font-mono tabular-nums">{totalExibido}</span>}
       rodape={
         <>
-          <span>contrato, prazo e silêncio</span>
-          <LinkRodape href="/dashboard#sinais">Ver no painel</LinkRodape>
+          <span>{tx("contrato, prazo e silêncio")}</span>
+          <LinkRodape href="/dashboard#sinais">{tx("Ver no painel")}</LinkRodape>
         </>
       }
     >
       {itens.length === 0 ? (
-        <Vazio titulo="Nada pedindo decisão">Contratos em dia e ninguém sem resposta há mais de 24 h.</Vazio>
+        <Vazio titulo={tx("Nada pedindo decisão")}>{tx("Contratos em dia e ninguém sem resposta há mais de 24 h.")}</Vazio>
       ) : (
         itens.map((s) => (
           <Linha key={s.chave} className="gap-2">
@@ -139,7 +139,7 @@ export function CardSinais({ sinais }: { sinais: DadosHoje["sinais"] }) {
             <span className="flex shrink-0 items-center gap-0.5">
               <IconButton
                 size="sm"
-                title="Ignorar este sinal"
+                title={tx("Ignorar este sinal")}
                 aria-label={`Ignorar sinal de ${s.nome}`}
                 onClick={() => void ignorarSinal(s)}
                 className="h-7 w-7 text-fg-faint hover:text-fg"
@@ -148,7 +148,7 @@ export function CardSinais({ sinais }: { sinais: DadosHoje["sinais"] }) {
               </IconButton>
               <IconButton
                 size="sm"
-                title="Silenciar conversa (ocultar de Sinais e da Caixa)"
+                title={tx("Silenciar conversa (ocultar de Sinais e da Caixa)")}
                 aria-label={`Silenciar conversa ${s.nome}`}
                 onClick={() => void silenciarConversa(s.slug)}
                 className="h-7 w-7 text-fg-faint hover:text-fg"
@@ -165,24 +165,24 @@ export function CardSinais({ sinais }: { sinais: DadosHoje["sinais"] }) {
 
 /** Uso dos contratos com limite de mensagens: o âmbar é o que passou do plano. */
 export function CardLimites({ limites }: { limites: DadosHoje["limites"] }) {
+  const tx = useTx();
   return (
     <Card
       largura="p"
       altura="padrao"
       icone={<Icone nome="gauge" />}
-      titulo="Contratos no limite"
+      titulo={tx("Contratos no limite")}
       meta="mensagens, 30 dias"
       rodape={
         <>
-          <span>a marca é o limite do plano</span>
-          <LinkRodape href="/clientes">Ver clientes</LinkRodape>
+          <span>{tx("a marca é o limite do plano")}</span>
+          <LinkRodape href="/clientes">{tx("Ver clientes")}</LinkRodape>
         </>
       }
     >
       {limites.itens.length === 0 ? (
-        <Vazio titulo="Nenhum contrato com limite">
-          Defina o limite de mensagens no contrato do cliente para acompanhar aqui quem está perto ou acima do plano.
-        </Vazio>
+        <Vazio titulo={tx("Nenhum contrato com limite")}>
+          {tx("Defina o limite de mensagens no contrato do cliente para acompanhar aqui quem está perto ou acima do plano.")} </Vazio>
       ) : (
         <div className="space-y-4 pt-0.5">
           {limites.itens.map((l) => (

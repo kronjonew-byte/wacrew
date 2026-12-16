@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { OrcaSnapshot } from '@/lib/orca-bridge';
+import { useTx } from "@/app/components/I18nProvider";
 
 /** Saúde do snapshot como a rota devolve em `?info=1`, mais o instante em que chegou. */
 export interface OrcaStatusInfo {
@@ -71,6 +72,7 @@ function mensagemDe(data: RespostaAcao, fallbackOk: string): string {
 }
 
 export function OrcaStatusPanel({ snapshot, info, onClose, onRefresh }: OrcaStatusPanelProps) {
+  const tx = useTx();
   const tituloRef = useRef<HTMLHeadingElement>(null);
   const painelRef = useRef<HTMLDivElement>(null);
   const [agora, setAgora] = useState(() => Date.now());
@@ -209,7 +211,7 @@ export function OrcaStatusPanel({ snapshot, info, onClose, onRefresh }: OrcaStat
           <button
             type="button"
             onClick={onRefresh}
-            title="Atualizar agora"
+            title={tx("Atualizar agora")}
             className="rounded border border-line bg-surface px-2 py-0.5 text-[10px] font-semibold text-fg-dim hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             🔄
@@ -217,7 +219,7 @@ export function OrcaStatusPanel({ snapshot, info, onClose, onRefresh }: OrcaStat
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar painel do Orca"
+            aria-label={tx("Fechar painel do Orca")}
             className="rounded border border-line bg-surface px-2 py-0.5 text-[10px] font-semibold text-fg-dim hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             ✕
@@ -238,7 +240,7 @@ export function OrcaStatusPanel({ snapshot, info, onClose, onRefresh }: OrcaStat
             </dd>
           </div>
         ))}
-        <dt className="text-fg-dim">Atualizado</dt>
+        <dt className="text-fg-dim">{tx("Atualizado")}</dt>
         <dd
           className={`font-mono text-[11px] ${
             idadeTom === 'danger' ? 'text-danger' : idadeTom === 'warn' ? 'text-warn' : 'text-fg'
@@ -313,22 +315,20 @@ export function OrcaStatusPanel({ snapshot, info, onClose, onRefresh }: OrcaStat
                 </span>
                 {confirmandoRemocao === env.id ? (
                   <span className="flex shrink-0 items-center gap-1">
-                    <span className="text-[10px] text-fg-dim">Remover?</span>
+                    <span className="text-[10px] text-fg-dim">{tx("Remover?")}</span>
                     <button
                       type="button"
                       disabled={ocupado}
                       onClick={() => removerAmbiente(env.id)}
                       className="rounded border border-danger/40 bg-danger-bg px-1.5 py-0.5 text-[10px] font-semibold text-danger disabled:opacity-50"
                     >
-                      Sim
-                    </button>
+                      {tx("Sim")} </button>
                     <button
                       type="button"
                       onClick={() => setConfirmandoRemocao(null)}
                       className="rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-fg-dim hover:text-fg"
                     >
-                      Não
-                    </button>
+                      {tx("Não")} </button>
                   </span>
                 ) : (
                   <button
@@ -337,27 +337,25 @@ export function OrcaStatusPanel({ snapshot, info, onClose, onRefresh }: OrcaStat
                     onClick={() => setConfirmandoRemocao(env.id)}
                     className="shrink-0 rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-fg-dim hover:border-danger/40 hover:text-danger disabled:opacity-50"
                   >
-                    Remover
-                  </button>
+                    {tx("Remover")} </button>
                 )}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-1 text-[11px] text-fg-dim">Nenhum Orca remoto pareado.</p>
+          <p className="mt-1 text-[11px] text-fg-dim">{tx("Nenhum Orca remoto pareado.")}</p>
         )}
       </section>
 
-      <form onSubmit={parear} className="mt-3 space-y-1.5" aria-label="Parear outro Orca">
+      <form onSubmit={parear} className="mt-3 space-y-1.5" aria-label={tx("Parear outro Orca")}>
         <h3 className="text-[10px] font-bold uppercase tracking-wide text-fg-dim">
-          Parear outro Orca
-        </h3>
+          {tx("Parear outro Orca")} </h3>
         <input
           type="text"
           value={nomeAmbiente}
           onChange={(e) => setNomeAmbiente(e.target.value)}
           placeholder="Nome (opcional, ex.: notebook-trabalho)"
-          aria-label="Nome do ambiente"
+          aria-label={tx("Nome do ambiente")}
           className="h-8 w-full rounded border border-line bg-surface-2 px-2 text-[11px] text-fg placeholder:text-fg-mute focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         />
         <div className="flex gap-1.5">

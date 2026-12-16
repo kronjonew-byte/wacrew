@@ -3,6 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "./Button";
 import { cn } from "./cn";
+import { useTx } from "@/app/components/I18nProvider";
 
 /**
  * Ação que pede confirmação no próprio lugar ("Apagar…" vira "Apagar a conta de Ana?
@@ -34,6 +35,7 @@ export function BotaoConfirmar({
   disabled?: boolean;
   className?: string;
 }) {
+  const tx = useTx();
   const [pedindo, setPedindo] = useState(false);
   const [rodando, setRodando] = useState(false);
   const confirmarRef = useRef<HTMLButtonElement>(null);
@@ -88,8 +90,7 @@ export function BotaoConfirmar({
         {confirmar}
       </Button>
       <Button variant="ghost" size={size} disabled={rodando} onClick={desistir}>
-        Cancelar
-      </Button>
+        {tx("Cancelar")} </Button>
     </span>
   );
 }

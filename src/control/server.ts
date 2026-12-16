@@ -781,6 +781,48 @@ export function startControlServer(
       return;
     }
 
+    if (req.method === 'POST' && req.url === '/webhook/gowa') {
+      if (!gateway.handleWebhook) {
+        json(404, { error: 'gateway atual não suporta webhook GOWA' });
+        return;
+      }
+      const chunks: Buffer[] = [];
+      let bytes = 0;
+      let aborted = false;
+      req.on('data', (chunk: Buffer) => {
+        bytes += chunk.length;
+        if (bytes > LIMITE_JSON_BYTES) {
+          aborted = true;
+          json(413, { error: 'payload muito grande' });
+          req.destroy();
+          return;
+        }
+        chunks.push(chunk);
+      });
+      req.on('end', () => {
+        if (aborted) return;
+        const rawBody = Buffer.concat(chunks).toString('utf8');
+        let parsed: unknown = {};
+        if (rawBody.trim()) {
+          try {
+            parsed = JSON.parse(rawBody);
+          } catch {
+            json(400, { error: 'JSON inválido' });
+            return;
+          }
+        }
+        gateway
+          .handleWebhook!(parsed, req.headers, rawBody)
+          .then(() => json(200, { ok: true }))
+          .catch((err) => {
+            const msg = err instanceof Error ? err.message : 'erro';
+            const status = msg.toLowerCase().includes('signature') ? 401 : 500;
+            json(status, { error: msg });
+          });
+      });
+      return;
+    }
+
     json(404, { error: 'rota não encontrada' });
   };
 

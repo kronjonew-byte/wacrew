@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTx } from "@/app/components/I18nProvider";
 
 interface PromptInstalacao extends Event {
   prompt(): Promise<void>;
@@ -37,13 +38,14 @@ export function usePromptInstalacao(): { podeInstalar: boolean; instalar: () => 
 }
 
 export function InstallButton() {
+  const tx = useTx();
   const { podeInstalar, instalar } = usePromptInstalacao();
   if (!podeInstalar) return null;
   return (
     <button
       type="button"
       onClick={instalar}
-      title="Instalar o WACrew como aplicativo"
+      title={tx("Instalar o WACrew como aplicativo")}
       className="flex h-7 items-center gap-1.5 rounded-control border border-line-2 px-2 text-xs font-medium text-fg-dim transition-colors hover:bg-elevated hover:text-fg"
     >
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -51,7 +53,6 @@ export function InstallButton() {
         <path d="m7 10 5 5 5-5" />
         <path d="M12 15V3" />
       </svg>
-      Instalar
-    </button>
+      {tx("Instalar")} </button>
   );
 }

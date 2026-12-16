@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { ClienteEscritorio } from '@/lib/escritorio-estado';
 import { CharSprite } from './CharSprite';
+import { useTx } from "@/app/components/I18nProvider";
 
 interface QuickActionHudProps {
   cliente: ClienteEscritorio;
@@ -23,6 +24,7 @@ export function QuickActionHud({
   onOpenOrca,
   onClose,
 }: QuickActionHudProps) {
+  const tx = useTx();
   const [copiado, setCopiado] = useState(false);
 
   // Link do WhatsApp
@@ -119,7 +121,7 @@ export function QuickActionHud({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Abrir conversa de ${cliente.nome} no WhatsApp`}
-          title="Abrir no WhatsApp"
+          title={tx("Abrir no WhatsApp")}
           className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 text-[11px] font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 active:scale-[0.98] sm:text-xs"
         >
           <span aria-hidden="true">💬</span>
@@ -177,7 +179,7 @@ export function QuickActionHud({
           className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 text-[11px] font-medium text-white/85 transition-colors hover:bg-white/12 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 active:scale-[0.98] sm:text-xs"
         >
           <span aria-hidden="true">🚶</span>
-          <span className="hidden lg:inline">Ir à Mesa</span>
+          <span className="hidden lg:inline">{tx("Ir à Mesa")}</span>
         </button>
 
         {/* Abrir Agente Orca */}
@@ -203,7 +205,7 @@ export function QuickActionHud({
           className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-blue-500/45 bg-blue-500/20 px-2.5 text-[11px] font-semibold text-blue-200 transition-colors hover:bg-blue-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 active:scale-[0.98] sm:text-xs"
         >
           <span aria-hidden="true">📖</span>
-          <span>Ficha</span>
+          <span>{tx("Ficha")}</span>
         </button>
 
         {/* Fechar HUD */}

@@ -5,6 +5,7 @@ import { atributosDoCampo } from "@/lib/campo-envio";
 import { ehPonteiroGrosso } from "@/lib/ponteiro-grosso";
 import { checarSessao, useRotas } from "../RotasPainel";
 import { Button, IconButton, Icone } from "../ui";
+import { useTx } from "@/app/components/I18nProvider";
 
 /* Compositor da conversa: rascunho da IA (quando há), campo de resposta,
    anexos (imagem/vídeo/áudio/doc, também colando imagem) e envio. */
@@ -39,6 +40,7 @@ export function Composer({
   /** Botão da IA no compositor; ausente, o botão não aparece. */
   onPedirRascunho?: () => void;
 }) {
+  const tx = useTx();
   const rotas = useRotas();
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
@@ -185,12 +187,12 @@ export function Composer({
           <div className="pop-in mx-2.5 mt-2.5 inline-flex items-center gap-2 rounded-control border border-line bg-surface-2 p-1.5 pr-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={pendingImage.url} alt="" className="h-10 w-10 rounded object-cover" />
-            <span className="text-[12px] text-fg-dim">Imagem colada, sai com o texto como legenda</span>
+            <span className="text-[12px] text-fg-dim">{tx("Imagem colada, sai com o texto como legenda")}</span>
             <button
               type="button"
               onClick={clearPending}
               disabled={sending}
-              aria-label="Remover imagem"
+              aria-label={tx("Remover imagem")}
               className="grid h-6 w-6 place-items-center rounded-[6px] text-fg-faint hover:bg-elevated hover:text-danger"
             >
               <Icone nome="x" tamanho={13} />
@@ -199,11 +201,11 @@ export function Composer({
         )}
         {error && (
           <p role="alert" className="mx-3.5 mt-2.5 text-[12.5px] text-danger">
-            Não saiu: {error}
+            {tx("Não saiu:")} {error}
           </p>
         )}
         <label className="sr-only" htmlFor={`resposta-${slug}`}>
-          Mensagem para {nome}
+          {tx("Mensagem para")} {nome}
         </label>
         <textarea
           id={`resposta-${slug}`}
@@ -236,8 +238,8 @@ export function Composer({
           />
           <IconButton
             size="sm"
-            title="Anexar arquivo (o texto escrito vai como legenda)"
-            aria-label="Anexar arquivo"
+            title={tx("Anexar arquivo (o texto escrito vai como legenda)")}
+            aria-label={tx("Anexar arquivo")}
             onClick={() => fileRef.current?.click()}
             disabled={semDestino || sending}
             className="max-[860px]:h-10 max-[860px]:w-10"
@@ -247,8 +249,8 @@ export function Composer({
           {onPedirRascunho && (
             <IconButton
               size="sm"
-              title="Pedir um rascunho à IA"
-              aria-label="Pedir um rascunho à IA"
+              title={tx("Pedir um rascunho à IA")}
+              aria-label={tx("Pedir um rascunho à IA")}
               onClick={onPedirRascunho}
               className="max-[860px]:h-10 max-[860px]:w-10"
             >
@@ -256,7 +258,7 @@ export function Composer({
             </IconButton>
           )}
           <span className="flex-1" />
-          <span className="mr-2.5 text-[12px] text-fg-faint max-[860px]:hidden">Enter envia · ⇧ Enter quebra linha</span>
+          <span className="mr-2.5 text-[12px] text-fg-faint max-[860px]:hidden">{tx("Enter envia · ⇧ Enter quebra linha")}</span>
           <Button
             size="sm"
             onClick={submit}

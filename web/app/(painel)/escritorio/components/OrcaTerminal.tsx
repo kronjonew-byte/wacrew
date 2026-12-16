@@ -5,6 +5,7 @@ import { Terminal } from '@xterm/xterm';
 import '@xterm/xterm/css/xterm.css';
 import { useEffect, useRef, useState } from 'react';
 import { colunasParaTela, montarFrameXterm } from '@/lib/orca-terminal';
+import { useTx } from "@/app/components/I18nProvider";
 
 interface OrcaTerminalProps {
   terminalHandle: string;
@@ -55,6 +56,7 @@ export function OrcaTerminal({
   telaInicial,
   onAbrirNoOrca,
 }: OrcaTerminalProps) {
+  const tx = useTx();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const termRef = useRef<Terminal | null>(null);
   const fitRef = useRef<FitAddon | null>(null);
@@ -241,7 +243,7 @@ export function OrcaTerminal({
           <button
             type="button"
             onClick={() => enviarTeclas('\x03')}
-            title="Enviar Ctrl+C (interromper)"
+            title={tx("Enviar Ctrl+C (interromper)")}
             className="rounded border border-red-400/30 bg-red-500/10 px-1.5 py-0.5 text-[9px] font-semibold text-red-300 hover:bg-red-500/20"
           >
             ⏹ Ctrl+C
@@ -249,7 +251,7 @@ export function OrcaTerminal({
           <button
             type="button"
             onClick={() => enviarTeclas('\r')}
-            title="Enviar Enter"
+            title={tx("Enviar Enter")}
             className="rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold text-zinc-200 hover:bg-white/20"
           >
             ↵ Enter

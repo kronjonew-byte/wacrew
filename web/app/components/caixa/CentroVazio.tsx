@@ -1,5 +1,6 @@
 import { Kbd } from "../ui/Kbd";
 import { Icone } from "../ui";
+import { Tx } from "@/app/components/I18nProvider";
 
 /** Centro da Caixa sem conversa aberta: orienta a escolher uma na fila. */
 export function CentroVazio() {
@@ -9,24 +10,20 @@ export function CentroVazio() {
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-card border border-line bg-surface text-fg-faint [box-shadow:var(--shadow-card)]">
           <Icone nome="inbox" tamanho={22} />
         </span>
-        <h2 className="mt-4 text-[15px] font-semibold text-fg">Escolha uma conversa na fila</h2>
+        <h2 className="mt-4 text-[15px] font-semibold text-fg"><Tx>{"Escolha uma conversa na fila"}</Tx></h2>
         <p className="mt-1.5 text-[13.5px] leading-relaxed text-fg-dim">
-          Quem espera há mais tempo fica no topo. Abra uma conversa para ler, responder e ver o painel do cliente.
-        </p>
+          <Tx>{"Quem espera há mais tempo fica no topo. Abra uma conversa para ler, responder e ver o painel do cliente."}</Tx> </p>
         <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12.5px] text-fg-faint">
           <span className="inline-flex items-center gap-1.5">
             <Kbd>J</Kbd>
             <Kbd>K</Kbd>
-            andar na fila
-          </span>
+            <Tx>{"andar na fila"}</Tx> </span>
           <span className="inline-flex items-center gap-1.5">
             <Kbd>↵</Kbd>
-            abrir
-          </span>
+            <Tx>{"abrir"}</Tx> </span>
           <span className="inline-flex items-center gap-1.5">
             <Kbd>U</Kbd>
-            próxima não lida
-          </span>
+            <Tx>{"próxima não lida"}</Tx> </span>
         </p>
       </div>
     </div>

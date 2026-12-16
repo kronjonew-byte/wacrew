@@ -6,6 +6,7 @@ import { useCallback, useRef, useState } from "react";
 import { iniciais, tipoPeloSlug } from "@/lib/aparencia";
 import type { GroupSummary } from "@/lib/data";
 import { PontoDeConexao, useStatusColetor } from "./ConnectionDot";
+import { useI18n } from "./I18nProvider";
 import { MenuConta } from "./MenuConta";
 import { Notificacoes } from "./Notificacoes";
 import { useRotas } from "./RotasPainel";
@@ -17,10 +18,15 @@ const icone = (d: React.ReactNode) => (
   </svg>
 );
 
-const SECOES: Array<{ href: string; rotulo: string; ativa: (p: string) => boolean; icone: React.ReactNode }> = [
+const SECOES: Array<{
+  href: string;
+  key: "today" | "inbox" | "clients" | "office" | "calendar" | "dashboard";
+  ativa: (p: string) => boolean;
+  icone: React.ReactNode;
+}> = [
   {
     href: "/",
-    rotulo: "Hoje",
+    key: "today",
     ativa: (p) => p === "/",
     icone: icone(
       <>
@@ -31,7 +37,7 @@ const SECOES: Array<{ href: string; rotulo: string; ativa: (p: string) => boolea
   },
   {
     href: "/inbox",
-    rotulo: "Caixa",
+    key: "inbox",
     ativa: (p) => p.startsWith("/inbox") || p.startsWith("/g/"),
     icone: icone(
       <>
@@ -42,7 +48,7 @@ const SECOES: Array<{ href: string; rotulo: string; ativa: (p: string) => boolea
   },
   {
     href: "/clientes",
-    rotulo: "Clientes",
+    key: "clients",
     ativa: (p) => p.startsWith("/clientes"),
     icone: icone(
       <>
@@ -54,7 +60,7 @@ const SECOES: Array<{ href: string; rotulo: string; ativa: (p: string) => boolea
   },
   {
     href: "/escritorio",
-    rotulo: "Escritório",
+    key: "office",
     ativa: (p) => p.startsWith("/escritorio"),
     icone: icone(
       <>
@@ -65,7 +71,7 @@ const SECOES: Array<{ href: string; rotulo: string; ativa: (p: string) => boolea
   },
   {
     href: "/agenda",
-    rotulo: "Agenda",
+    key: "calendar",
     ativa: (p) => p.startsWith("/agenda"),
     icone: icone(
       <>
@@ -76,7 +82,7 @@ const SECOES: Array<{ href: string; rotulo: string; ativa: (p: string) => boolea
   },
   {
     href: "/dashboard",
-    rotulo: "Painel",
+    key: "dashboard",
     ativa: (p) => p.startsWith("/dashboard"),
     icone: icone(
       <>
@@ -100,6 +106,7 @@ const ITEM_BASE =
 export function Trilho({ groups, usuario }: { groups: GroupSummary[]; usuario: string }) {
   const pathname = usePathname();
   const rotas = useRotas();
+  const { t } = useI18n();
   const { open, pairing } = useStatusColetor();
   const estadoConexao = open ? "conectado" : pairing ? "pareando" : "desconectado";
   const [menu, setMenu] = useState<null | "trilho" | "barra">(null);
@@ -145,7 +152,7 @@ export function Trilho({ groups, usuario }: { groups: GroupSummary[]; usuario: s
             }`}
           >
             {s.icone}
-            {s.rotulo}
+            {t.nav[s.key]}
             {s.href === "/inbox" && naoLidas > 0 && (
               <span className="absolute right-[9px] top-[3px] min-w-[18px] rounded-full bg-accent px-[5px] font-mono text-[10.5px] font-medium leading-[18px] text-accent-ink shadow-[0_0_0_2px_var(--color-rail)] max-[860px]:right-[calc(50%-22px)]">
                 {naoLidas > 99 ? "99+" : naoLidas}
@@ -191,7 +198,7 @@ export function Trilho({ groups, usuario }: { groups: GroupSummary[]; usuario: s
       <button
         type="button"
         onClick={() => window.dispatchEvent(new Event("cmdk:open"))}
-        aria-label="Buscar ou ir para, atalho Command K"
+        aria-label={`${t.menu.searchOrGoTo}, Command K`}
         className={`${ITEM_BASE} w-[60px] pb-1.5 pt-2 text-fg-faint hover:bg-elevated hover:text-fg max-[860px]:hidden`}
       >
         {icone(
@@ -200,7 +207,7 @@ export function Trilho({ groups, usuario }: { groups: GroupSummary[]; usuario: s
             <path d="m21 21-4.3-4.3" />
           </>,
         )}
-        Buscar
+        {t.nav.search}
       </button>
 
       <Notificacoes groups={groups} />
@@ -241,7 +248,7 @@ export function Trilho({ groups, usuario }: { groups: GroupSummary[]; usuario: s
               <circle cx="19" cy="12" r="1" />
             </>,
           )}
-          Mais
+          {t.nav.more}
           <span data-conexao className="absolute right-[calc(50%-16px)] top-[5px]" title={`Coletor ${estadoConexao}`}>
             <PontoDeConexao open={open} pairing={pairing} />
           </span>

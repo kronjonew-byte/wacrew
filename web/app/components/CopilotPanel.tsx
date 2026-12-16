@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { comportamentoDeRolagem } from "@/lib/movimento";
 import { ehPonteiroGrosso } from "@/lib/ponteiro-grosso";
 import { Badge, Button, Input, ScanShimmer, SectionLabel, Textarea, Toggle, cn } from "./ui";
+import { useTx } from "@/app/components/I18nProvider";
 
 interface ProjectInfo {
   slug: string;
@@ -66,6 +67,7 @@ interface ProviderStatus {
 }
 
 export function CopilotPanel({ slug, onDraft }: CopilotPanelProps) {
+  const tx = useTx();
   // Opt-in: undefined = ainda carregando o estado do grupo.
   const [enabled, setEnabled] = useState<boolean | undefined>(undefined);
   const [toggling, setToggling] = useState(false);
@@ -159,9 +161,9 @@ export function CopilotPanel({ slug, onDraft }: CopilotPanelProps) {
         {/* Estado desligado: explica o que acontece ao ligar */}
         {enabled === false && (
           <p className="mt-2.5 text-[12.5px] leading-relaxed text-fg-faint">
-            Ligue para resumir a conversa e rascunhar respostas com o contexto dela.{" "}
+            {tx("Ligue para resumir a conversa e rascunhar respostas com o contexto dela.")}{" "}
             <span className="text-fg-dim">
-              Ao ligar, a conversa será enviada {destino}
+              {tx("Ao ligar, a conversa será enviada")} {destino}
               {provider?.model ? ` (${provider.model})` : ""}.
             </span>
           </p>
@@ -203,6 +205,7 @@ function CopilotChat({
   onDraft,
   provider,
 }: CopilotPanelProps & { provider: ProviderStatus | null }) {
+  const tx = useTx();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
@@ -385,11 +388,9 @@ function CopilotChat({
       {noApiKey && (
         <div className="mt-3 rounded-control bg-danger-bg px-3 py-2.5">
           <p className="text-[12px] leading-relaxed text-danger">
-            Nenhum provedor de IA configurado.{" "}
+            {tx("Nenhum provedor de IA configurado.")}{" "}
             <span>
-              Defina o provedor nas variáveis do painel (OpenRouter,
-              Anthropic ou local) para usar o copiloto.
-            </span>
+              {tx("Defina o provedor nas variáveis do painel (OpenRouter, Anthropic ou local) para usar o copiloto.")} </span>
           </p>
         </div>
       )}
@@ -406,8 +407,7 @@ function CopilotChat({
         {!hasMessages && !streaming ? (
           /* Empty state — só aparece quando sem mensagens E sem streaming */
           <p className="pt-2.5 text-[12.5px] leading-relaxed text-fg-faint">
-            Peça um resumo, um rascunho ou pergunte o que quiser sobre esta conversa.
-          </p>
+            {tx("Peça um resumo, um rascunho ou pergunte o que quiser sobre esta conversa.")} </p>
         ) : (
           messages.map((m, i) => (
             <ChatBubble
@@ -433,8 +433,7 @@ function CopilotChat({
       {showDraftToComposer && (
         <div className="flex justify-end pt-1">
           <Button variant="subtle" size="sm" onClick={() => onDraft?.(lastAssistant)}>
-            Usar no compositor
-          </Button>
+            {tx("Usar no compositor")} </Button>
         </div>
       )}
 
@@ -447,8 +446,8 @@ function CopilotChat({
             onKeyDown={onKeyDown}
             rows={2}
             disabled={noApiKey}
-            placeholder="Pergunte sobre esta conversa…"
-            aria-label="Pergunta para o copiloto"
+            placeholder={tx("Pergunte sobre esta conversa…")}
+            aria-label={tx("Pergunta para o copiloto")}
             className="text-[13px]"
           />
           <Button
@@ -457,7 +456,7 @@ function CopilotChat({
             loading={busy}
             disabled={busy || noApiKey || !input.trim()}
             onClick={onSubmit}
-            aria-label="Perguntar ao copiloto"
+            aria-label={tx("Perguntar ao copiloto")}
           >
             {busy ? null : (
               <svg
@@ -478,7 +477,7 @@ function CopilotChat({
             )}
           </Button>
         </div>
-        <p className="mt-1.5 text-[11.5px] text-fg-faint">Enter pergunta · ⇧ Enter quebra linha</p>
+        <p className="mt-1.5 text-[11.5px] text-fg-faint">{tx("Enter pergunta · ⇧ Enter quebra linha")}</p>
       </div>
     </section>
   );
@@ -562,6 +561,7 @@ function ChatBubble({
 /* ── Memória do cliente (autosave debounced, igual NotesPanel) ──────── */
 
 function MemoryCard({ slug }: { slug: string }) {
+  const tx = useTx();
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
   const [status, setStatus] = useState<SaveStatus>("idle");
@@ -660,7 +660,7 @@ function MemoryCard({ slug }: { slug: string }) {
             <path d="M3 5v14a9 3 0 0 0 18 0V5" />
             <path d="M3 12a9 3 0 0 0 18 0" />
           </svg>
-          <SectionLabel>Memória do cliente</SectionLabel>
+          <SectionLabel>{tx("Memória do cliente")}</SectionLabel>
         </div>
 
         <span className="flex items-center gap-2">
@@ -693,8 +693,8 @@ function MemoryCard({ slug }: { slug: string }) {
             value={value}
             onChange={onChange}
             rows={6}
-            placeholder="Fatos sobre o cliente que o copiloto deve lembrar: stack, tom, prazos, preferências…"
-            aria-label="Memória do cliente"
+            placeholder={tx("Fatos sobre o cliente que o copiloto deve lembrar: stack, tom, prazos, preferências…")}
+            aria-label={tx("Memória do cliente")}
             className="text-[13px]"
           />
         </div>
@@ -706,6 +706,7 @@ function MemoryCard({ slug }: { slug: string }) {
 /* ── Fonte de memória por grupo ─────────────────────────────────────── */
 
 function MemorySourcesCard({ slug }: { slug: string }) {
+  const tx = useTx();
   const [open, setOpen] = useState(false);
   const [available, setAvailable] = useState<ProjectInfo[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
@@ -823,7 +824,7 @@ function MemorySourcesCard({ slug }: { slug: string }) {
             <path d="M4 8h16" />
             <path d="M4 4h16" />
           </svg>
-          <SectionLabel>Fonte de memória</SectionLabel>
+          <SectionLabel>{tx("Fonte de memória")}</SectionLabel>
           {selected.length > 0 && (
             <Badge variant="accent">{selected.length}</Badge>
           )}
@@ -861,14 +862,13 @@ function MemorySourcesCard({ slug }: { slug: string }) {
 
           {!loading && loadError && (
             <p className="text-[12px] text-danger">
-              Não consegui carregar os projetos.{" "}
+              {tx("Não consegui carregar os projetos.")}{" "}
               <button
                 type="button"
                 onClick={load}
                 className="underline hover:no-underline"
               >
-                tentar de novo
-              </button>
+                {tx("tentar de novo")} </button>
             </p>
           )}
 
@@ -931,7 +931,7 @@ function MemorySourcesCard({ slug }: { slug: string }) {
                     type="button"
                     onClick={() => removeCustom(dir)}
                     className="shrink-0 text-fg-faint hover:text-danger transition-colors"
-                    aria-label="Remover"
+                    aria-label={tx("Remover")}
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <path d="M18 6 6 18M6 6l12 12" />
@@ -959,8 +959,7 @@ function MemorySourcesCard({ slug }: { slug: string }) {
               onClick={addCustomPath}
               disabled={!customPath.trim()}
             >
-              Adicionar
-            </Button>
+              {tx("Adicionar")} </Button>
           </div>
           <p className="-mt-1 text-[11.5px] text-fg-faint">
             Pasta de memória fora de <span className="font-mono">~/.claude/projects/</span>

@@ -6,6 +6,7 @@ import { arcosDaRosca, nivelDoCalor } from "@/lib/graficos";
 import { type Painel, partesDoTempo, type QuemRespondeu, type Rodape } from "@/lib/painel";
 import { rotasPainel } from "@/lib/rotas-painel";
 import { FOCO } from "../_hoje/pecas";
+import { Tx } from "@/app/components/I18nProvider";
 
 const rotas = rotasPainel("dono");
 const numero = new Intl.NumberFormat("pt-BR");
@@ -94,7 +95,7 @@ const COR_FAIXA = [
 ];
 
 export function FaixasResposta({ faixas, total }: { faixas: Painel["faixas"]; total: number }) {
-  if (total === 0) return <p className="pt-16 text-center text-[12.5px] text-fg-faint">Nenhuma resposta no período.</p>;
+  if (total === 0) return <p className="pt-16 text-center text-[12.5px] text-fg-faint"><Tx>{"Nenhuma resposta no período."}</Tx></p>;
   const maior = Math.max(1, ...faixas.map((f) => f.pct));
   return (
     <>
@@ -114,7 +115,7 @@ export function FaixasResposta({ faixas, total }: { faixas: Painel["faixas"]; to
           <span className="text-right font-mono text-[12.5px] font-medium tabular-nums">{f.pct}%</span>
         </div>
       ))}
-      <p className="mt-2 text-[12px] text-fg-faint">Do recebimento à primeira resposta sua, da equipe ou da IA.</p>
+      <p className="mt-2 text-[12px] text-fg-faint"><Tx>{"Do recebimento à primeira resposta sua, da equipe ou da IA."}</Tx></p>
     </>
   );
 }
@@ -201,7 +202,7 @@ export function QuemRespondeuRosca({ quem }: { quem: Painel["quem"] }) {
 // ── Clientes mais ativos ───────────────────────────────────────────────────
 
 export function MaisAtivos({ itens }: { itens: Painel["maisAtivos"] }) {
-  if (itens.length === 0) return <p className="pt-16 text-center text-[12.5px] text-fg-faint">Nenhuma mensagem de cliente no período.</p>;
+  if (itens.length === 0) return <p className="pt-16 text-center text-[12.5px] text-fg-faint"><Tx>{"Nenhuma mensagem de cliente no período."}</Tx></p>;
   const maior = Math.max(1, ...itens.map((c) => c.n));
   return (
     <ol>
@@ -245,12 +246,10 @@ function corDoNivel(nivel: number): string {
 export function EscalaCalor() {
   return (
     <span className="flex items-center gap-1 text-[11.5px] text-fg-faint">
-      menos
-      {TOM_CALOR.map((_, i) => (
+      <Tx>{"menos"}</Tx> {TOM_CALOR.map((_, i) => (
         <i key={i} aria-hidden className="inline-block h-3 w-3 rounded-[3px]" style={{ background: corDoNivel(i + 1) }} />
       ))}
-      mais
-    </span>
+      <Tx>{"mais"}</Tx> </span>
   );
 }
 

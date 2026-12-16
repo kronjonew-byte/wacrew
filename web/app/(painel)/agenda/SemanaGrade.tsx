@@ -4,6 +4,7 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react"
 import { cn } from "@/app/components/ui";
 import { blocosDaSemana, corDoTexto, hhmm, minutosBrt } from "@/lib/agenda-semana";
 import type { Evento } from "@/lib/google/evento";
+import { useTx } from "@/app/components/I18nProvider";
 
 /** Uma hora mede 52 px, como no protótipo. */
 const PX_POR_HORA = 52;
@@ -46,6 +47,7 @@ interface Props {
 
 /** Semana de segunda a domingo: abre rolada nas 7h, linha "dia todo" e a linha do agora no dia de hoje. */
 export function SemanaGrade({ dias, eventos, hoje, selecionado, aoClicarHorario, aoClicarEvento }: Props) {
+  const tx = useTx();
   const rolagem = useRef<HTMLDivElement>(null);
   // A linha do agora só nasce no navegador: o minuto do servidor e o do navegador podem diferir.
   const [agoraMin, setAgoraMin] = useState<number | null>(null);
@@ -81,14 +83,13 @@ export function SemanaGrade({ dias, eventos, hoje, selecionado, aoClicarHorario,
                 {Number(d.slice(8, 10))}
               </span>
               {DIAS_CURTOS[new Date(`${d}T00:00:00Z`).getUTCDay()]}
-              {eHoje && <span className="sr-only">, hoje</span>}
+              {eHoje && <span className="sr-only">{tx(", hoje")}</span>}
             </div>
           );
         })}
 
         <div className="sticky top-14 z-[3] flex min-h-[34px] items-center justify-end whitespace-nowrap border-b border-line bg-surface pr-2.5 text-[10.5px] text-fg-faint">
-          dia todo
-        </div>
+          {tx("dia todo")} </div>
         {dias.map((d) => (
           <div key={d} className="sticky top-14 z-[3] flex min-h-[34px] flex-col gap-1 border-b border-l border-line bg-surface p-1">
             {(diaInteiro[d] ?? []).map((ev) => {
@@ -176,7 +177,7 @@ export function SemanaGrade({ dias, eventos, hoje, selecionado, aoClicarHorario,
             {d === hoje && agoraMin !== null && (
               <div className="pointer-events-none absolute inset-x-0 z-[2] border-t border-danger" style={{ top: agoraMin * PX_POR_MIN }}>
                 <span className="absolute -left-1 -top-1 h-[7px] w-[7px] rounded-full bg-danger" />
-                <span className="sr-only">Agora, {hhmm(agoraMin)}</span>
+                <span className="sr-only">{tx("Agora,")} {hhmm(agoraMin)}</span>
               </div>
             )}
           </div>

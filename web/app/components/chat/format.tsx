@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { Tx } from "@/app/components/I18nProvider";
 
 /* Helpers de formatação do chat — compartilhados entre Timeline e Bubble. */
 
@@ -115,8 +116,7 @@ export function renderMentions(text: string, contacts: Contacts): React.ReactNod
           key={i}
           className="rounded border border-accent/25 bg-accent/15 px-1 font-medium text-accent"
         >
-          @você
-        </span>
+          <Tx>{"@você"}</Tx> </span>
       );
     }
     const name = contacts.names.get(num);

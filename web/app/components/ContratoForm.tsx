@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Contrato, EstadoContrato } from "@/lib/contratos";
 import { Field, Input, Select } from "./ui";
+import { useTx } from "@/app/components/I18nProvider";
 
 const ESTADOS: Array<{ id: EstadoContrato; rotulo: string }> = [
   { id: "sem", rotulo: "Sem contrato" },
@@ -15,6 +16,7 @@ const VAZIO: Contrato = { estado: "sem", inicio: null, fim: null, valorMensal: n
 
 /** Estado comercial do chat, salvo em /api/contratos. Campos vazios viram null. */
 export function ContratoForm({ slug, aoSalvar }: { slug: string; aoSalvar?: () => void }) {
+  const tx = useTx();
   const [c, setC] = useState<Contrato | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
@@ -62,12 +64,12 @@ export function ContratoForm({ slug, aoSalvar }: { slug: string; aoSalvar?: () =
     }
   }
 
-  if (!c) return <p className="mt-3 text-[12.5px] text-fg-faint">Carregando o contrato…</p>;
+  if (!c) return <p className="mt-3 text-[12.5px] text-fg-faint">{tx("Carregando o contrato…")}</p>;
   // Os campos seguem editáveis durante o salvamento: desabilitar tira o foco de
   // quem está digitando no campo seguinte. O aviso "salvando…" basta.
   return (
-    <section className="mt-3 space-y-3 rounded-control border border-line bg-surface p-3" aria-label="Editar contrato">
-      <Field label="Estado" htmlFor={`contrato-estado-${slug}`}>
+    <section className="mt-3 space-y-3 rounded-control border border-line bg-surface p-3" aria-label={tx("Editar contrato")}>
+      <Field label={tx("Estado")} htmlFor={`contrato-estado-${slug}`}>
         <Select
           id={`contrato-estado-${slug}`}
           value={c.estado}
@@ -81,7 +83,7 @@ export function ContratoForm({ slug, aoSalvar }: { slug: string; aoSalvar?: () =
         </Select>
       </Field>
       <div className="grid grid-cols-2 gap-2">
-        <Field label="Início" htmlFor={`contrato-inicio-${slug}`}>
+        <Field label={tx("Início")} htmlFor={`contrato-inicio-${slug}`}>
           <Input
             id={`contrato-inicio-${slug}`}
             type="date"
@@ -89,7 +91,7 @@ export function ContratoForm({ slug, aoSalvar }: { slug: string; aoSalvar?: () =
             onChange={(e) => salvar({ inicio: e.target.value || null })}
           />
         </Field>
-        <Field label="Fim" htmlFor={`contrato-fim-${slug}`}>
+        <Field label={tx("Fim")} htmlFor={`contrato-fim-${slug}`}>
           <Input
             id={`contrato-fim-${slug}`}
             type="date"
@@ -98,7 +100,7 @@ export function ContratoForm({ slug, aoSalvar }: { slug: string; aoSalvar?: () =
           />
         </Field>
       </div>
-      <Field label="Valor mensal (R$)" htmlFor={`contrato-valor-${slug}`}>
+      <Field label={tx("Valor mensal (R$)")} htmlFor={`contrato-valor-${slug}`}>
         <Input
           id={`contrato-valor-${slug}`}
           type="number"
@@ -109,7 +111,7 @@ export function ContratoForm({ slug, aoSalvar }: { slug: string; aoSalvar?: () =
           onBlur={(e) => salvar({ valorMensal: e.target.value === "" ? null : Number(e.target.value) })}
         />
       </Field>
-      <Field label="Limite de mensagens (30 dias)" htmlFor={`contrato-limite-${slug}`}>
+      <Field label={tx("Limite de mensagens (30 dias)")} htmlFor={`contrato-limite-${slug}`}>
         <Input
           id={`contrato-limite-${slug}`}
           type="number"
@@ -117,21 +119,21 @@ export function ContratoForm({ slug, aoSalvar }: { slug: string; aoSalvar?: () =
           step={1}
           className="font-mono tabular-nums"
           defaultValue={c.limiteMensagens ?? ""}
-          placeholder="sem limite"
+          placeholder={tx("sem limite")}
           onBlur={(e) => salvar({ limiteMensagens: e.target.value === "" ? null : Number(e.target.value) })}
         />
       </Field>
-      <Field label="Nota" htmlFor={`contrato-nota-${slug}`}>
+      <Field label={tx("Nota")} htmlFor={`contrato-nota-${slug}`}>
         <Input
           id={`contrato-nota-${slug}`}
           type="text"
           defaultValue={c.nota}
           onBlur={(e) => salvar({ nota: e.target.value })}
-          placeholder="Ex.: renovação anual em dezembro"
+          placeholder={tx("Ex.: renovação anual em dezembro")}
         />
       </Field>
       <p className="min-h-[1lh] text-[12px]" aria-live="polite">
-        {erro ? <span className="text-danger">{erro}</span> : salvando ? <span className="text-fg-faint">Salvando…</span> : null}
+        {erro ? <span className="text-danger">{erro}</span> : salvando ? <span className="text-fg-faint">{tx("Salvando…")}</span> : null}
       </p>
     </section>
   );

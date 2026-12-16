@@ -19,6 +19,7 @@ import {
 } from "./Blocos";
 import { DashboardView } from "./DashboardView";
 import { GraficoColunas, GraficoLinha } from "./Graficos";
+import { Tx } from "@/app/components/I18nProvider";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Painel" };
@@ -98,12 +99,11 @@ export default async function PainelPage({
             <span className="flex gap-3.5 text-[12px] text-fg-faint max-[860px]:hidden">
               <span className="inline-flex items-center gap-1.5">
                 <i aria-hidden className="inline-block w-3.5 border-t-2 border-accent" />
-                últimos {dias}
+                <Tx>{"últimos"}</Tx> {dias}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <i aria-hidden className="inline-block w-3.5 border-t-2 border-dashed border-fg-mute" />
-                {dias} antes
-              </span>
+                {dias} <Tx>{"antes"}</Tx> </span>
             </span>
           }
         >
@@ -133,7 +133,7 @@ export default async function PainelPage({
           largura="inteiro"
           icone={<Icone nome="grid-heat" />}
           titulo="Quando os clientes escrevem"
-          meta={<span className="max-[860px]:hidden">mensagens por hora, últimos {dias}</span>}
+          meta={<span className="max-[860px]:hidden"><Tx>{"mensagens por hora, últimos"}</Tx> {dias}</span>}
           acoes={<EscalaCalor />}
         >
           <MapaCalor calor={p.calor} />

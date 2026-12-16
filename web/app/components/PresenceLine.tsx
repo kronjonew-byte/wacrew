@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useState } from "react";
 import { checarSessao, useRotas } from "./RotasPainel";
+import { useTx } from "@/app/components/I18nProvider";
 
 type Status = "typing" | "recording" | "online" | "offline";
 interface Presence {
@@ -36,6 +37,7 @@ export function PresenceLine({
   fallback?: ReactNode;
   nomeDe?: (numero: string) => string | null;
 }) {
+  const tx = useTx();
   const [presence, setPresence] = useState<Presence | null>(null);
   const rotas = useRotas();
 
@@ -72,7 +74,7 @@ export function PresenceLine({
     );
   }
 
-  if (presence.status === "online") return <span>online agora</span>;
+  if (presence.status === "online") return <span>{tx("online agora")}</span>;
   if (presence.lastSeen) return <span>{lastSeenLabel(presence.lastSeen)}</span>;
   return <>{fallback}</>;
 }

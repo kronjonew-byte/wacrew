@@ -8,6 +8,7 @@ import { LinkForm } from "./LinkForm";
 import { comportamentoDeRolagem } from "@/lib/movimento";
 import { LinkLinha } from "./LinkLinha";
 import { type ChatOpcao, type DadosLinks, type Executor, FORM_VAZIO, type FormLink, type ModoAgente } from "./tipos";
+import { useTx } from "@/app/components/I18nProvider";
 
 async function carregarLinks(): Promise<DadosLinks> {
   const [l, t] = await Promise.all([
@@ -19,6 +20,7 @@ async function carregarLinks(): Promise<DadosLinks> {
 
 /** Links de projeto: lista à esquerda (com agente de triagem e executor por conversa) e o formulário à direita. */
 export function LinksView() {
+  const tx = useTx();
   const { dados, erro, recarregar, definir } = useCarregar<DadosLinks>(carregarLinks);
   const [form, setForm] = useState<FormLink>(FORM_VAZIO);
   const [editando, setEditando] = useState<string | null>(null);
@@ -111,13 +113,12 @@ export function LinksView() {
     <>
       <CabecalhoPagina
         variante="barra"
-        titulo="Links de projeto"
+        titulo={tx("Links de projeto")}
         subtitulo={<span className="max-[860px]:hidden">{subtitulo}</span>}
         acoes={
           <Button size="sm" onClick={novo}>
             <Icone nome="plus" tamanho={14} />
-            Novo link
-          </Button>
+            {tx("Novo link")} </Button>
         }
       />
       <CorpoPagina>
@@ -131,17 +132,16 @@ export function LinksView() {
             tom="erro"
             acoes={
               <Button size="sm" variant="subtle" onClick={() => void recarregar()}>
-                Tentar de novo
-              </Button>
+                {tx("Tentar de novo")} </Button>
             }
           >
-            Não deu para carregar os links. {erro}
+            {tx("Não deu para carregar os links.")} {erro}
           </Aviso>
         ) : (
           <Grade12 className="items-start">
             <Card
               largura="g"
-              titulo="Links"
+              titulo={tx("Links")}
               icone={<Icone nome="link" />}
               meta={links.length > 0 ? <span className="font-mono tabular-nums">{links.length}</span> : undefined}
               rodape={
@@ -154,10 +154,10 @@ export function LinksView() {
               }
             >
               {!dados ? (
-                <p className="py-2 text-[13px] text-fg-faint">Carregando…</p>
+                <p className="py-2 text-[13px] text-fg-faint">{tx("Carregando…")}</p>
               ) : links.length === 0 ? (
                 <EmptyState
-                  title="Nenhum link ainda"
+                  title={tx("Nenhum link ainda")}
                   description="Escolha uma conversa e o repositório do cliente no formulário ao lado."
                 />
               ) : (

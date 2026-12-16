@@ -4,6 +4,7 @@ import type { DadosHoje } from "@/lib/hoje-atual";
 import { textoEntregasAnteriores } from "@/lib/hoje";
 import { partesDoTempo } from "@/lib/painel";
 import { ValorColetor, ValorComIa } from "./Vivos";
+import { Tx } from "@/app/components/I18nProvider";
 
 /** Texto de apoio ao lado do número, na fonte de interface. */
 export function Apoio({ children }: { children: ReactNode }) {
@@ -64,8 +65,7 @@ export function Faixa({ d }: { d: DadosHoje }) {
         rotulo={
           <>
             <Icone nome="activity" className="text-fg-faint" />
-            Coletor
-          </>
+            <Tx>{"Coletor"}</Tx> </>
         }
       >
         <ValorColetor inicial={d.coletor.estado} grupos={d.coletor.grupos} />
@@ -75,8 +75,7 @@ export function Faixa({ d }: { d: DadosHoje }) {
         rotulo={
           <>
             <AnelCheio className="text-danger" />
-            Esperando você
-          </>
+            <Tx>{"Esperando você"}</Tx> </>
         }
       >
         {esperando.total}
@@ -93,8 +92,7 @@ export function Faixa({ d }: { d: DadosHoje }) {
         rotulo={
           <>
             <Icone nome="spark" className="text-id-ia" />
-            Com a IA
-          </>
+            <Tx>{"Com a IA"}</Tx> </>
         }
       >
         <ValorComIa />
@@ -104,18 +102,17 @@ export function Faixa({ d }: { d: DadosHoje }) {
         rotulo={
           <>
             <Icone nome="clock" className="text-fg-faint" />
-            Primeira resposta
-          </>
+            <Tx>{"Primeira resposta"}</Tx> </>
         }
       >
         {primeiraResposta.medianaMs === null ? (
           <>
-            —<Apoio>sem respostas hoje</Apoio>
+            —<Apoio><Tx>{"sem respostas hoje"}</Tx></Apoio>
           </>
         ) : (
           <>
             <Tempo ms={primeiraResposta.medianaMs} />
-            <Apoio>mediana hoje</Apoio>
+            <Apoio><Tx>{"mediana hoje"}</Tx></Apoio>
           </>
         )}
       </Celula>
@@ -124,7 +121,7 @@ export function Faixa({ d }: { d: DadosHoje }) {
         rotulo={
           <>
             <Icone nome="package" className="text-fg-faint" />
-            Entregas em {entregas.nomeMes}
+            <Tx>{"Entregas em"}</Tx> {entregas.nomeMes}
           </>
         }
       >

@@ -114,6 +114,25 @@ export interface WhatsAppGateway {
    * Lança se desconectado.
    */
   updateProfilePicture(path: string): Promise<void>;
+  /** JID da própria conta conectada, ou null se ainda não disponível. */
+  selfJid(): string | null;
+  /** Telefone de um contato a partir do userPart (ex.: LID -> DDI+número), ou null. */
+  phoneOfContact(userPart: string): string | null;
+  /** Timestamp (epoch ms) da última atividade conhecida para o slug, ou null. */
+  lastActivityOf(slug: string): number | null;
+  /** Busca histórico anterior a uma âncora para preencher buracos. */
+  fetchHistoryBefore(
+    jid: string,
+    ancora: { id: string; timestampMs: number; fromMe: boolean; sender: string },
+  ): Promise<boolean>;
+  /** Recarrega a lista de grupos e dispara os handlers registrados. */
+  refreshGroups(): Promise<void>;
+  /** Processa um webhook externo (usado por gateways HTTP como o GOWA). */
+  handleWebhook?(
+    payload: unknown,
+    headers?: Record<string, string | string[] | undefined>,
+    rawBody?: string,
+  ): Promise<void>;
 }
 
 /**

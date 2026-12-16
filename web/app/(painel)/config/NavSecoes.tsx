@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/app/components/I18nProvider";
 import { cn, Icone } from "@/app/components/ui";
 import { type IdSecao, type Resumo, SECOES } from "./secoes";
 
@@ -25,6 +26,12 @@ export function NavSecoes({
   resumos: Partial<Record<IdSecao, Resumo>>;
   aoIr: (id: IdSecao) => void;
 }) {
+  const { t } = useI18n();
+  const grupoLabel = (grupo: string) => {
+    if (grupo === "WhatsApp") return t.config.groups.whatsapp;
+    if (grupo === "Avisos e áudio") return t.config.groups.alertsAudio;
+    return t.config.groups.people;
+  };
   const grupos = [...new Set(SECOES.map((s) => s.grupo))];
   const clicar = (id: IdSecao) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -37,7 +44,7 @@ export function NavSecoes({
       <div className="flex flex-col gap-4 max-[1020px]:hidden">
         {grupos.map((grupo) => (
           <div key={grupo}>
-            <p className="mb-1 px-2.5 text-[12px] font-medium text-fg-faint">{grupo}</p>
+            <p className="mb-1 px-2.5 text-[12px] font-medium text-fg-faint">{grupoLabel(grupo)}</p>
             <ul className="flex flex-col gap-0.5">
               {SECOES.filter((s) => s.grupo === grupo).map((s) => {
                 const atual = s.id === ativa;
@@ -55,7 +62,7 @@ export function NavSecoes({
                     >
                       {atual && <span aria-hidden className="absolute top-2 bottom-2 left-0 w-0.5 rounded-r-full bg-accent" />}
                       <Icone nome={s.icone} className={atual ? "text-accent" : "text-fg-faint"} />
-                      <span className="min-w-0 flex-1 truncate">{s.rotulo}</span>
+                      <span className="min-w-0 flex-1 truncate">{t.config.sections[s.id]}</span>
                       {resumo && (
                         <span
                           className={cn(
@@ -91,7 +98,7 @@ export function NavSecoes({
                 atual ? "bg-ink text-on-ink" : "bg-surface text-fg-dim shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-fg",
               )}
             >
-              {s.rotulo}
+              {t.config.sections[s.id]}
             </a>
           );
         })}

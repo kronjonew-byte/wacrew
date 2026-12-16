@@ -26,6 +26,18 @@ const EnvSchema = z.object({
   /** Token do GitHub (fine-grained, issues:write nos repos dos clientes) usado pelo
    * Despacho pra aplicar label e fechar issue quando o operador responde `ok N`/`não N`. */
   AGENTE_GITHUB_TOKEN: z.string().trim().optional(),
+  /** Gateway WhatsApp: 'baileys' (default) atau 'gowa' (go-whatsapp-web-multidevice). */
+  WA_GATEWAY: z.enum(['baileys', 'gowa']).default('gowa'),
+  /** Base URL server GOWA (contoh: http://127.0.0.1:3000) saat WA_GATEWAY=gowa. */
+  GOWA_URL: z.string().trim().default('http://127.0.0.1:3000'),
+  /** Basic Auth username untuk GOWA (opsional). */
+  GOWA_USER: z.string().trim().optional(),
+  /** Basic Auth password untuk GOWA (opsional). */
+  GOWA_PASS: z.string().trim().optional(),
+  /** Device ID untuk header X-Device-Id pada GOWA multi-device (opsional). */
+  GOWA_DEVICE_ID: z.string().trim().optional(),
+  /** Secret HMAC-SHA256 untuk verifikasi webhook GOWA (opsional). */
+  GOWA_WEBHOOK_SECRET: z.string().trim().optional(),
 });
 
 type EnvBruto = z.infer<typeof EnvSchema>;

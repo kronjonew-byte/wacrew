@@ -5,6 +5,7 @@ import type { PainelCliente, Tom } from "@/lib/caixa";
 import { EditorEtiquetas } from "./Etiqueta";
 import { useRotas } from "./RotasPainel";
 import { Avatar, Badge, Etiqueta, Icone } from "./ui";
+import { useTx } from "@/app/components/I18nProvider";
 
 const VARIANTE: Record<Tom, "ok" | "neutral" | "warn" | "danger"> = { ok: "ok", neutro: "neutral", warn: "warn", danger: "danger" };
 
@@ -14,6 +15,7 @@ const VARIANTE: Record<Tom, "ok" | "neutral" | "warn" | "danger"> = { ok: "ok", 
  * com quem se está falando.
  */
 export function ContextoCard({ dados, onEtiquetas }: { dados: PainelCliente; onEtiquetas?: () => void }) {
+  const tx = useTx();
   const rotas = useRotas();
   const dono = dados.dono;
   const [etiquetas, setEtiquetas] = useState<string[]>(dono?.etiquetas ?? []);
@@ -40,7 +42,7 @@ export function ContextoCard({ dados, onEtiquetas }: { dados: PainelCliente; onE
             className="inline-flex h-[22px] items-center gap-1 rounded-full border border-dashed border-line-2 px-2 text-[12px] text-fg-faint transition-colors hover:border-fg-mute hover:text-fg"
           >
             <Icone nome="plus" tamanho={12} />
-            {etiquetas.length === 0 ? "Etiqueta" : <span className="sr-only">Editar etiquetas</span>}
+            {etiquetas.length === 0 ? "Etiqueta" : <span className="sr-only">{tx("Editar etiquetas")}</span>}
           </button>
           {dono.sinais.map((s) => (
             <span key={s.id} title={s.explicacao}>

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { medidaDoUso } from "@/lib/aparencia";
 import { cn } from "./cn";
+import { Tx } from "@/app/components/I18nProvider";
 
 export interface MedidorUsoProps {
   /** O que está sendo medido ("Mensagens em 30 dias") ou o nome do cliente. */
@@ -20,7 +21,7 @@ export interface MedidorUsoProps {
 /** Uso contra um limite: azul até o limite, âmbar no que passa dele e a marca do limite na trilha. */
 export function MedidorUso({ rotulo, avatar, valor, limite, rotuloAcessivel, compacto, className }: MedidorUsoProps) {
   if (limite === null || !(limite > 0)) {
-    return <span className={cn("text-[12.5px] text-fg-faint", className)}>sem limite</span>;
+    return <span className={cn("text-[12.5px] text-fg-faint", className)}><Tx>{"sem limite"}</Tx></span>;
   }
   const { cheio, excesso, marca } = medidaDoUso(valor, limite);
   const nome = rotuloAcessivel ?? (typeof rotulo === "string" ? rotulo : "Uso do contrato");
@@ -45,7 +46,7 @@ export function MedidorUso({ rotulo, avatar, valor, limite, rotuloAcessivel, com
           ))}
         {/* Com rótulo, o número vai para a direita; sozinho (célula de tabela), fica no início. */}
         <span className={cn("whitespace-nowrap font-mono tabular-nums text-fg-faint", rotulo !== undefined && "ml-auto")}>
-          <b className="font-medium text-fg">{valor}</b> de {limite}
+          <b className="font-medium text-fg">{valor}</b> <Tx>{"de"}</Tx> {limite}
         </span>
       </div>
       <div role="img" aria-label={`${nome}: ${valor} de ${limite}`} className="relative h-1.5 rounded-[3px] bg-elevated">

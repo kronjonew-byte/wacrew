@@ -11,6 +11,7 @@ import { EstadoNotas, NotesPanel, useNotas } from "../NotesPanel";
 import { comportamentoDeRolagem } from "@/lib/movimento";
 import { useRotas } from "../RotasPainel";
 import { Avatar, Button, IconButton, MedidorUso, Pares, cn, Icone } from "../ui";
+import { useTx } from "@/app/components/I18nProvider";
 
 type IdSecao = "contrato" | "pessoas" | "notas" | "copiloto" | "midia";
 
@@ -112,6 +113,7 @@ export function PainelCliente({
   /** Muda quando o compositor pede o copiloto: abre e mostra a seção. */
   pedidoCopiloto?: number;
 }) {
+  const tx = useTx();
   const dono = dados.dono;
   const ref = useRef<HTMLElement>(null);
   const [abertas, setAbertas] = useState(ABERTAS_PADRAO);
@@ -171,7 +173,7 @@ export function PainelCliente({
   return (
     <aside
       ref={ref}
-      aria-label="Painel do cliente"
+      aria-label={tx("Painel do cliente")}
       className={cn(
         "w-[328px] shrink-0 flex-col overflow-y-auto border-l border-line bg-surface-2",
         aberto ? "min-[1361px]:flex" : "min-[1361px]:hidden",
@@ -183,8 +185,8 @@ export function PainelCliente({
       {sobreposto && (
         <IconButton
           size="sm"
-          title="Fechar o painel do cliente"
-          aria-label="Fechar o painel do cliente"
+          title={tx("Fechar o painel do cliente")}
+          aria-label={tx("Fechar o painel do cliente")}
           onClick={onFechar}
           className="absolute right-3 top-3 z-[1] min-[1361px]:hidden max-[860px]:h-10 max-[860px]:w-10"
         >
@@ -195,7 +197,7 @@ export function PainelCliente({
       <ContextoCard dados={dados} onEtiquetas={onSalvo} />
 
       {dono && (
-        <Secao id="contrato" titulo="Contrato" aberta={abertas.contrato} onAlternar={alternar}>
+        <Secao id="contrato" titulo={tx("Contrato")} aberta={abertas.contrato} onAlternar={alternar}>
           <Pares
             itens={[
               {
@@ -228,9 +230,8 @@ export function PainelCliente({
                 rotulo: "Entregas",
                 valor: (
                   <>
-                    <span className="font-mono tabular-nums">{dono.entregas.d30}</span> em 30 dias,{" "}
-                    <span className="font-mono tabular-nums">{dono.entregas.total}</span> no total
-                  </>
+                    <span className="font-mono tabular-nums">{dono.entregas.d30}</span> {tx("em 30 dias,")}{" "}
+                    <span className="font-mono tabular-nums">{dono.entregas.total}</span> {tx("no total")} </>
                 ),
               },
             ]}
@@ -239,14 +240,14 @@ export function PainelCliente({
           {dono.limiteMensagens !== null ? (
             <MedidorUso
               className="mt-4"
-              rotulo="Mensagens em 30 dias"
+              rotulo={tx("Mensagens em 30 dias")}
               rotuloAcessivel="Mensagens do cliente em 30 dias"
               valor={dono.mensagensCliente30d}
               limite={dono.limiteMensagens}
             />
           ) : (
             <div className="mt-4 flex items-baseline justify-between gap-2 text-[12.5px] text-fg-dim">
-              <span className="min-w-0 truncate">Mensagens em 30 dias</span>
+              <span className="min-w-0 truncate">{tx("Mensagens em 30 dias")}</span>
               <span className="whitespace-nowrap">
                 <b className="font-mono font-medium tabular-nums text-fg">{new Intl.NumberFormat("pt-BR").format(dono.mensagensCliente30d)}</b>
                 {" · "}
@@ -264,13 +265,13 @@ export function PainelCliente({
 
       <Secao
         id="pessoas"
-        titulo="Pessoas"
+        titulo={tx("Pessoas")}
         fim={<span className="font-mono tabular-nums">{dados.pessoas.length}</span>}
         aberta={abertas.pessoas}
         onAlternar={alternar}
       >
         {pessoas.length === 0 ? (
-          <p className="text-[13px] text-fg-faint">Ninguém do outro lado escreveu ainda.</p>
+          <p className="text-[13px] text-fg-faint">{tx("Ninguém do outro lado escreveu ainda.")}</p>
         ) : (
           <ul className="flex flex-col gap-2.5">
             {pessoas.map((p) => (
@@ -281,7 +282,7 @@ export function PainelCliente({
               >
                 <Avatar nome={p.nome} tipo="dm" tamanho="xs" />
                 <span className="min-w-0 flex-1 truncate text-fg">{p.nome}</span>
-                {dono && p.papel === "team" && <span className="text-[12px] text-fg-faint">time</span>}
+                {dono && p.papel === "team" && <span className="text-[12px] text-fg-faint">{tx("time")}</span>}
                 <span className="font-mono text-[12px] tabular-nums text-fg-faint">{p.mensagens}</span>
               </li>
             ))}
@@ -289,7 +290,7 @@ export function PainelCliente({
         )}
         {outras > 0 && (
           <p className="mt-2.5 text-[12.5px] text-fg-faint">
-            e mais <span className="font-mono tabular-nums">{outras}</span> {outras === 1 ? "pessoa" : "pessoas"}
+            {tx("e mais")} <span className="font-mono tabular-nums">{outras}</span> {outras === 1 ? "pessoa" : "pessoas"}
           </p>
         )}
         {dono && (
@@ -304,16 +305,15 @@ export function PainelCliente({
                       {dono.equipe.map((u) => (
                         <span key={u.login} className="flex items-center gap-2">
                           <Avatar nome={u.nome} tipo="dm" tamanho="xs" />
-                          <span className="min-w-0 truncate">{u.nome} atende este chat</span>
+                          <span className="min-w-0 truncate">{u.nome} {tx("atende este chat")}</span>
                         </span>
                       ))}
                     </span>
                   ) : (
                     <span className="text-fg-faint">
-                      ninguém,{" "}
+                      {tx("ninguém,")}{" "}
                       <Link href="/equipe" className="text-accent hover:underline">
-                        liberar em Equipe
-                      </Link>
+                        {tx("liberar em Equipe")} </Link>
                     </span>
                   ),
               },
@@ -324,26 +324,26 @@ export function PainelCliente({
       </Secao>
 
       {dono && (
-        <Secao id="notas" titulo="Notas" fim={<EstadoNotas notas={notas} />} aberta={abertas.notas} onAlternar={alternar}>
+        <Secao id="notas" titulo={tx("Notas")} fim={<EstadoNotas notas={notas} />} aberta={abertas.notas} onAlternar={alternar}>
           <NotesPanel notas={notas} nome={dados.nome} />
         </Secao>
       )}
 
       {dono && (
-        <Secao id="copiloto" titulo="Copiloto" aberta={abertas.copiloto} onAlternar={alternar}>
+        <Secao id="copiloto" titulo={tx("Copiloto")} aberta={abertas.copiloto} onAlternar={alternar}>
           <CopilotPanel slug={dados.slug} onDraft={onDraft} />
         </Secao>
       )}
 
       <Secao
         id="midia"
-        titulo="Mídia e arquivos"
+        titulo={tx("Mídia e arquivos")}
         fim={<span className="font-mono tabular-nums">{dados.midia.total}</span>}
         aberta={abertas.midia}
         onAlternar={alternar}
       >
         {dados.midia.total === 0 ? (
-          <p className="text-[13px] text-fg-faint">Nenhuma foto, áudio ou arquivo nesta conversa.</p>
+          <p className="text-[13px] text-fg-faint">{tx("Nenhuma foto, áudio ou arquivo nesta conversa.")}</p>
         ) : (
           <>
             <div className="grid grid-cols-3 gap-1.5">
@@ -353,7 +353,7 @@ export function PainelCliente({
             </div>
             {dados.midia.total > dados.midia.recentes.length && (
               <p className="mt-2.5 text-[12.5px] text-fg-faint">
-                As <span className="font-mono tabular-nums">{dados.midia.recentes.length}</span> mais recentes de{" "}
+                {tx("As")} <span className="font-mono tabular-nums">{dados.midia.recentes.length}</span> {tx("mais recentes de")}{" "}
                 <span className="font-mono tabular-nums">{dados.midia.total}</span>.
               </p>
             )}

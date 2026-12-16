@@ -24,6 +24,7 @@ import { EventoModal } from "./EventoModal";
 import { IcAnterior, IcMais, IcPainel, IcProximo } from "./icones";
 import { PainelAgenda } from "./PainelAgenda";
 import { SemanaGrade, chaveDoEvento } from "./SemanaGrade";
+import { useTx } from "@/app/components/I18nProvider";
 
 const OCULTAS_KEY = "wac-agenda-ocultas";
 /** No celular, alvo de toque de 40 px. */
@@ -75,6 +76,7 @@ function AgendaConectada({
   aoDesconectar: () => void;
   aoAtualizar: (e: EstadoAgenda) => void;
 }) {
+  const tx = useTx();
   const [segunda, setSegunda] = useState(() => inicioDaSemana(diaBrt(Date.now())));
   const [eventos, setEventos] = useState<Evento[]>([]);
   // null até ler a escolha salva: a primeira busca já respeita as agendas desligadas.
@@ -237,18 +239,17 @@ function AgendaConectada({
         }
         acoes={
           <>
-            <IconButton size="sm" aria-label="Semana anterior" className={TOQUE_ICONE} onClick={() => irPara(somarDias(segunda, -7))}>
+            <IconButton size="sm" aria-label={tx("Semana anterior")} className={TOQUE_ICONE} onClick={() => irPara(somarDias(segunda, -7))}>
               <IcAnterior />
             </IconButton>
             <Button variant="subtle" size="sm" className={TOQUE} onClick={() => irPara(inicioDaSemana(diaBrt(Date.now())))}>
-              Hoje
-            </Button>
-            <IconButton size="sm" aria-label="Próxima semana" className={TOQUE_ICONE} onClick={() => irPara(somarDias(segunda, 7))}>
+              {tx("Hoje")} </Button>
+            <IconButton size="sm" aria-label={tx("Próxima semana")} className={TOQUE_ICONE} onClick={() => irPara(somarDias(segunda, 7))}>
               <IcProximo />
             </IconButton>
             <IconButton
               size="sm"
-              aria-label="Agendas e evento selecionado"
+              aria-label={tx("Agendas e evento selecionado")}
               aria-expanded={gaveta}
               className={`hidden max-[1180px]:grid ${TOQUE_ICONE}`}
               onClick={() => setGaveta(true)}
@@ -263,8 +264,7 @@ function AgendaConectada({
               onClick={() => principal && setRascunho(rascunhoNovo(dias.includes(hoje) ? hoje : segunda, 9 * 60, principal.id))}
             >
               <IcMais className="h-3.5 w-3.5" />
-              Evento
-            </Button>
+              {tx("Evento")} </Button>
           </>
         }
       />

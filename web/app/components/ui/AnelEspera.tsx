@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { formatarEspera, fracaoAnel, nivelEspera } from "@/lib/aparencia";
 import { cn } from "./cn";
+import { Tx } from "@/app/components/I18nProvider";
 
 const COR = { neutro: "text-fg-faint", atencao: "text-warn", urgente: "text-danger" } as const;
 const CIRCUNFERENCIA = 2 * Math.PI * 6;
@@ -37,7 +38,7 @@ export function AnelEspera({ ms, className }: { ms: number; className?: string }
           </>
         )}
       </svg>
-      <span className="sr-only">esperando há {extenso}</span>
+      <span className="sr-only"><Tx>{"esperando há"}</Tx> {extenso}</span>
       <span aria-hidden>
         {partes.map((p, i) => (
           <Fragment key={p.unidade}>

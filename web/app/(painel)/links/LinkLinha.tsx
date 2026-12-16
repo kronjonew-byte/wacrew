@@ -2,6 +2,7 @@
 
 import { Avatar, Badge, BotaoConfirmar, Button, Icone, Select } from "@/app/components/ui";
 import { type Executor, type LinkEntry, type ModoAgente, ROTULO_TIPO } from "./tipos";
+import { useTx } from "@/app/components/I18nProvider";
 
 /** Um link: conversa, repositório e GitHub; agente de triagem e executor; editar e excluir. */
 export function LinkLinha({
@@ -26,6 +27,7 @@ export function LinkLinha({
   /** Este link está aberto no formulário. */
   editando: boolean;
 }) {
+  const tx = useTx();
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-b border-line py-3 last:border-b-0">
       <div className="flex min-w-0 flex-1 basis-[280px] items-center gap-3">
@@ -34,7 +36,7 @@ export function LinkLinha({
           <div className="flex min-w-0 items-center gap-2">
             <span className="truncate text-[13.5px] font-medium text-fg">{nome}</span>
             <Badge variant={entrada.tipo === "dm" ? "info" : "neutral"}>{ROTULO_TIPO[entrada.tipo]}</Badge>
-            {editando && <Badge variant="accent">editando</Badge>}
+            {editando && <Badge variant="accent">{tx("editando")}</Badge>}
           </div>
           <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5 text-[12px] text-fg-faint">
             <span className="flex min-w-0 items-center gap-1.5" title={entrada.repoPath}>
@@ -59,7 +61,7 @@ export function LinkLinha({
           disabled={!entrada.github}
           title={entrada.github ? undefined : "Informe o repositório no GitHub para ligar o agente."}
         >
-          <option value="off">Sem agente</option>
+          <option value="off">{tx("Sem agente")}</option>
           <option value="issue">Abre issue</option>
           <option value="pr">Issue e PR</option>
         </Select>
@@ -68,11 +70,9 @@ export function LinkLinha({
           <option value="copilot">Copilot</option>
         </Select>
         <Button variant="ghost" size="sm" onClick={aoEditar}>
-          Editar
-        </Button>
+          {tx("Editar")} </Button>
         <BotaoConfirmar variante="ghost" pergunta="Excluir este link?" confirmar="Excluir" aoConfirmar={aoExcluir}>
-          Excluir…
-        </BotaoConfirmar>
+          {tx("Excluir…")} </BotaoConfirmar>
       </div>
     </li>
   );

@@ -7,6 +7,7 @@ import { useRotas } from "@/app/components/RotasPainel";
 import { AnelEspera, Avatar, Contador, Etiqueta, cn } from "@/app/components/ui";
 import type { ClienteCard } from "@/lib/clientes";
 import { IcEtiqueta, IcNota, IcSilencio, IcSincronizar } from "./icones";
+import { useTx } from "@/app/components/I18nProvider";
 
 /**
  * Cartão do cliente no Quadro: conversa, etiquetas (com o editor), nota e quanto espera.
@@ -22,6 +23,7 @@ export function CartaoCliente({
   /** Na faixa que rola para o lado o editor seria cortado: lá o cartão só mostra as etiquetas. */
   editarEtiquetas?: boolean;
 }) {
+  const tx = useTx();
   const rotas = useRotas();
   const [etiquetas, setEtiquetas] = useState<string[]>(c.etiquetas);
   const [editando, setEditando] = useState(false);
@@ -70,18 +72,16 @@ export function CartaoCliente({
       {c.desatualizado && (
         <p
           className="flex items-center gap-1.5 text-[12px] text-warn"
-          title="O WhatsApp tem atividade mais nova que a última mensagem guardada; a sincronização vai buscar."
+          title={tx("O WhatsApp tem atividade mais nova que a última mensagem guardada; a sincronização vai buscar.")}
         >
           <IcSincronizar className="h-3.5 w-3.5" />
-          Pode estar desatualizado
-        </p>
+          {tx("Pode estar desatualizado")} </p>
       )}
 
       <div className="relative mt-auto flex min-h-6 items-center gap-1.5 pt-0.5 text-[12px] text-fg-faint">
         <span className="flex min-w-0 items-center gap-1.5 overflow-hidden whitespace-nowrap">
           <span>
-            <span className="font-mono tabular-nums">{c.mensagens}</span> mensagens
-          </span>
+            <span className="font-mono tabular-nums">{c.mensagens}</span> {tx("mensagens")} </span>
           {c.atividadeLabel && (
             <>
               <span aria-hidden>·</span>
@@ -93,8 +93,7 @@ export function CartaoCliente({
               <span aria-hidden>·</span>
               <span className="inline-flex items-center gap-1">
                 <IcSilencio className="h-3 w-3" />
-                silenciado
-              </span>
+                {tx("silenciado")} </span>
             </>
           )}
         </span>

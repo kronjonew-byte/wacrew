@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { AnelEspera, Avatar, cn } from "@/app/components/ui";
 import clara from "./campainha-clara.webp";
 import escura from "./campainha-escura.webp";
+import { Tx } from "@/app/components/I18nProvider";
 
 const CARTAO =
   "vitrine-cartao absolute rounded-[12px] border border-line bg-surface p-3.5 [box-shadow:var(--float)] max-[1180px]:p-3";
@@ -51,28 +52,25 @@ export function VitrineBalcao({ className }: { className?: string }) {
             <span className="text-id-ia">
               <Faisca />
             </span>
-            <b className="font-medium text-id-ia">Rascunho da IA</b>
-            <span className="truncate text-fg-faint">na sua voz</span>
+            <b className="font-medium text-id-ia"><Tx>{"Rascunho da IA"}</Tx></b>
+            <span className="truncate text-fg-faint"><Tx>{"na sua voz"}</Tx></span>
           </div>
           <p className="mt-2 text-[13px] leading-snug text-fg">
             Dr. Paulo, achei a causa e já liberei a fila. Amanhã às 8h confirmo aqui que os lembretes saíram.
           </p>
           <div className="mt-3 flex gap-2">
-            <span className="rounded-control bg-ink px-2.5 py-1 text-[12px] font-medium text-on-ink">Usar texto</span>
+            <span className="rounded-control bg-ink px-2.5 py-1 text-[12px] font-medium text-on-ink"><Tx>{"Usar texto"}</Tx></span>
             <span className="rounded-control border border-line-2 px-2.5 py-1 text-[12px] font-medium text-fg">
-              Outra versão
-            </span>
+              <Tx>{"Outra versão"}</Tx> </span>
           </div>
         </div>
       </div>
 
       <div className="relative px-10 pb-10 max-[1180px]:px-8 max-[1180px]:pb-8 max-[860px]:hidden">
         <p className="max-w-[22ch] text-balance font-title text-[40px] font-medium leading-[1.05] tracking-[-0.02em] text-fg max-[1180px]:text-[32px]">
-          Ninguém fica esperando no seu WhatsApp.
-        </p>
+          <Tx>{"Ninguém fica esperando no seu WhatsApp."}</Tx> </p>
         <p className="mt-3 max-w-[46ch] text-[14.5px] text-fg-dim">
-          A fila por tempo de espera, a IA que escreve na sua voz e a agenda no mesmo lugar.
-        </p>
+          <Tx>{"A fila por tempo de espera, a IA que escreve na sua voz e a agenda no mesmo lugar."}</Tx> </p>
       </div>
     </aside>
   );

@@ -17,6 +17,7 @@ import type {
 } from '@/lib/orca-bridge';
 import type { PresenceView } from '@/lib/presence';
 import { CharSprite } from './CharSprite';
+import { useTx } from "@/app/components/I18nProvider";
 
 // xterm.js mexe no DOM e na janela: só no cliente.
 const OrcaTerminal = dynamic(() => import('./OrcaTerminal').then((m) => m.OrcaTerminal), {
@@ -88,6 +89,7 @@ export function PainelClienteEscritorio({
   onRefreshEstado,
   onToggleMesa,
 }: PainelClienteEscritorioProps) {
+  const tx = useTx();
   const [mensagens, setMensagens] = useState<MensagemResumo[]>([]);
   const [carregandoMsgs, setCarregandoMsgs] = useState(true);
   const [nota, setNota] = useState(notaInicial);
@@ -475,8 +477,8 @@ export function PainelClienteEscritorio({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Fechar painel lateral (Esc)"
-              title="Fechar painel (Esc)"
+              aria-label={tx("Fechar painel lateral (Esc)")}
+              title={tx("Fechar painel (Esc)")}
               className="ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-fg-dim transition-colors hover:bg-elevated hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               ✕
@@ -500,7 +502,7 @@ export function PainelClienteEscritorio({
                     ehUrgente ? 'bg-red-500' : 'bg-amber-500'
                   }`}
                 />
-                Aguardando {cliente.waitingLabel ?? ''}
+                {tx("Aguardando")} {cliente.waitingLabel ?? ''}
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded border border-ok/30 bg-ok-bg px-1.5 py-0.5 text-[10px] font-bold text-ok">
@@ -510,18 +512,15 @@ export function PainelClienteEscritorio({
             )}
             {autonomo && (
               <span className="rounded border border-accent-line bg-accent-soft px-1.5 py-0.5 text-[10px] font-bold text-info">
-                Autônomo
-              </span>
+                {tx("Autônomo")} </span>
             )}
             {presenca?.status === 'typing' && (
               <span className="inline-flex items-center gap-1 rounded border border-accent-line bg-accent-soft px-1.5 py-0.5 text-[10px] font-bold text-info">
-                Digitando…
-              </span>
+                {tx("Digitando…")} </span>
             )}
             {presenca?.status === 'recording' && (
               <span className="inline-flex items-center gap-1 rounded border border-accent-line bg-accent-soft px-1.5 py-0.5 text-[10px] font-bold text-info">
-                Gravando áudio…
-              </span>
+                {tx("Gravando áudio…")} </span>
             )}
           </div>
 
@@ -542,11 +541,10 @@ export function PainelClienteEscritorio({
             type="button"
             onClick={onWalkTo}
             className="inline-flex items-center gap-1.5 rounded-md border border-line bg-elevated px-2.5 py-1.5 text-[12px] font-semibold text-fg transition-colors hover:border-line-2"
-            title="Caminhar com seu personagem até a mesa deste projeto"
+            title={tx("Caminhar com seu personagem até a mesa deste projeto")}
           >
             <span>🚶</span>
-            Ir até a mesa
-          </button>
+            {tx("Ir até a mesa")} </button>
         )}
 
         <Link
@@ -564,10 +562,9 @@ export function PainelClienteEscritorio({
             disabled={marcandoResolvido}
             onClick={handleMarcarResolvido}
             className="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1.5 text-[11px] font-semibold text-fg hover:border-line-2 disabled:opacity-50"
-            title="Marcar conversa como resolvida até agora"
+            title={tx("Marcar conversa como resolvida até agora")}
           >
-            ✓ Resolvido
-          </button>
+            {tx("✓ Resolvido")} </button>
         )}
 
         {onToggleMesa && (
@@ -601,7 +598,7 @@ export function PainelClienteEscritorio({
       {/* Seletor de Abas: WhatsApp & CRM vs Agente Orca (Remote / Local) */}
       <div
         role="tablist"
-        aria-label="Abas do painel do cliente"
+        aria-label={tx("Abas do painel do cliente")}
         className="grid grid-cols-2 gap-1.5 border-b border-line bg-surface-2 px-4 py-2"
       >
         <button
@@ -636,8 +633,7 @@ export function PainelClienteEscritorio({
             orcaInfo.status === 'working' ? (
               <span className="inline-flex items-center gap-1 rounded border border-ok/30 bg-ok-bg px-1.5 py-0.2 text-[9px] font-bold text-ok">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                Codando
-              </span>
+                {tx("Codando")} </span>
             ) : orcaInfo.status === 'monitoring' ? (
               <span className="inline-flex items-center gap-1 rounded border border-accent-line bg-accent-soft px-1.5 py-0.2 text-[9px] font-bold text-info">
                 👁️ Plantão
@@ -648,8 +644,7 @@ export function PainelClienteEscritorio({
               </span>
             ) : (
               <span className="rounded border border-line bg-elevated px-1.5 py-0.2 text-[9px] font-medium text-fg-dim">
-                Pronto
-              </span>
+                {tx("Pronto")} </span>
             )
           ) : (
             <span className="rounded border border-line bg-elevated px-1.5 py-0.2 text-[9px] font-medium text-fg-dim">
@@ -693,8 +688,7 @@ export function PainelClienteEscritorio({
                       title="Remover o vínculo deste chat com o worktree no Orca"
                       className="mt-1 text-[10px] font-medium text-fg-dim underline-offset-2 hover:text-danger hover:underline disabled:opacity-50"
                     >
-                      Desvincular
-                    </button>
+                      {tx("Desvincular")} </button>
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1">
@@ -787,8 +781,7 @@ export function PainelClienteEscritorio({
                       </>
                     ) : (
                       <span className="font-medium text-fg-dim">
-                        Nenhum terminal de agente aberto
-                      </span>
+                        {tx("Nenhum terminal de agente aberto")} </span>
                     )}
                   </div>
 
@@ -842,7 +835,7 @@ export function PainelClienteEscritorio({
                       aria-label="Worktree do Orca para vincular"
                       className="h-8 min-w-0 flex-1 rounded border border-line bg-surface px-2 text-left text-[11px] text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
-                      <option value="">Escolher worktree…</option>
+                      <option value="">{tx("Escolher worktree…")}</option>
                       {orcaWorktrees.map((w) => (
                         <option key={w.worktreeId} value={w.folder}>
                           {w.folder} · {w.repo}
@@ -1157,7 +1150,7 @@ export function PainelClienteEscritorio({
                 }}
                 className="w-full rounded border border-line bg-elevated px-2 py-1 text-[11px] text-fg focus:outline-none"
               >
-                <option value="">Sem DM vinculada (apenas contato do grupo)</option>
+                <option value="">{tx("Sem DM vinculada (apenas contato do grupo)")}</option>
                 {dmsDisponiveis.map((dm) => (
                   <option key={dm.slug} value={dm.slug}>
                     💬 {dm.nome} ({dm.slug}) · {dm.mensagens}m
@@ -1188,7 +1181,7 @@ export function PainelClienteEscritorio({
               >
                 <div className="flex min-w-0 items-center gap-1.5">
                   <span>👥</span>
-                  <span className="truncate font-semibold">Grupo: {cliente.nome}</span>
+                  <span className="truncate font-semibold">{tx("Grupo:")} {cliente.nome}</span>
                 </div>
                 <span className="shrink-0 font-mono text-[10px] font-medium text-fg-dim">
                   {cliente.atividadeLabel ?? `${cliente.mensagens}m`}
@@ -1254,7 +1247,7 @@ export function PainelClienteEscritorio({
                           {ct.atividadeLabel ? `DM · ${ct.atividadeLabel}` : `DM · ${ct.mensagensDm}m`}
                         </span>
                       ) : (
-                        <span className="text-[10px] font-medium text-fg-dim">No grupo</span>
+                        <span className="text-[10px] font-medium text-fg-dim">{tx("No grupo")}</span>
                       )}
 
                       {temDm && ct.dmSlug && (
@@ -1298,11 +1291,10 @@ export function PainelClienteEscritorio({
                                 setConfirmandoRemover(null);
                                 setErroRemover(null);
                               }}
-                              aria-label="Cancelar remoção"
+                              aria-label={tx("Cancelar remoção")}
                               className="rounded px-1 text-[10px] text-fg-dim hover:text-fg disabled:opacity-60"
                             >
-                              Cancelar
-                            </button>
+                              {tx("Cancelar")} </button>
                           </span>
                         ) : (
                           <button
@@ -1344,8 +1336,7 @@ export function PainelClienteEscritorio({
             <span>Contrato &amp; Uso (30d)</span>
             {valorMensal != null && (
               <span className="font-mono text-[12px] font-bold text-fg">
-                {BRL.format(valorMensal)}/mês
-              </span>
+                {BRL.format(valorMensal)}{tx("/mês")} </span>
             )}
           </div>
 
@@ -1355,14 +1346,13 @@ export function PainelClienteEscritorio({
 
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-fg-dim">
             <span>
-              Total histórico: <strong className="font-mono text-fg">{cliente.mensagens}</strong>{' '}
+              {tx("Total histórico:")} <strong className="font-mono text-fg">{cliente.mensagens}</strong>{' '}
               msgs
             </span>
             <span>
-              Entregas (30d):{' '}
+              {tx("Entregas (30d):")}{' '}
               <strong className="font-mono text-fg">{cliente.entregas30d}</strong> (
-              {cliente.entregasTotal} total)
-            </span>
+              {cliente.entregasTotal} {tx("total)")} </span>
           </div>
 
           {cliente.etiquetas.length > 0 && (
@@ -1398,7 +1388,7 @@ export function PainelClienteEscritorio({
         {/* Notas rápidas do cliente */}
         <div className="rounded-lg border border-line bg-surface-2 p-3">
           <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-fg-dim">
-            <span>Nota interna (CRM)</span>
+            <span>{tx("Nota interna (CRM)")}</span>
             {nota !== notaInicial && (
               <button
                 type="button"
@@ -1414,7 +1404,7 @@ export function PainelClienteEscritorio({
             value={nota}
             onChange={(e) => setNota(e.target.value)}
             rows={2}
-            placeholder="Anotações sobre contrato, combinado ou pendência..."
+            placeholder={tx("Anotações sobre contrato, combinado ou pendência...")}
             className="mt-1.5 w-full resize-none rounded border border-line bg-surface px-2 py-1.5 text-[12px] text-fg placeholder:text-fg-faint focus:border-accent focus:outline-none"
           />
         </div>
@@ -1433,23 +1423,19 @@ export function PainelClienteEscritorio({
                 onClick={() => selecionarCanal(null)}
                 className="shrink-0 rounded border border-line bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-fg-dim hover:text-fg"
               >
-                ← Voltar ao grupo
-              </button>
+                {tx("← Voltar ao grupo")} </button>
             ) : (
               <span className="shrink-0 font-mono text-[10px] font-medium text-fg-dim">
-                Somente leitura
-              </span>
+                {tx("Somente leitura")} </span>
             )}
           </div>
 
           {carregandoMsgs ? (
             <div className="rounded-lg border border-line bg-surface-2 p-4 text-center text-[12px] font-medium text-fg-dim">
-              Carregando histórico…
-            </div>
+              {tx("Carregando histórico…")} </div>
           ) : mensagens.length === 0 ? (
             <div className="rounded-lg border border-line bg-surface-2 p-4 text-center text-[12px] font-medium text-fg-dim">
-              Nenhuma mensagem recente.
-            </div>
+              {tx("Nenhuma mensagem recente.")} </div>
           ) : (
             <div className="space-y-2">
               {mensagens.map((m) => {

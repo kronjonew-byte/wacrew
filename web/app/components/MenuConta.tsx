@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { type RefObject, useEffect, useRef } from "react";
+import { LanguageSwitcher, useI18n } from "./I18nProvider";
 import { usePromptInstalacao } from "./InstallButton";
 import { useTema } from "./ThemeToggle";
 
-const LINKS: Array<{ href: string; rotulo: string }> = [
-  { href: "/equipe", rotulo: "Equipe" },
-  { href: "/links", rotulo: "Links de projeto" },
-  { href: "/novo?modo=contato", rotulo: "Contatos" },
-  { href: "/config", rotulo: "Configurações" },
-];
+const LINKS_CONFIG = [
+  { href: "/equipe", key: "team" },
+  { href: "/links", key: "links" },
+  { href: "/novo?modo=contato", key: "contacts" },
+  { href: "/config", key: "settings" },
+] as const;
 
 const ITEM =
   "flex h-9 w-full items-center gap-2.5 rounded-[8px] px-3 text-left text-[13.5px] text-fg outline-none hover:bg-elevated focus-visible:bg-elevated focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent";
@@ -36,6 +37,7 @@ export function MenuConta({
   const ref = useRef<HTMLDivElement>(null);
   const { escuro, alternar } = useTema();
   const { podeInstalar, instalar } = usePromptInstalacao();
+  const { t } = useI18n();
 
   useEffect(() => {
     if (!aberto) return;
@@ -76,11 +78,11 @@ export function MenuConta({
     <div
       ref={ref}
       role="menu"
-      aria-label="Conta e seções"
+      aria-label={t.menu.accountAndSections}
       className={`pop-in absolute z-50 w-60 rounded-[12px] border border-line bg-surface p-1.5 [box-shadow:var(--float)] ${posicao}`}
     >
       <div className="px-3 pb-2 pt-1.5 text-[12.5px] text-fg-faint">
-        Conectado como <span className="font-medium text-fg">{usuario}</span>
+        {t.menu.signedInAs} <span className="font-medium text-fg">{usuario}</span>
       </div>
       <button
         type="button"
@@ -91,13 +93,15 @@ export function MenuConta({
           window.dispatchEvent(new Event("cmdk:open"));
         }}
       >
-        Buscar ou ir para
+        {t.menu.searchOrGoTo}
       </button>
-      {LINKS.map((l) => (
+      {LINKS_CONFIG.map((l) => (
         <Link key={l.href} href={l.href} role="menuitem" className={ITEM} onClick={onFechar}>
-          {l.rotulo}
+          {t.nav[l.key]}
         </Link>
       ))}
+      <div className="my-1 h-px bg-line" />
+      <LanguageSwitcher />
       <div className="my-1 h-px bg-line" />
       {podeInstalar && (
         <button
@@ -109,11 +113,11 @@ export function MenuConta({
             onFechar();
           }}
         >
-          Instalar app
+          {t.menu.installApp}
         </button>
       )}
       <button type="button" role="menuitem" className={ITEM} onClick={alternar}>
-        {escuro ? "Tema claro" : "Tema escuro"}
+        {escuro ? t.menu.lightTheme : t.menu.darkTheme}
       </button>
       <button
         type="button"
@@ -124,7 +128,7 @@ export function MenuConta({
           window.location.assign("/login");
         }}
       >
-        Sair
+        {t.menu.signOut}
       </button>
     </div>
   );

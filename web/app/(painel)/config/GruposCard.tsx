@@ -9,9 +9,11 @@ import type { GroupWithTags } from "@/lib/config";
 import { Chip } from "./Chip";
 import { Carregando, FalhaAoCarregar } from "./partes";
 import { ANCORA_CARD, type AoResumir } from "./secoes";
+import { useTx } from "@/app/components/I18nProvider";
 
 /** Grupos que o coletor captura: busca, filtro por tag, ligar/desligar um a um ou os visíveis de uma vez, e tags. */
 export function GruposCard({ aoResumir }: { aoResumir: AoResumir }) {
+  const tx = useTx();
   const { dados: grupos, erro, recarregar, definir } = useCarregar<GroupWithTags[]>("/api/groups");
   const [busca, setBusca] = useState("");
   const [tagsAtivas, setTagsAtivas] = useState<string[]>([]);
@@ -65,43 +67,40 @@ export function GruposCard({ aoResumir }: { aoResumir: AoResumir }) {
       id="grupos"
       largura="inteiro"
       className={ANCORA_CARD}
-      titulo="Grupos monitorados"
+      titulo={tx("Grupos monitorados")}
       icone={<Icone nome="users" />}
       meta={
         grupos && grupos.length > 0 ? (
           <span>
-            <span className="font-mono tabular-nums">{monitorados}</span> de <span className="font-mono tabular-nums">{total}</span> monitorados
-          </span>
+            <span className="font-mono tabular-nums">{monitorados}</span> {tx("de")} <span className="font-mono tabular-nums">{total}</span> {tx("monitorados")} </span>
         ) : undefined
       }
-      rodape={grupos && grupos.length > 0 ? <span>Monitorar liga a captura das mensagens do grupo. Grupo novo começa desligado.</span> : undefined}
+      rodape={grupos && grupos.length > 0 ? <span>{tx("Monitorar liga a captura das mensagens do grupo. Grupo novo começa desligado.")}</span> : undefined}
     >
       {erro ? (
         <FalhaAoCarregar erro={erro} aoTentar={() => void recarregar()} />
       ) : !grupos ? (
-        <Carregando linhas={4} rotulo="Carregando os grupos…" />
+        <Carregando linhas={4} rotulo={tx("Carregando os grupos…")} />
       ) : grupos.length === 0 ? (
         <EmptyState
-          title="Nenhum grupo ainda"
+          title={tx("Nenhum grupo ainda")}
           description="Conecte o WhatsApp na seção Conexão. Os grupos aparecem aqui sozinhos."
         />
       ) : (
         <>
           {erroAcao && (
             <Aviso tom="erro" aoFechar={() => setErroAcao(null)} className="mb-3">
-              Não deu para salvar: {erroAcao}
+              {tx("Não deu para salvar:")} {erroAcao}
             </Aviso>
           )}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-            <CampoBusca valor={busca} aoMudar={setBusca} placeholder="Buscar por nome ou tag" rotulo="Buscar grupos por nome ou tag" className="w-full max-w-[320px]" />
+            <CampoBusca valor={busca} aoMudar={setBusca} placeholder={tx("Buscar por nome ou tag")} rotulo={tx("Buscar grupos por nome ou tag")} className="w-full max-w-[320px]" />
             <label className="flex cursor-pointer items-center gap-2.5 text-[12.5px] text-fg-dim">
-              <Toggle size="sm" checked={soMonitorados} onChange={setSoMonitorados} aria-label="Mostrar só os monitorados" />
-              Só monitorados
-            </label>
+              <Toggle size="sm" checked={soMonitorados} onChange={setSoMonitorados} aria-label={tx("Mostrar só os monitorados")} />
+              {tx("Só monitorados")} </label>
             {filtrando && (
               <span className="text-[12.5px] text-fg-faint">
-                <span className="font-mono tabular-nums">{n}</span> no filtro
-              </span>
+                <span className="font-mono tabular-nums">{n}</span> {tx("no filtro")} </span>
             )}
             {n > 0 && (
               <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -140,12 +139,11 @@ export function GruposCard({ aoResumir }: { aoResumir: AoResumir }) {
 
           {n === 0 ? (
             <EmptyState
-              title="Nenhum grupo com esse filtro"
+              title={tx("Nenhum grupo com esse filtro")}
               description="Mude a busca ou desmarque as tags."
               acao={
                 <Button size="sm" variant="subtle" onClick={limparFiltros}>
-                  Limpar filtros
-                </Button>
+                  {tx("Limpar filtros")} </Button>
               }
             />
           ) : (
@@ -217,6 +215,7 @@ function TagRemovivel({ nome, aoRemover }: { nome: string; aoRemover: () => void
 
 /** "+ tag" que vira campo: Enter ou sair do campo adiciona, Esc desiste. */
 function AdicionarTag({ grupo, aoAdicionar }: { grupo: string; aoAdicionar: (tag: string) => void }) {
+  const tx = useTx();
   const [aberto, setAberto] = useState(false);
   const [texto, setTexto] = useState("");
 
@@ -256,7 +255,7 @@ function AdicionarTag({ grupo, aoAdicionar }: { grupo: string; aoAdicionar: (tag
         }
       }}
       onBlur={() => concluir(true)}
-      placeholder="nova tag"
+      placeholder={tx("nova tag")}
       aria-label={`Nova tag em ${grupo}`}
       className="focus-ring h-5 w-28 rounded-full border border-line-2 bg-surface px-2 text-[11.5px] text-fg placeholder:text-fg-faint"
     />

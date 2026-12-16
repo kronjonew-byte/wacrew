@@ -6,6 +6,7 @@ import { haQuanto } from "@/app/components/tempo";
 import { BotaoConfirmar, Card, Icone } from "@/app/components/ui";
 import { Carregando, FalhaAoCarregar } from "./partes";
 import { ANCORA_CARD, type AoResumir } from "./secoes";
+import { useTx } from "@/app/components/I18nProvider";
 
 interface Conexao {
   id: string;
@@ -17,6 +18,7 @@ interface Conexao {
 
 /** Apps de IA conectados pelo MCP remoto (ex.: conector do claude.ai), com o link para conectar outro. */
 export function AppsConectadosCard({ aoResumir }: { aoResumir: AoResumir }) {
+  const tx = useTx();
   const { dados, erro, recarregar } = useCarregar<{ url: string; conexoes: Conexao[] }>("/api/oauth/conexoes");
   const [copiado, setCopiado] = useState(false);
   const total = dados?.conexoes.length ?? 0;
@@ -32,7 +34,7 @@ export function AppsConectadosCard({ aoResumir }: { aoResumir: AoResumir }) {
   }
 
   return (
-    <Card id="apps" largura="inteiro" className={ANCORA_CARD} titulo="Apps de IA conectados" icone={<Icone nome="link" />}>
+    <Card id="apps" largura="inteiro" className={ANCORA_CARD} titulo={tx("Apps de IA conectados")} icone={<Icone nome="link" />}>
       {erro ? (
         <FalhaAoCarregar erro={erro} aoTentar={() => void recarregar()} />
       ) : !dados ? (
@@ -41,9 +43,7 @@ export function AppsConectadosCard({ aoResumir }: { aoResumir: AoResumir }) {
         <div className="space-y-4">
           <div className="text-[13.5px] leading-relaxed text-fg-dim">
             <p className="max-w-[62ch]">
-              Para usar o WACrew no claude.ai (ou em outro app com MCP remoto): Configurações, Conectores, Adicionar
-              conector personalizado, cole o endereço abaixo e autorize. Você escolhe se o app só lê ou também envia.
-            </p>
+              {tx("Para usar o WACrew no claude.ai (ou em outro app com MCP remoto): Configurações, Conectores, Adicionar conector personalizado, cole o endereço abaixo e autorize. Você escolhe se o app só lê ou também envia.")} </p>
             <div className="mt-2.5 flex max-w-[560px] items-center gap-2 rounded-lg border border-line bg-surface-2 py-1.5 pl-3 pr-1.5">
               <code className="min-w-0 flex-1 truncate font-mono text-[12.5px] text-fg">{dados.url}</code>
               <button
@@ -57,7 +57,7 @@ export function AppsConectadosCard({ aoResumir }: { aoResumir: AoResumir }) {
             </div>
           </div>
           {total === 0 ? (
-            <p className="text-[13px] text-fg-faint">Nenhum app conectado.</p>
+            <p className="text-[13px] text-fg-faint">{tx("Nenhum app conectado.")}</p>
           ) : (
             <ul className="divide-y divide-line rounded-lg border border-line">
               {dados.conexoes.map((c) => (
@@ -77,8 +77,7 @@ export function AppsConectadosCard({ aoResumir }: { aoResumir: AoResumir }) {
                       await recarregar();
                     }}
                   >
-                    Desconectar
-                  </BotaoConfirmar>
+                    {tx("Desconectar")} </BotaoConfirmar>
                 </li>
               ))}
             </ul>

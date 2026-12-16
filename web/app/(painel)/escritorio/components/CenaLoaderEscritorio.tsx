@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { CharSprite } from './CharSprite';
+import { useTx } from "@/app/components/I18nProvider";
 
 interface CenaLoaderEscritorioProps {
   progress: number;
@@ -14,6 +15,7 @@ export function CenaLoaderEscritorio({
   step,
   totalProjetos = 20,
 }: CenaLoaderEscritorioProps) {
+  const tx = useTx();
   const [frameTick, setFrameTick] = useState(0);
 
   useEffect(() => {
@@ -109,7 +111,7 @@ export function CenaLoaderEscritorio({
           className="text-center text-[15px] font-semibold tracking-wide text-white"
           style={{ fontFamily: "'FS Pixel Sans', monospace, sans-serif" }}
         >
-          Preparando o Escritório 2D{dots}
+          {tx("Preparando o Escritório 2D")}{dots}
         </h2>
         <p className="mt-1 text-center text-[12px] text-white/65">{step}</p>
 
@@ -157,8 +159,7 @@ export function CenaLoaderEscritorio({
             {progress >= 70 ? '✓' : '○'} 28 Estações
           </div>
           <div className={progress >= 95 ? 'font-medium text-emerald-300' : ''}>
-            {progress >= 95 ? '✓' : '○'} Clientes
-          </div>
+            {progress >= 95 ? '✓' : '○'} {tx("Clientes")} </div>
         </div>
       </div>
     </div>

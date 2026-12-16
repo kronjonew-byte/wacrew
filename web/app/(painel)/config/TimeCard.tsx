@@ -7,6 +7,7 @@ import { Avatar, Aviso, CampoBusca, Card, EmptyState, Icone, Segmentado, Toggle 
 import { casaBusca } from "@/lib/busca";
 import { Carregando, FalhaAoCarregar } from "./partes";
 import { ANCORA_CARD, type AoResumir } from "./secoes";
+import { useTx } from "@/app/components/I18nProvider";
 
 interface Contato {
   id: string;
@@ -19,6 +20,7 @@ const LIMITE = 200;
 
 /** Quem é da equipe nos grupos: separa a resposta de vocês do que o cliente disse nos resumos. */
 export function TimeCard({ aoResumir }: { aoResumir: AoResumir }) {
+  const tx = useTx();
   const { dados, erro, recarregar, definir } = useCarregar<Contato[]>("/api/team");
   const [busca, setBusca] = useState("");
   const [vista, setVista] = useState<"todos" | "time">("todos");
@@ -51,12 +53,12 @@ export function TimeCard({ aoResumir }: { aoResumir: AoResumir }) {
       id="time"
       largura="inteiro"
       className={ANCORA_CARD}
-      titulo="Meu time"
+      titulo={tx("Meu time")}
       icone={<Icone nome="user" />}
       acoes={
         dados && dados.length > 0 ? (
           <Segmentado
-            rotulo="Mostrar"
+            rotulo={tx("Mostrar")}
             valor={vista}
             aoMudar={setVista}
             opcoes={[
@@ -68,30 +70,28 @@ export function TimeCard({ aoResumir }: { aoResumir: AoResumir }) {
       }
       rodape={
         <>
-          <span>As contas de acesso ao painel ficam em Equipe.</span>
+          <span>{tx("As contas de acesso ao painel ficam em Equipe.")}</span>
           <Link href="/equipe" className="focus-ring ml-auto rounded-tag font-medium text-accent hover:underline">
-            Abrir Equipe
-          </Link>
+            {tx("Abrir Equipe")} </Link>
         </>
       }
     >
       {erro ? (
         <FalhaAoCarregar erro={erro} aoTentar={() => void recarregar()} />
       ) : !dados ? (
-        <Carregando linhas={4} rotulo="Carregando as pessoas…" />
+        <Carregando linhas={4} rotulo={tx("Carregando as pessoas…")} />
       ) : dados.length === 0 ? (
-        <EmptyState title="Ninguém ainda" description="Aparece aqui quem mandar mensagem nos grupos." />
+        <EmptyState title={tx("Ninguém ainda")} description="Aparece aqui quem mandar mensagem nos grupos." />
       ) : (
         <>
           <p className="max-w-[72ch] text-[13.5px] leading-relaxed text-fg-dim">
-            Marque quem é da sua equipe. Os resumos usam isso para separar o que o cliente disse do que vocês responderam.
-          </p>
+            {tx("Marque quem é da sua equipe. Os resumos usam isso para separar o que o cliente disse do que vocês responderam.")} </p>
           {erroAcao && (
             <Aviso tom="erro" aoFechar={() => setErroAcao(null)} className="mt-3">
-              Não deu para salvar: {erroAcao}
+              {tx("Não deu para salvar:")} {erroAcao}
             </Aviso>
           )}
-          <CampoBusca valor={busca} aoMudar={setBusca} placeholder="Buscar pessoa" rotulo="Buscar pessoa pelo nome" className="mt-4 w-full max-w-[320px]" />
+          <CampoBusca valor={busca} aoMudar={setBusca} placeholder={tx("Buscar pessoa")} rotulo={tx("Buscar pessoa pelo nome")} className="mt-4 w-full max-w-[320px]" />
           {mostrados.length === 0 ? (
             <p className="py-6 text-center text-[13px] text-fg-faint">
               {vista === "time" && !busca ? "Ninguém marcado ainda." : "Ninguém com esse nome."}
@@ -109,10 +109,8 @@ export function TimeCard({ aoResumir }: { aoResumir: AoResumir }) {
           )}
           {filtrados.length > LIMITE && (
             <p className="mt-2 text-[12.5px] text-fg-faint">
-              Mostrando <span className="font-mono tabular-nums">{LIMITE}</span> de{" "}
-              <span className="font-mono tabular-nums">{filtrados.length.toLocaleString("pt-BR")}</span>. Busque pelo nome para achar
-              quem falta.
-            </p>
+              {tx("Mostrando")} <span className="font-mono tabular-nums">{LIMITE}</span> {tx("de")}{" "}
+              <span className="font-mono tabular-nums">{filtrados.length.toLocaleString("pt-BR")}</span>{tx(". Busque pelo nome para achar quem falta.")} </p>
           )}
         </>
       )}

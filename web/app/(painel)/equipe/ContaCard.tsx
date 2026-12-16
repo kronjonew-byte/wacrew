@@ -6,6 +6,7 @@ import { Avatar, Badge, BotaoConfirmar, Button, CampoBusca, Card, Etiqueta, Fiel
 import { casaBusca } from "@/lib/busca";
 import { instanteLongo } from "@/lib/formatar-data";
 import type { ChatLiberavel, RodarComando, UsuarioPublico } from "./tipos";
+import { useTx } from "@/app/components/I18nProvider";
 
 function mesmoConjunto(a: string[], b: string[]): boolean {
   if (a.length !== b.length) return false;
@@ -32,6 +33,7 @@ export function ContaCard({
   aoSenhaNova: (senha: string) => void;
   aoAviso: (texto: string) => void;
 }) {
+  const tx = useTx();
   const [renomeando, setRenomeando] = useState(false);
   const [nome, setNome] = useState(conta.nome);
   const [ocupado, setOcupado] = useState<"nome" | "ativo" | "chats" | null>(null);
@@ -89,12 +91,10 @@ export function ContaCard({
           <div className="ml-auto flex shrink-0 items-center gap-2">
             {alterado && (
               <Button variant="ghost" size="sm" onClick={() => aoMudarRascunho(null)}>
-                Desfazer
-              </Button>
+                {tx("Desfazer")} </Button>
             )}
             <Button size="sm" variant={alterado ? "primary" : "subtle"} disabled={!alterado} loading={ocupado === "chats"} onClick={() => void salvarConversas()}>
-              Salvar conversas
-            </Button>
+              {tx("Salvar conversas")} </Button>
           </div>
         </>
       }
@@ -102,7 +102,7 @@ export function ContaCard({
       {renomeando ? (
         <form onSubmit={(e) => void salvarNome(e)} className="mb-4 flex flex-wrap items-end gap-2">
           <div className="min-w-[220px] flex-1">
-            <Field label="Nome" htmlFor="conta-nome">
+            <Field label={tx("Nome")} htmlFor="conta-nome">
               <Input
                 id="conta-nome"
                 // biome-ignore lint/a11y/noAutofocus: o campo só aparece depois do clique em Renomear
@@ -114,11 +114,9 @@ export function ContaCard({
             </Field>
           </div>
           <Button type="submit" loading={ocupado === "nome"} disabled={!nome.trim()}>
-            Salvar nome
-          </Button>
+            {tx("Salvar nome")} </Button>
           <Button variant="ghost" onClick={() => setRenomeando(false)}>
-            Cancelar
-          </Button>
+            {tx("Cancelar")} </Button>
         </form>
       ) : null}
 
@@ -146,8 +144,7 @@ export function ContaCard({
               setRenomeando(true);
             }}
           >
-            Renomear
-          </Button>
+            {tx("Renomear")} </Button>
         )}
         <BotaoConfirmar
           variante="subtle"
@@ -159,8 +156,7 @@ export function ContaCard({
             if (r?.senhaGerada) aoSenhaNova(r.senhaGerada);
           }}
         >
-          Nova senha…
-        </BotaoConfirmar>
+          {tx("Nova senha…")} </BotaoConfirmar>
         <Button
           variant="subtle"
           size="sm"
@@ -176,8 +172,7 @@ export function ContaCard({
           confirmar="Apagar conta"
           aoConfirmar={async () => void (await rodar({ acao: "apagar", login: conta.login }))}
         >
-          Apagar…
-        </BotaoConfirmar>
+          {tx("Apagar…")} </BotaoConfirmar>
       </div>
 
       <div className="mt-6 border-t border-line pt-5">
@@ -200,6 +195,7 @@ function ConversasLiberadas({
   marcados: string[];
   aoMudar: (lista: string[]) => void;
 }) {
+  const tx = useTx();
   const [busca, setBusca] = useState("");
   const [etiqueta, setEtiqueta] = useState("");
   const etiquetas = useMemo(() => [...new Set(chats.flatMap((c) => c.etiquetas))].sort(), [chats]);
@@ -231,20 +227,19 @@ function ConversasLiberadas({
     <section aria-labelledby="conversas-liberadas">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <h4 id="conversas-liberadas" className="text-[13.5px] font-semibold text-fg">
-          Conversas liberadas
-        </h4>
+          {tx("Conversas liberadas")} </h4>
         <span className="text-[12.5px] text-fg-faint">
-          <span className="font-mono tabular-nums">{total}</span> de <span className="font-mono tabular-nums">{chats.length}</span>
+          <span className="font-mono tabular-nums">{total}</span> {tx("de")} <span className="font-mono tabular-nums">{chats.length}</span>
         </span>
       </div>
-      <p className="mt-1 text-[12.5px] text-fg-faint">Só estas aparecem para a pessoa; as outras não existem para ela.</p>
+      <p className="mt-1 text-[12.5px] text-fg-faint">{tx("Só estas aparecem para a pessoa; as outras não existem para ela.")}</p>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <CampoBusca valor={busca} aoMudar={setBusca} placeholder="Buscar conversa" rotulo="Buscar conversa" className="min-w-[200px] flex-1 basis-[220px]" />
+        <CampoBusca valor={busca} aoMudar={setBusca} placeholder={tx("Buscar conversa")} rotulo={tx("Buscar conversa")} className="min-w-[200px] flex-1 basis-[220px]" />
         {etiquetas.length > 0 && (
           <div className="w-[180px] shrink-0">
-            <Select value={etiqueta} onChange={(e) => setEtiqueta(e.target.value)} aria-label="Filtrar por etiqueta">
-              <option value="">Todas as etiquetas</option>
+            <Select value={etiqueta} onChange={(e) => setEtiqueta(e.target.value)} aria-label={tx("Filtrar por etiqueta")}>
+              <option value="">{tx("Todas as etiquetas")}</option>
               {etiquetas.map((t) => (
                 <option key={t} value={t}>
                   {t}
@@ -255,16 +250,16 @@ function ConversasLiberadas({
         )}
         <div className="flex gap-1">
           <Button variant="ghost" size="sm" onClick={() => marcarVisiveis(true)} disabled={visiveis.length === 0}>
-            Marcar {busca || etiqueta ? "visíveis" : "todas"}
+            {tx("Marcar")} {busca || etiqueta ? "visíveis" : "todas"}
           </Button>
           <Button variant="ghost" size="sm" onClick={() => marcarVisiveis(false)} disabled={visiveis.length === 0}>
-            Desmarcar {busca || etiqueta ? "visíveis" : "todas"}
+            {tx("Desmarcar")} {busca || etiqueta ? "visíveis" : "todas"}
           </Button>
         </div>
       </div>
 
       {visiveis.length === 0 ? (
-        <p className="py-6 text-center text-[13px] text-fg-faint">Nenhuma conversa com esse filtro.</p>
+        <p className="py-6 text-center text-[13px] text-fg-faint">{tx("Nenhuma conversa com esse filtro.")}</p>
       ) : (
         <ul className="mt-3 -mr-2 max-h-[420px] overflow-y-auto border-t border-line pr-2">
           {visiveis.map((c) => {

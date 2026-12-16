@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { horaCurta } from "@/lib/caixa";
+import { useTx } from "@/app/components/I18nProvider";
 
 type SaveStatus = "idle" | "saving" | "saved" | "error";
 
@@ -78,23 +79,25 @@ export function useNotas(slug: string, ativo = true): Notas {
 
 /** Estado do salvamento, para o cabeçalho da seção ("salvo 14:02"). */
 export function EstadoNotas({ notas }: { notas: Notas }) {
+  const tx = useTx();
   if (notas.status === "idle") return null;
-  if (notas.status === "error") return <span className="text-danger">erro ao salvar</span>;
-  if (notas.status === "saving") return <span>salvando…</span>;
+  if (notas.status === "error") return <span className="text-danger">{tx("erro ao salvar")}</span>;
+  if (notas.status === "saving") return <span>{tx("salvando…")}</span>;
   return (
     <span>
-      salvo <span className="font-mono tabular-nums">{horaCurta(notas.salvoEm)}</span>
+      {tx("salvo")} <span className="font-mono tabular-nums">{horaCurta(notas.salvoEm)}</span>
     </span>
   );
 }
 
 export function NotesPanel({ notas, nome }: { notas: Notas; nome: string }) {
+  const tx = useTx();
   return (
     <textarea
       value={notas.valor}
       onChange={(e) => notas.mudar(e.target.value)}
       rows={4}
-      placeholder="Stack, contato, prazos, o que pesa para este cliente…"
+      placeholder={tx("Stack, contato, prazos, o que pesa para este cliente…")}
       aria-label={`Notas sobre ${nome}`}
       className="focus-ring block min-h-[84px] w-full resize-y rounded-control border border-line bg-surface px-3 py-2.5 text-[13px] leading-normal text-fg placeholder:text-fg-mute"
     />

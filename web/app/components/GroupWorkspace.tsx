@@ -9,6 +9,7 @@ import { useRotas } from "./RotasPainel";
 import { Timeline } from "./Timeline";
 import { Button, IconButton, Icone } from "./ui";
 import { atalhoBloqueado } from "./useListNav";
+import { useTx } from "@/app/components/I18nProvider";
 
 const CHAVE_PAINEL = "wac-painel-cliente";
 const ESTREITO = "(max-width: 1360px)";
@@ -40,6 +41,7 @@ export function GroupWorkspace({
   /** Login do dono no painel, para separar o envio dele do da equipe. */
   donoLogin?: string | null;
 }) {
+  const tx = useTx();
   const rotas = useRotas();
   const router = useRouter();
   const dono = rotas.modo === "dono" ? painel.dono : null;
@@ -180,7 +182,7 @@ export function GroupWorkspace({
           size="sm"
           onClick={resolver}
           loading={resolucao === "salvando"}
-          title="Marcar como resolvida (E)"
+          title={tx("Marcar como resolvida (E)")}
           className="max-[860px]:h-10"
         >
           {resolucao !== "salvando" && <Icone nome="check" tamanho={15} />}
@@ -193,7 +195,7 @@ export function GroupWorkspace({
         aria-pressed={painelVisivel}
         active={painelVisivel}
         onClick={alternarPainel}
-        title="Painel do cliente (])"
+        title={tx("Painel do cliente (])")}
         aria-label={painelVisivel ? "Fechar o painel do cliente" : "Abrir o painel do cliente"}
         className="max-[860px]:h-10 max-[860px]:w-10"
       >

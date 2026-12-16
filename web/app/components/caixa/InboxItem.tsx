@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { type EstadoIa, type LinhaFila, quandoCurto } from "@/lib/caixa";
 import { AnelEspera, Avatar, Badge, Contador, Etiqueta, cn, Icone } from "../ui";
+import { Tx } from "@/app/components/I18nProvider";
 
 /** Estado da IA na linha: o rótulo em texto e os números em mono ("entregando 1/2"). */
 export function EstadoDaIa({ ia, className }: { ia: EstadoIa; className?: string }) {
@@ -78,8 +79,7 @@ export function InboxItem({
         <b className={cn("truncate", lida ? "font-medium text-fg-dim" : "font-semibold text-fg")}>{linha.nome}</b>
         {linha.mencao ? (
           <Badge variant="accent" className="h-5 shrink-0 px-1.5 text-[11.5px]">
-            menção
-          </Badge>
+            <Tx>{"menção"}</Tx> </Badge>
         ) : (
           linha.etiqueta && <Etiqueta nome={linha.etiqueta} tamanho="sm" className="shrink-0" />
         )}
@@ -89,8 +89,7 @@ export function InboxItem({
             className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11.5px] font-medium text-id-ia"
           >
             <Icone nome="spark" tamanho={12} />
-            espera seu OK
-          </span>
+            <Tx>{"espera seu OK"}</Tx> </span>
         )}
       </span>
       <span className="flex items-center justify-self-end gap-1.5">
@@ -112,7 +111,7 @@ export function InboxItem({
             {linha.previa.texto}
           </>
         ) : (
-          <span className="text-fg-faint">sem mensagens</span>
+          <span className="text-fg-faint"><Tx>{"sem mensagens"}</Tx></span>
         )}
       </span>
       <Contador n={linha.naoLidas} destaque={linha.mencao} className="col-start-3 justify-self-end" />

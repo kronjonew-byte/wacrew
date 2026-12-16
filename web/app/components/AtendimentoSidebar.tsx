@@ -6,6 +6,7 @@ import { iniciais } from "@/lib/aparencia";
 import { Icone } from "./ui";
 import { PontoDeConexao, useStatusColetor } from "./ConnectionDot";
 import { useTema } from "./ThemeToggle";
+import { useTx } from "@/app/components/I18nProvider";
 
 const ITEM =
   "relative flex w-[60px] flex-col items-center gap-1 rounded-[10px] pb-1.5 pt-2 text-[11px] font-medium leading-none transition-colors " +
@@ -17,6 +18,7 @@ const ITEM =
  * No celular vira a barra de baixo.
  */
 export function AtendimentoSidebar({ nome, naoLidas }: { nome: string; naoLidas: number }) {
+  const tx = useTx();
   const pathname = usePathname();
   const { open, pairing } = useStatusColetor();
   const { escuro, alternar } = useTema();
@@ -25,7 +27,7 @@ export function AtendimentoSidebar({ nome, naoLidas }: { nome: string; naoLidas:
 
   return (
     <nav
-      aria-label="Seções"
+      aria-label={tx("Seções")}
       className="flex w-[72px] shrink-0 flex-col items-center gap-1 border-r border-line bg-rail px-1.5 pb-3 pt-3.5 max-[860px]:w-full max-[860px]:flex-row max-[860px]:justify-around max-[860px]:border-r-0 max-[860px]:border-t max-[860px]:px-1 max-[860px]:pb-[calc(6px+env(safe-area-inset-bottom,0px))] max-[860px]:pt-1.5"
     >
       <Link
@@ -45,8 +47,7 @@ export function AtendimentoSidebar({ nome, naoLidas }: { nome: string; naoLidas:
         className={`${ITEM} ${naCaixa ? "bg-accent-soft text-fg [&_svg]:text-accent" : "text-fg-faint hover:bg-elevated hover:text-fg"}`}
       >
         <Icone nome="inbox" tamanho={20} />
-        Caixa
-        {naoLidas > 0 && (
+        {tx("Caixa")} {naoLidas > 0 && (
           <span className="absolute right-[9px] top-[3px] min-w-[18px] rounded-full bg-accent px-[5px] text-center font-mono text-[10.5px] font-medium leading-[18px] text-accent-ink shadow-[0_0_0_2px_var(--color-rail)] max-[860px]:right-[calc(50%-22px)]">
             {naoLidas > 99 ? "99+" : naoLidas}
           </span>
@@ -57,8 +58,7 @@ export function AtendimentoSidebar({ nome, naoLidas }: { nome: string; naoLidas:
 
       <button type="button" onClick={alternar} className={`${ITEM} text-fg-faint hover:bg-elevated hover:text-fg`}>
         <Icone nome={escuro ? "sun" : "moon"} tamanho={20} />
-        Tema
-      </button>
+        {tx("Tema")} </button>
       <button
         type="button"
         onClick={async () => {
@@ -68,8 +68,7 @@ export function AtendimentoSidebar({ nome, naoLidas }: { nome: string; naoLidas:
         className={`${ITEM} text-fg-faint hover:bg-elevated hover:text-danger`}
       >
         <Icone nome="logout" tamanho={20} />
-        Sair
-      </button>
+        {tx("Sair")} </button>
 
       <span
         title={`${nome}, WhatsApp ${estado}`}
@@ -88,12 +87,12 @@ export function AtendimentoSidebar({ nome, naoLidas }: { nome: string; naoLidas:
 
 /** Faixa de aviso no topo da fila quando o WhatsApp cai: o que o atendente escrever não sai. */
 export function AvisoDesconectado() {
+  const tx = useTx();
   const coletor = useStatusColetor();
   if (!coletor.carregado || coletor.open) return null;
   return (
     <p role="alert" className="flex items-start gap-2 border-b border-line bg-danger-bg px-5 py-2.5 text-[12.5px] text-danger max-[860px]:px-4">
       <Icone nome="alert" tamanho={15} className="mt-px shrink-0" />
-      O WhatsApp está desconectado. As mensagens não saem até reconectar.
-    </p>
+      {tx("O WhatsApp está desconectado. As mensagens não saem até reconectar.")} </p>
   );
 }

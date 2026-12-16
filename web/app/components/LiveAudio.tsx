@@ -2,6 +2,7 @@
 
 import { type KeyboardEvent, type MouseEvent, useEffect, useMemo, useRef, useState } from "react";
 import { cn, Icone } from "./ui";
+import { useTx } from "@/app/components/I18nProvider";
 
 const BARRAS = 34;
 
@@ -25,6 +26,7 @@ function tempo(s: number): string {
  * ou setas para buscar) e o tempo em mono. O <audio> fica escondido.
  */
 export function LiveAudio({ src }: { src: string }) {
+  const tx = useTx();
   const ref = useRef<HTMLAudioElement>(null);
   const [tocando, setTocando] = useState(false);
   const [duracao, setDuracao] = useState(0);
@@ -85,7 +87,7 @@ export function LiveAudio({ src }: { src: string }) {
       <div
         role="slider"
         tabIndex={0}
-        aria-label="Posição no áudio"
+        aria-label={tx("Posição no áudio")}
         aria-valuemin={0}
         aria-valuemax={Math.round(duracao)}
         aria-valuenow={Math.round(posicao)}

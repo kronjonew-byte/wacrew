@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { escalaDoEixo, rotuloDoDia, rotulosDoEixo } from "@/lib/graficos";
 import { useTamanho } from "./useTamanho";
+import { useTx } from "@/app/components/I18nProvider";
 
 const numero = new Intl.NumberFormat("pt-BR");
 const TEXTO = "fill-fg-faint font-mono text-[11px]";
@@ -21,6 +22,7 @@ export function GraficoLinha({
   dias: string[];
   periodo: number;
 }) {
+  const tx = useTx();
   const [ref, t] = useTamanho<HTMLDivElement>();
   const [foco, setFoco] = useState<number | null>(null);
   const gradiente = useId();
@@ -100,8 +102,7 @@ export function GraficoLinha({
           )}
           {vazio && (
             <text x={(L + W - R) / 2} y={(Tp + H - B) / 2} textAnchor="middle" className={AVISO}>
-              Nenhuma mensagem de cliente no período.
-            </text>
+              {tx("Nenhuma mensagem de cliente no período.")} </text>
           )}
           {i !== null && !vazio && (
             <g>
@@ -121,13 +122,11 @@ export function GraficoLinha({
             <div className="mb-2 font-mono text-[11.5px] font-medium leading-none text-fg-faint">{rotuloDoDia(dias[i] as string, true)}</div>
             <div className="flex h-[22px] items-center gap-2">
               <i className="h-2 w-2 rounded-full bg-accent" />
-              este período
-              <span className="ml-auto font-mono font-medium tabular-nums">{numero.format(atualI)}</span>
+              {tx("este período")} <span className="ml-auto font-mono font-medium tabular-nums">{numero.format(atualI)}</span>
             </div>
             <div className="flex h-[22px] items-center gap-2">
               <i className="h-2 w-2 rounded-full bg-fg-mute" />
-              {periodo} dias antes
-              <span className="ml-auto font-mono font-medium tabular-nums">{numero.format(anteriorI)}</span>
+              {periodo} {tx("dias antes")} <span className="ml-auto font-mono font-medium tabular-nums">{numero.format(anteriorI)}</span>
             </div>
             <div className={`flex h-[22px] items-center font-mono font-medium tabular-nums ${diferenca >= 0 ? "text-ok" : "text-danger"}`}>
               {diferenca >= 0 ? "+" : "−"}
@@ -147,6 +146,7 @@ export function GraficoLinha({
 
 /** Entregas por mês: colunas, o mês atual em acento e a média dos meses anteriores tracejada. */
 export function GraficoColunas({ meses, media }: { meses: Array<{ mes: string; rotulo: string; n: number }>; media: number | null }) {
+  const tx = useTx();
   const [ref, t] = useTamanho<HTMLDivElement>();
   const vals = meses.map((m) => m.n);
   const total = vals.reduce((s, v) => s + v, 0);
@@ -192,8 +192,7 @@ export function GraficoColunas({ meses, media }: { meses: Array<{ mes: string; r
         )}
         {total === 0 && (
           <text x={W / 2} y={(Tp + H - B) / 2} textAnchor="middle" className={AVISO}>
-            Nenhuma entrega registrada ainda.
-          </text>
+            {tx("Nenhuma entrega registrada ainda.")} </text>
         )}
       </svg>
     );

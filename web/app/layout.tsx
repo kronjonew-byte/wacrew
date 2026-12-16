@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Onest, Source_Serif_4 } from "next/font/google";
+import { I18nProvider } from "./components/I18nProvider";
 import "./globals.css";
 
 const onest = Onest({ subsets: ["latin"], variable: "--font-onest", display: "swap" });
@@ -32,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="pt-BR"
+      lang="id"
       className={`${onest.variable} ${jetbrains.variable} ${serif.variable}`}
       suppressHydrationWarning
     >
@@ -42,11 +43,13 @@ export default function RootLayout({
           // biome-ignore lint/security/noDangerouslySetInnerHtml: script estático de tema
           dangerouslySetInnerHTML={{
             __html:
-              'try{var t=localStorage.getItem("wac-tema");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.querySelectorAll("meta[name=theme-color]").forEach(function(m){m.content=t==="dark"?"#0a0b0d":"#eef0f3"})}}catch(e){}',
+              'try{var t=localStorage.getItem("wac-tema");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.querySelectorAll("meta[name=theme-color]").forEach(function(m){m.content=t==="dark"?"#0a0b0d":"#eef0f3"})}var l=localStorage.getItem("wac-lang");if(l==="id"||l==="en"||l==="pt-BR"){document.documentElement.lang=l}}catch(e){}',
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <I18nProvider>{children}</I18nProvider>
+      </body>
     </html>
   );
 }

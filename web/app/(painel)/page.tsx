@@ -9,6 +9,7 @@ import { Faixa } from "./_hoje/Faixa";
 import { LinkBotao } from "./_hoje/LinkBotao";
 import { ProvedorHoje } from "./_hoje/ProvedorHoje";
 import { FraseDoDia } from "./_hoje/Vivos";
+import { Tx } from "@/app/components/I18nProvider";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Hoje" };
@@ -26,13 +27,11 @@ export default async function HojePage() {
             <>
               <Buscar className="max-[860px]:hidden">
                 <Icone nome="search" />
-                Buscar
-                <Kbd className="ml-0.5">⌘ K</Kbd>
+                <Tx>{"Buscar"}</Tx> <Kbd className="ml-0.5">⌘ K</Kbd>
               </Buscar>
               <LinkBotao href="/inbox" variante="tinta">
                 <Icone nome="inbox" />
-                Abrir caixa
-              </LinkBotao>
+                <Tx>{"Abrir caixa"}</Tx> </LinkBotao>
             </>
           }
         />

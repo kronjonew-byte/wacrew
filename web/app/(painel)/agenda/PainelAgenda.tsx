@@ -7,6 +7,7 @@ import { Badge, BotaoConfirmar, Button, Pares, cn } from "@/app/components/ui";
 import { type ChatDaAgenda, conversaDoEvento, rotuloDoEvento } from "@/lib/agenda-semana";
 import type { Agenda, Evento } from "@/lib/google/evento";
 import { IcConversa, IcExterno, IcFechar, IcVideo } from "./icones";
+import { useTx } from "@/app/components/I18nProvider";
 
 const LISTA = new Intl.ListFormat("pt-BR", { style: "long", type: "conjunction" });
 
@@ -46,18 +47,19 @@ export function PainelAgenda({
   gavetaAberta: boolean;
   aoFecharGaveta: () => void;
 }) {
+  const tx = useTx();
   return (
     <>
       {gavetaAberta && (
         <button
           type="button"
-          aria-label="Fechar o painel"
+          aria-label={tx("Fechar o painel")}
           onClick={aoFecharGaveta}
           className="fixed inset-0 z-30 hidden bg-scrim max-[1180px]:block"
         />
       )}
       <aside
-        aria-label="Agendas e evento selecionado"
+        aria-label={tx("Agendas e evento selecionado")}
         className={cn(
           "flex min-h-0 flex-col gap-[18px] overflow-y-auto border-l border-line bg-surface-2 px-5 py-6",
           "max-[1180px]:fixed max-[1180px]:inset-y-0 max-[1180px]:right-0 max-[1180px]:z-40 max-[1180px]:w-[min(340px,92vw)] max-[1180px]:[box-shadow:var(--float)]",
@@ -65,18 +67,18 @@ export function PainelAgenda({
         )}
       >
         <div className="hidden items-center justify-between max-[1180px]:flex">
-          <span className="text-[14.5px] font-semibold text-fg">Agenda</span>
+          <span className="text-[14.5px] font-semibold text-fg">{tx("Agenda")}</span>
           <button
             type="button"
             onClick={aoFecharGaveta}
-            aria-label="Fechar o painel"
+            aria-label={tx("Fechar o painel")}
             className="grid h-10 w-10 place-items-center rounded-control text-fg-dim hover:bg-elevated hover:text-fg"
           >
             <IcFechar />
           </button>
         </div>
 
-        <section aria-label="Agendas" className="flex flex-wrap gap-x-3.5 gap-y-2">
+        <section aria-label={tx("Agendas")} className="flex flex-wrap gap-x-3.5 gap-y-2">
           {agendas.map((a) => {
             const ligada = !ocultas.includes(a.id);
             return (
@@ -115,14 +117,13 @@ export function PainelAgenda({
             />
           ) : (
             <p className="text-[13px] leading-relaxed text-fg-faint">
-              Escolha um evento na semana para ver os detalhes, ou clique num horário vazio para marcar um.
-            </p>
+              {tx("Escolha um evento na semana para ver os detalhes, ou clique num horário vazio para marcar um.")} </p>
           )}
         </div>
 
         <footer className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-4 text-[12.5px] text-fg-faint">
           <span className="min-w-0 truncate">
-            Google conectado{email ? <> como <span className="text-fg-dim">{email}</span></> : null}
+            {tx("Google conectado")}{email ? <> {tx("como")} <span className="text-fg-dim">{email}</span></> : null}
           </span>
           <BotaoConfirmar
             className="-ml-1"
@@ -130,8 +131,7 @@ export function PainelAgenda({
             confirmar="Desconectar"
             aoConfirmar={aoDesconectar}
           >
-            Desconectar
-          </BotaoConfirmar>
+            {tx("Desconectar")} </BotaoConfirmar>
         </footer>
       </aside>
     </>
@@ -153,6 +153,7 @@ function DetalheDoEvento({
   aoApagado: () => void;
   aoRecarregar: () => void;
 }) {
+  const tx = useTx();
   const rotas = useRotas();
   const [erro, setErro] = useState<string | null>(null);
   const conversa = conversaDoEvento(ev, chats);
@@ -189,8 +190,7 @@ function DetalheDoEvento({
           className="inline-flex h-8 items-center justify-center gap-1.5 rounded-control border border-ink bg-ink px-3 text-[13px] font-medium text-on-ink transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <IcVideo />
-          Entrar no Meet
-        </a>
+          {tx("Entrar no Meet")} </a>
       )}
 
       <Pares
@@ -212,26 +212,23 @@ function DetalheDoEvento({
           className="inline-flex h-8 items-center justify-center gap-1.5 rounded-control border border-line-2 bg-surface px-3 text-[13px] font-medium text-fg transition-colors hover:border-fg-mute hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <IcConversa />
-          Abrir conversa do cliente
-        </Link>
+          {tx("Abrir conversa do cliente")} </Link>
       )}
 
       {ev.recorrente && ev.editavel && (
-        <p className="text-[12.5px] text-fg-faint">Evento que se repete: editar ou apagar vale só para este dia.</p>
+        <p className="text-[12.5px] text-fg-faint">{tx("Evento que se repete: editar ou apagar vale só para este dia.")}</p>
       )}
 
       {ev.editavel ? (
         <div className="flex flex-wrap items-center gap-1.5">
           <Button variant="subtle" size="sm" onClick={() => aoEditar(ev)}>
-            Editar
-          </Button>
+            {tx("Editar")} </Button>
           <BotaoConfirmar
             pergunta={ev.convidados.length ? "Apagar? Os convidados recebem o aviso do Google." : "Apagar do Google Agenda?"}
             confirmar="Apagar evento"
             aoConfirmar={apagar}
           >
-            Apagar…
-          </BotaoConfirmar>
+            {tx("Apagar…")} </BotaoConfirmar>
         </div>
       ) : (
         <p className="text-[12.5px] text-fg-faint">
@@ -249,8 +246,7 @@ function DetalheDoEvento({
           rel="noreferrer"
           className="inline-flex items-center gap-1.5 self-start text-[12.5px] text-fg-faint underline-offset-2 hover:text-fg hover:underline"
         >
-          Abrir no Google Agenda
-          <IcExterno className="h-3.5 w-3.5" />
+          {tx("Abrir no Google Agenda")} <IcExterno className="h-3.5 w-3.5" />
         </a>
       )}
     </div>

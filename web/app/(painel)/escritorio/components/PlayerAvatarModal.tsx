@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { PALETTE_COUNT } from '../constants';
 import { CharSprite } from './CharSprite';
+import { useTx } from "@/app/components/I18nProvider";
 
 interface PlayerAvatarModalProps {
   currentPalette: number;
@@ -38,6 +39,7 @@ export function PlayerAvatarModal({
   onSelectPalette,
   onClose,
 }: PlayerAvatarModalProps) {
+  const tx = useTx();
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -72,18 +74,16 @@ export function PlayerAvatarModal({
             </span>
             <div>
               <h2 id="avatar-modal-title" className="text-sm font-semibold text-white">
-                Visual do Seu Personagem
-              </h2>
+                {tx("Visual do Seu Personagem")} </h2>
               <p id="avatar-modal-desc" className="text-[11px] text-white/65">
-                Escolha a roupa e paleta do seu avatar no escritório
-              </p>
+                {tx("Escolha a roupa e paleta do seu avatar no escritório")} </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar janela de personalização (Esc)"
-            title="Fechar (Esc)"
+            title={tx("Fechar (Esc)")}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
           >
             ✕
@@ -163,8 +163,7 @@ export function PlayerAvatarModal({
             onClick={onClose}
             className="inline-flex h-8 items-center justify-center rounded-lg bg-blue-600 px-4 text-xs font-semibold text-white shadow transition-colors hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
           >
-            Concluir
-          </button>
+            {tx("Concluir")} </button>
         </div>
       </div>
     </div>

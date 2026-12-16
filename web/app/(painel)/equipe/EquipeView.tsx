@@ -8,6 +8,7 @@ import { ContasCard } from "./ContasCard";
 import { comportamentoDeRolagem } from "@/lib/movimento";
 import { NovaContaCard } from "./NovaContaCard";
 import type { Comando, DadosEquipe, RodarComando } from "./tipos";
+import { useTx } from "@/app/components/I18nProvider";
 
 type Retorno = { tom: "ok" | "erro"; texto: string } | { tom: "senha"; login: string; senha: string };
 
@@ -16,6 +17,7 @@ type Retorno = { tom: "ok" | "erro"; texto: string } | { tom: "senha"; login: st
  * (dados, senha, ativar, apagar e conversas liberadas) ou o formulário de conta nova.
  */
 export function EquipeView() {
+  const tx = useTx();
   const { dados, erro, recarregar } = useCarregar<DadosEquipe>("/api/equipe");
   const [selecionado, setSelecionado] = useState<string | null>(null);
   const [criando, setCriando] = useState(false);
@@ -81,14 +83,13 @@ export function EquipeView() {
     <>
       <CabecalhoPagina
         variante="barra"
-        titulo="Equipe"
+        titulo={tx("Equipe")}
         subtitulo={<span className="max-[860px]:hidden">{subtitulo}</span>}
         acoes={
           dados && usuarios.length > 0 ? (
             <Button size="sm" onClick={abrirCriacao}>
               <Icone nome="plus" tamanho={14} />
-              Nova conta
-            </Button>
+              {tx("Nova conta")} </Button>
           ) : undefined
         }
       />
@@ -105,11 +106,10 @@ export function EquipeView() {
             tom="erro"
             acoes={
               <Button size="sm" variant="subtle" onClick={() => void recarregar()}>
-                Tentar de novo
-              </Button>
+                {tx("Tentar de novo")} </Button>
             }
           >
-            Não deu para carregar a equipe. {erro}
+            {tx("Não deu para carregar a equipe.")} {erro}
           </Aviso>
         ) : (
           <Grade12 className="items-start">
@@ -162,6 +162,7 @@ export function EquipeView() {
 
 /** Senha que acabou de ser gerada: só aparece aqui, uma vez, com o botão de copiar. */
 function SenhaGerada({ login, senha, aoFechar }: { login: string; senha: string; aoFechar: () => void }) {
+  const tx = useTx();
   const [copiada, setCopiada] = useState(false);
   async function copiar() {
     try {
@@ -182,9 +183,7 @@ function SenhaGerada({ login, senha, aoFechar }: { login: string; senha: string;
         </Button>
       }
     >
-      Senha de <b className="font-semibold">{login}</b>:{" "}
-      <code className="rounded-tag bg-surface px-1.5 py-0.5 font-mono text-[13px] text-fg select-all">{senha}</code>. Anote agora: ela não
-      aparece de novo.
-    </Aviso>
+      {tx("Senha de")} <b className="font-semibold">{login}</b>:{" "}
+      <code className="rounded-tag bg-surface px-1.5 py-0.5 font-mono text-[13px] text-fg select-all">{senha}</code>{tx(". Anote agora: ela não aparece de novo.")} </Aviso>
   );
 }

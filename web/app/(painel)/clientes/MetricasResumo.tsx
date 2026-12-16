@@ -5,6 +5,7 @@ import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 import { Segmentado } from "@/app/components/ui";
 import { corDoMatiz, matizDoNome } from "@/lib/aparencia";
 import type { Metricas } from "@/lib/metricas";
+import { useTx } from "@/app/components/I18nProvider";
 
 type Janela = Metricas["janela"];
 const JANELAS: Array<{ valor: Janela; rotulo: string }> = [
@@ -29,6 +30,7 @@ function Celula({ titulo, children }: { titulo: string; children: ReactNode }) {
  * (dados de /api/metricas). Fica numa faixa só: o detalhe por cliente está nas colunas.
  */
 export function MetricasResumo() {
+  const tx = useTx();
   const [janela, setJanela] = useState<Janela>("7d");
   const [dados, setDados] = useState<Metricas | null>(null);
   const [falhou, setFalhou] = useState(false);
@@ -72,45 +74,41 @@ export function MetricasResumo() {
   const maximo = Math.max(1, ...top.map((g) => g.total));
 
   return (
-    <section aria-label="Resumo de atividade" className="shrink-0 border-b border-line bg-bg px-8 py-3 max-[860px]:px-4">
+    <section aria-label={tx("Resumo de atividade")} className="shrink-0 border-b border-line bg-bg px-8 py-3 max-[860px]:px-4">
       <div className="mb-2 flex flex-wrap items-center gap-3">
-        <h2 className="text-[13px] font-semibold text-fg">Atividade</h2>
-        <Segmentado rotulo="Janela da atividade" opcoes={JANELAS} valor={janela} aoMudar={trocarJanela} />
+        <h2 className="text-[13px] font-semibold text-fg">{tx("Atividade")}</h2>
+        <Segmentado rotulo={tx("Janela da atividade")} opcoes={JANELAS} valor={janela} aoMudar={trocarJanela} />
         <Link href="/dashboard" className="ml-auto text-[12.5px] font-medium text-accent hover:underline">
-          Abrir painel
-        </Link>
+          {tx("Abrir painel")} </Link>
       </div>
 
-      {falhou && !dados && <p className="text-[13px] text-fg-faint">Não deu para carregar a atividade agora.</p>}
+      {falhou && !dados && <p className="text-[13px] text-fg-faint">{tx("Não deu para carregar a atividade agora.")}</p>}
       {dados && (
         <div className="grid grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.4fr)] rounded-card border border-line bg-surface [box-shadow:var(--shadow-card)] max-[1020px]:grid-cols-1">
-          <Celula titulo="Quem mais manda mensagem">
+          <Celula titulo={tx("Quem mais manda mensagem")}>
             <p className="mt-1 truncate text-[13.5px] font-medium text-fg" title={dados.maisAtivo?.nome}>
               {dados.maisAtivo ? dados.maisAtivo.nome : "Ninguém nessa janela"}
             </p>
             {dados.maisAtivo && (
               <p className="truncate text-[12px] text-fg-dim">
-                <span className="font-mono tabular-nums">{dados.maisAtivo.total}</span> mensagens,{" "}
-                <span className="font-mono tabular-nums">{dados.maisAtivo.cliente}</span> do cliente
-              </p>
+                <span className="font-mono tabular-nums">{dados.maisAtivo.total}</span> {tx("mensagens,")}{" "}
+                <span className="font-mono tabular-nums">{dados.maisAtivo.cliente}</span> {tx("do cliente")} </p>
             )}
           </Celula>
-          <Celula titulo="Menos ativo">
+          <Celula titulo={tx("Menos ativo")}>
             <p className="mt-1 truncate text-[13.5px] font-medium text-fg" title={dados.menosAtivo?.nome}>
               {dados.menosAtivo ? dados.menosAtivo.nome : "—"}
             </p>
             {dados.menosAtivo && (
               <p className="truncate text-[12px] text-fg-dim">
-                <span className="font-mono tabular-nums">{dados.menosAtivo.total}</span> mensagens na janela
-              </p>
+                <span className="font-mono tabular-nums">{dados.menosAtivo.total}</span> {tx("mensagens na janela")} </p>
             )}
           </Celula>
-          <Celula titulo="Parados há 14 dias ou mais">
+          <Celula titulo={tx("Parados há 14 dias ou mais")}>
             <p className="mt-1 text-[13.5px] font-medium text-fg">
               {dados.adormecidos.length ? (
                 <>
-                  <span className="font-mono tabular-nums">{dados.adormecidos.length}</span> conversas
-                </>
+                  <span className="font-mono tabular-nums">{dados.adormecidos.length}</span> {tx("conversas")} </>
               ) : (
                 "Nenhuma"
               )}
@@ -129,7 +127,7 @@ export function MetricasResumo() {
           </Celula>
           <Celula titulo={`Os ${TOP} que mais mandaram mensagem`}>
             {top.length === 0 ? (
-              <p className="mt-1 text-[13px] text-fg-faint">Sem mensagens nessa janela.</p>
+              <p className="mt-1 text-[13px] text-fg-faint">{tx("Sem mensagens nessa janela.")}</p>
             ) : (
               <ol className="mt-1.5 space-y-0.5">
                 {top.map((g) => (

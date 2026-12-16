@@ -31,6 +31,7 @@ import { env } from './config/env.js';
 import { GroupConfig } from './config/groups.js';
 import { startControlServer } from './control/server.js';
 import type { GroupInfo } from './core/message.js';
+import type { WhatsAppGateway } from './core/ports.js';
 import { FilaEnvio } from './humano/fila.js';
 import { logger } from './logger.js';
 import { FileStore } from './storage/fileStore.js';
@@ -38,6 +39,7 @@ import { setGroupSlugOverrides } from './storage/paths.js';
 import { PresenceStore } from './storage/presenceStore.js';
 import { StatusStore } from './storage/statusStore.js';
 import { BaileysGateway } from './whatsapp/gateway.js';
+import { GowaGateway } from './whatsapp/gowa-gateway.js';
 
 async function main(): Promise<void> {
   // --- Composition root: instancia adapters concretos e injeta nas dependências ---
@@ -56,7 +58,16 @@ async function main(): Promise<void> {
   const status = new StatusStore(env.DATA_DIR);
   const presence = new PresenceStore(env.DATA_DIR);
   const collector = new Collector(store, groupConfig, presence);
-  const gateway = new BaileysGateway(env.AUTH_DIR, env.DATA_DIR, env.PAIR_NUMBER);
+  const gateway: WhatsAppGateway =
+    env.WA_GATEWAY === 'gowa'
+      ? new GowaGateway({
+          baseUrl: env.GOWA_URL,
+          user: env.GOWA_USER,
+          pass: env.GOWA_PASS,
+          deviceId: env.GOWA_DEVICE_ID,
+          webhookSecret: env.GOWA_WEBHOOK_SECRET,
+        })
+      : new BaileysGateway(env.AUTH_DIR, env.DATA_DIR, env.PAIR_NUMBER);
 
   // Publica o estado de conexão (QR/open/close) para o painel ler.
   let conectado = false;
@@ -248,7 +259,7 @@ async function main(): Promise<void> {
  * com uma pausa curta entre os pedidos para evitar rate-limit do WhatsApp.
  */
 async function refreshAvatars(
-  gateway: BaileysGateway,
+  gateway: WhatsAppGateway,
   collector: Collector,
   groupConfig: GroupConfig,
   groups: GroupInfo[],
@@ -290,7 +301,7 @@ function watchGroupsConfig(path: string, groupConfig: GroupConfig, status: Statu
 }
 
 /** Encerramento limpo em SIGINT/SIGTERM. */
-function registerShutdown(gateway: BaileysGateway, despacho: Despacho, fila: FilaEnvio): void {
+function registerShutdown(gateway: WhatsAppGateway, despacho: Despacho, fila: FilaEnvio): void {
   let closing = false;
   const shutdown = async (signal: string): Promise<void> => {
     if (closing) return;

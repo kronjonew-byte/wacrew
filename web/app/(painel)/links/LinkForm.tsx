@@ -3,6 +3,7 @@
 import type { Ref } from "react";
 import { Button, Card, Field, Icone, Input, Segmentado, Select, Textarea } from "@/app/components/ui";
 import { type ChatOpcao, type FormLink, type LinkTipo, ROTULO_TIPO } from "./tipos";
+import { useTx } from "@/app/components/I18nProvider";
 
 const TIPOS: LinkTipo[] = ["projeto", "grupo", "dm"];
 
@@ -28,6 +29,7 @@ export function LinkForm({
   aoLimpar: () => void;
   primeiroCampo: Ref<HTMLSelectElement>;
 }) {
+  const tx = useTx();
   const pronto = Boolean(form.slug && form.repoPath.trim());
 
   function escolherConversa(slug: string) {
@@ -56,8 +58,7 @@ export function LinkForm({
               </Button>
             )}
             <Button type="submit" size="sm" className="ml-auto" variant={pronto ? "primary" : "subtle"} disabled={!pronto} loading={salvando}>
-              Salvar link
-            </Button>
+              {tx("Salvar link")} </Button>
           </>
         }
       >
@@ -67,9 +68,9 @@ export function LinkForm({
           <code className="font-mono text-[12px] text-fg-dim">CLAUDE.md</code>, para o Claude já saber o link ao abrir o projeto.
         </p>
         <div className="mt-4 flex flex-col gap-4">
-          <Field label="Conversa" htmlFor="link-conversa">
+          <Field label={tx("Conversa")} htmlFor="link-conversa">
             <Select id="link-conversa" ref={primeiroCampo} value={form.slug} onChange={(e) => escolherConversa(e.target.value)}>
-              <option value="">Escolha um grupo ou DM…</option>
+              <option value="">{tx("Escolha um grupo ou DM…")}</option>
               {chats.map((c) => (
                 <option key={c.slug} value={c.slug}>
                   {c.name}
@@ -78,7 +79,7 @@ export function LinkForm({
               ))}
             </Select>
           </Field>
-          <Field label="Caminho do repositório" htmlFor="link-repo" hint="Caminho absoluto, como /Users/voce/projetos/cliente-x.">
+          <Field label={tx("Caminho do repositório")} htmlFor="link-repo" hint="Caminho absoluto, como /Users/voce/projetos/cliente-x.">
             <Input
               id="link-repo"
               value={form.repoPath}
@@ -88,7 +89,7 @@ export function LinkForm({
               className="font-mono"
             />
           </Field>
-          <Field label="Repositório no GitHub" htmlFor="link-github" hint="owner/repo, onde o agente de triagem abre as issues.">
+          <Field label={tx("Repositório no GitHub")} htmlFor="link-github" hint="owner/repo, onde o agente de triagem abre as issues.">
             <Input
               id="link-github"
               value={form.github}
@@ -98,20 +99,20 @@ export function LinkForm({
               className="font-mono"
             />
           </Field>
-          <Field label="Cliente" htmlFor="link-cliente">
-            <Input id="link-cliente" value={form.cliente} onChange={(e) => aoMudar({ ...form, cliente: e.target.value })} placeholder="Nome do cliente" />
+          <Field label={tx("Cliente")} htmlFor="link-cliente">
+            <Input id="link-cliente" value={form.cliente} onChange={(e) => aoMudar({ ...form, cliente: e.target.value })} placeholder={tx("Nome do cliente")} />
           </Field>
           <div>
-            <span className="mb-1.5 block text-[12.5px] font-medium text-fg-dim">Tipo</span>
+            <span className="mb-1.5 block text-[12.5px] font-medium text-fg-dim">{tx("Tipo")}</span>
             <Segmentado
-              rotulo="Tipo do link"
+              rotulo={tx("Tipo do link")}
               valor={form.tipo}
               aoMudar={(tipo) => aoMudar({ ...form, tipo })}
               opcoes={TIPOS.map((t) => ({ valor: t, rotulo: ROTULO_TIPO[t] }))}
             />
           </div>
-          <Field label="Notas" htmlFor="link-notas" error={erro ?? undefined}>
-            <Textarea id="link-notas" value={form.notas} onChange={(e) => aoMudar({ ...form, notas: e.target.value })} rows={3} placeholder="Contexto curto do projeto…" />
+          <Field label={tx("Notas")} htmlFor="link-notas" error={erro ?? undefined}>
+            <Textarea id="link-notas" value={form.notas} onChange={(e) => aoMudar({ ...form, notas: e.target.value })} rows={3} placeholder={tx("Contexto curto do projeto…")} />
           </Field>
         </div>
       </Card>

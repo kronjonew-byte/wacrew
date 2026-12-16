@@ -6,6 +6,7 @@ import { CHARACTER_SITTING_OFFSET_PX } from '../constants';
 import { offsetPuloPx } from '../office/engine/characters';
 import type { OfficeState } from '../office/engine/officeState';
 import { CharacterState, TILE_SIZE } from '../office/types';
+import { useTx } from "@/app/components/I18nProvider";
 
 export interface ChatBubbleInfo {
   id: number;
@@ -40,6 +41,7 @@ export function ChatBubblesOverlay({
   visible = true,
   onSelectAgent,
 }: ChatBubblesOverlayProps) {
+  const tx = useTx();
   const [, setTick] = useState(0);
 
   useEffect(() => {
@@ -187,12 +189,12 @@ export function ChatBubblesOverlay({
               {isRecording ? (
                 <span className="flex items-center gap-1 text-[11px] text-red-400">
                   <span className="inline-block animate-pulse">🎙️</span>
-                  <span className="font-semibold">Gravando áudio…</span>
+                  <span className="font-semibold">{tx("Gravando áudio…")}</span>
                 </span>
               ) : isTyping ? (
                 <span className="flex items-center gap-1.5 text-[11px] text-blue-300">
                   <span className="inline-block animate-bounce">💬</span>
-                  <span className="font-semibold">Digitando…</span>
+                  <span className="font-semibold">{tx("Digitando…")}</span>
                 </span>
               ) : (
                 <div className="flex flex-col text-left">

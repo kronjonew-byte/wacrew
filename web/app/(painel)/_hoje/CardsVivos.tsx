@@ -9,6 +9,7 @@ import { rotasPainel } from "@/lib/rotas-painel";
 import { LinkBotao, LinkRodape } from "./LinkBotao";
 import { Linha, Texto, Vazio } from "./pecas";
 import { useHoje } from "./ProvedorHoje";
+import { useTx } from "@/app/components/I18nProvider";
 
 const rotas = rotasPainel("dono");
 /** Linhas da agenda que cabem no card, debaixo da faixa do dia. */
@@ -21,6 +22,7 @@ function hora(ms: number): string {
 
 /** O dia das 8 às 20 h com os compromissos e o agora, e a lista do dia. */
 export function CardAgenda() {
+  const tx = useTx();
   const { agoraMs, agenda } = useHoje();
   const dia = agenda.tipo === "ok" ? agendaDoDia(agenda.eventos, agoraMs, ITENS_AGENDA) : null;
   return (
@@ -28,31 +30,29 @@ export function CardAgenda() {
       largura="p"
       altura="padrao"
       icone={<Icone nome="cal" />}
-      titulo="Agenda de hoje"
-      meta={<span className="font-mono tabular-nums">agora {hora(agoraMs)}</span>}
+      titulo={tx("Agenda de hoje")}
+      meta={<span className="font-mono tabular-nums">{tx("agora")} {hora(agoraMs)}</span>}
       rodape={
         <>
           <span>
-            Google Agenda
-            {dia && dia.restantes > 0 && <span className="font-mono tabular-nums"> · mais {dia.restantes}</span>}
+            {tx("Google Agenda")} {dia && dia.restantes > 0 && <span className="font-mono tabular-nums"> {tx("· mais")} {dia.restantes}</span>}
           </span>
-          <LinkRodape href="/agenda">Abrir agenda</LinkRodape>
+          <LinkRodape href="/agenda">{tx("Abrir agenda")}</LinkRodape>
         </>
       }
     >
-      {agenda.tipo === "carregando" && <Vazio titulo="Lendo a agenda…" />}
+      {agenda.tipo === "carregando" && <Vazio titulo={tx("Lendo a agenda…")} />}
       {agenda.tipo === "nao-configurada" && (
-        <Vazio titulo="Agenda não configurada">Faltam as credenciais do Google no servidor para ligar a agenda.</Vazio>
+        <Vazio titulo={tx("Agenda não configurada")}>{tx("Faltam as credenciais do Google no servidor para ligar a agenda.")}</Vazio>
       )}
       {agenda.tipo === "desconectada" && (
-        <Vazio titulo="Google Agenda desconectado">
-          <p className="mb-3">Conecte a sua conta para ver aqui os compromissos de hoje.</p>
+        <Vazio titulo={tx("Google Agenda desconectado")}>
+          <p className="mb-3">{tx("Conecte a sua conta para ver aqui os compromissos de hoje.")}</p>
           <LinkBotao href="/agenda" tamanho="sm">
-            Conectar agenda
-          </LinkBotao>
+            {tx("Conectar agenda")} </LinkBotao>
         </Vazio>
       )}
-      {agenda.tipo === "erro" && <Vazio titulo="Agenda fora do ar">{agenda.mensagem}</Vazio>}
+      {agenda.tipo === "erro" && <Vazio titulo={tx("Agenda fora do ar")}>{agenda.mensagem}</Vazio>}
       {dia && (
         <>
           <div
@@ -81,7 +81,7 @@ export function CardAgenda() {
             ))}
           </div>
           {dia.itens.length === 0 ? (
-            <p className="pt-10 text-center text-[12.5px] text-fg-faint">Nenhum compromisso hoje.</p>
+            <p className="pt-10 text-center text-[12.5px] text-fg-faint">{tx("Nenhum compromisso hoje.")}</p>
           ) : (
             dia.itens.map((i) => {
               const destaque = i.estado === "agora" || i.estado === "proximo";
@@ -141,6 +141,7 @@ function Par({ n, rotulo, primeiro }: { n: number; rotulo: string; primeiro?: bo
 
 /** O que a IA está entregando agora (fila do coletor) e o que ela fez hoje. */
 export function CardIa({ ia, chats }: { ia: DadosHoje["ia"]; chats: DadosHoje["chats"] }) {
+  const tx = useTx();
   const { fila } = useHoje();
   const tickets = fila.tipo === "ok" ? ordenarTickets(fila.tickets) : [];
   return (
@@ -148,22 +149,20 @@ export function CardIa({ ia, chats }: { ia: DadosHoje["ia"]; chats: DadosHoje["c
       largura="p"
       altura="padrao"
       icone={<Icone nome="spark" />}
-      titulo="IA trabalhando"
+      titulo={tx("IA trabalhando")}
       meta={fila.tipo === "ok" ? <span className="font-mono tabular-nums">{tickets.length}</span> : undefined}
       rodape={<span>{ia.autonomo > 0 ? "nos outros chats, envio com confirmação" : "envio com confirmação em todos os chats"}</span>}
     >
       <div className="flex h-full flex-col">
         <div className="min-h-0 flex-1">
-          {fila.tipo === "carregando" && <Vazio titulo="Lendo a fila de envio…" />}
+          {fila.tipo === "carregando" && <Vazio titulo={tx("Lendo a fila de envio…")} />}
           {fila.tipo === "indisponivel" && (
-            <Vazio titulo="Fila de envio fora do alcance">
-              Ela mora no coletor. Quando ele responder, as entregas da IA aparecem aqui.
-            </Vazio>
+            <Vazio titulo={tx("Fila de envio fora do alcance")}>
+              {tx("Ela mora no coletor. Quando ele responder, as entregas da IA aparecem aqui.")} </Vazio>
           )}
           {fila.tipo === "ok" && tickets.length === 0 && (
-            <Vazio titulo="A IA não está enviando nada agora">
-              Quando ela responder um cliente, a entrega aparece aqui no ritmo humano.
-            </Vazio>
+            <Vazio titulo={tx("A IA não está enviando nada agora")}>
+              {tx("Quando ela responder um cliente, a entrega aparece aqui no ritmo humano.")} </Vazio>
           )}
           {tickets.slice(0, TICKETS_VISIVEIS).map((t) => {
             const chat = chats[t.slug] ?? { nome: t.slug, avatarPath: null };
@@ -187,22 +186,21 @@ export function CardIa({ ia, chats }: { ia: DadosHoje["ia"]; chats: DadosHoje["c
                   <span className="inline-flex shrink-0 items-center gap-1.5 text-[12.5px] font-medium text-id-ia">
                     <Icone nome="spark" />
                     <span className="font-mono tabular-nums">
-                      {t.enviados} de {t.total}
+                      {t.enviados} {tx("de")} {t.total}
                     </span>
                   </span>
                 ) : (
                   <LinkBotao href={rotas.chat(t.slug)} tamanho="sm">
-                    Abrir
-                  </LinkBotao>
+                    {tx("Abrir")} </LinkBotao>
                 )}
               </Linha>
             );
           })}
         </div>
         <div className="mt-3 grid shrink-0 grid-cols-3 rounded-[8px] bg-surface-2 shadow-[inset_0_0_0_1px_var(--color-line)]">
-          <Par primeiro n={ia.enviadasHoje} rotulo="enviadas hoje" />
-          <Par n={ia.interrompidasHoje} rotulo="interrompidas" />
-          <Par n={ia.autonomo} rotulo="no autônomo" />
+          <Par primeiro n={ia.enviadasHoje} rotulo={tx("enviadas hoje")} />
+          <Par n={ia.interrompidasHoje} rotulo={tx("interrompidas")} />
+          <Par n={ia.autonomo} rotulo={tx("no autônomo")} />
         </div>
       </div>
     </Card>

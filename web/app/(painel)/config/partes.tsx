@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { mensagemDe } from "@/app/components/pedirJson";
 import { Aviso, Button, Icone, Input } from "@/app/components/ui";
+import { useTx } from "@/app/components/I18nProvider";
 
 /** Campo numérico com a unidade "min" dentro, à direita. */
 export function CampoMinutos({
@@ -16,6 +17,7 @@ export function CampoMinutos({
   aoMudar: (v: string) => void;
   invalido?: boolean;
 }) {
+  const tx = useTx();
   return (
     <div className="relative">
       <Input
@@ -28,7 +30,7 @@ export function CampoMinutos({
         aria-invalid={invalido || undefined}
         className="pr-12 font-mono tabular-nums"
       />
-      <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[12.5px] text-fg-faint">min</span>
+      <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[12.5px] text-fg-faint">{tx("min")}</span>
     </div>
   );
 }
@@ -78,6 +80,7 @@ export function RodapeSalvar({
   aoSalvar: () => void;
   rotulo?: string;
 }) {
+  const tx = useTx();
   return (
     <>
       <span className="min-w-0 truncate">{info}</span>
@@ -86,11 +89,10 @@ export function RodapeSalvar({
           {estado === "salvo" && (
             <span className="inline-flex items-center gap-1 text-ok">
               <Icone nome="check" tamanho={14} />
-              Salvo
-            </span>
+              {tx("Salvo")} </span>
           )}
           {estado === "erro" && <span className="text-danger">{erro}</span>}
-          {estado !== "salvo" && estado !== "erro" && alterado && <span className="text-fg-faint">Alterações não salvas</span>}
+          {estado !== "salvo" && estado !== "erro" && alterado && <span className="text-fg-faint">{tx("Alterações não salvas")}</span>}
         </span>
         <Button size="sm" variant={alterado ? "primary" : "subtle"} loading={estado === "salvando"} onClick={aoSalvar}>
           {rotulo}
@@ -120,13 +122,13 @@ export function Carregando({ linhas = 3, rotulo = "Carregando…" }: { linhas?: 
 
 /** Falha ao carregar o card, com a mensagem e um "Tentar de novo". */
 export function FalhaAoCarregar({ erro, aoTentar }: { erro: string; aoTentar: () => void }) {
+  const tx = useTx();
   return (
     <Aviso
       tom="erro"
       acoes={
         <Button size="sm" variant="subtle" onClick={aoTentar}>
-          Tentar de novo
-        </Button>
+          {tx("Tentar de novo")} </Button>
       }
     >
       {erro}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { IcRelogio } from "./icones";
+import { useTx } from "@/app/components/I18nProvider";
 
 interface Pendencia {
   slug: string;
@@ -11,6 +12,7 @@ interface Pendencia {
 
 /** Pílula âmbar com quantos clientes o radar vê sem resposta (fonte: /api/radar); filtra quem espera. */
 export function RadarBadge({ onClick }: { onClick?: () => void }) {
+  const tx = useTx();
   const [pendencias, setPendencias] = useState<Pendencia[]>([]);
   const [ativo, setAtivo] = useState(false);
 
@@ -50,8 +52,7 @@ export function RadarBadge({ onClick }: { onClick?: () => void }) {
     >
       <IcRelogio className="h-3.5 w-3.5" />
       <span>
-        <span className="font-mono tabular-nums">{pendencias.length}</span> sem resposta no radar
-      </span>
+        <span className="font-mono tabular-nums">{pendencias.length}</span> {tx("sem resposta no radar")} </span>
     </button>
   );
 }

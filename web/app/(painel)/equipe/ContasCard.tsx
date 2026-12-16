@@ -2,6 +2,7 @@
 
 import { Avatar, Badge, Button, Card, cn, Icone } from "@/app/components/ui";
 import type { UsuarioPublico } from "./tipos";
+import { useTx } from "@/app/components/I18nProvider";
 
 /** Lista das contas da equipe; a escolhida fica marcada como na fila da Caixa. */
 export function ContasCard({
@@ -18,30 +19,29 @@ export function ContasCard({
   aoEscolher: (login: string) => void;
   aoCriar: () => void;
 }) {
+  const tx = useTx();
   return (
     <Card
       largura="p"
       className="min-[1021px]:sticky min-[1021px]:top-8"
-      titulo="Contas"
+      titulo={tx("Contas")}
       icone={<Icone nome="users" />}
       meta={usuarios && usuarios.length > 0 ? <span className="font-mono tabular-nums">{usuarios.length}</span> : undefined}
       rodape={
         usuarios && usuarios.length > 0 ? (
           <Button variant="ghost" size="sm" className="-ml-2.5" onClick={aoCriar}>
             <Icone nome="plus" tamanho={14} />
-            Nova conta
-          </Button>
+            {tx("Nova conta")} </Button>
         ) : undefined
       }
     >
       {!usuarios ? (
-        <p className="py-2 text-[13px] text-fg-faint">Carregando…</p>
+        <p className="py-2 text-[13px] text-fg-faint">{tx("Carregando…")}</p>
       ) : usuarios.length === 0 ? (
         <div className="py-3">
-          <p className="text-[13.5px] font-medium text-fg">Nenhuma conta ainda</p>
+          <p className="text-[13.5px] font-medium text-fg">{tx("Nenhuma conta ainda")}</p>
           <p className="mt-1 text-[13px] leading-relaxed text-fg-faint">
-            Crie a primeira ao lado. A pessoa entra pelo mesmo link do painel e só vê as conversas que você liberar.
-          </p>
+            {tx("Crie a primeira ao lado. A pessoa entra pelo mesmo link do painel e só vê as conversas que você liberar.")} </p>
         </div>
       ) : (
         <ul className="-mx-2 flex flex-col gap-0.5">
@@ -64,7 +64,7 @@ export function ContasCard({
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">
                       <span className={cn("truncate text-[13.5px] font-medium", u.ativo ? "text-fg" : "text-fg-dim")}>{u.nome}</span>
-                      {!u.ativo && <Badge>desativada</Badge>}
+                      {!u.ativo && <Badge>{tx("desativada")}</Badge>}
                     </span>
                     <span className="mt-0.5 block truncate text-[12.5px] text-fg-faint">
                       @{u.login} · <span className="font-mono tabular-nums">{u.chats.length}</span>{" "}
@@ -72,8 +72,8 @@ export function ContasCard({
                     </span>
                   </span>
                   {pendente && (
-                    <span title="Conversas marcadas e não salvas" className="h-2 w-2 shrink-0 rounded-full bg-warn-mark">
-                      <span className="sr-only">Conversas marcadas e não salvas</span>
+                    <span title={tx("Conversas marcadas e não salvas")} className="h-2 w-2 shrink-0 rounded-full bg-warn-mark">
+                      <span className="sr-only">{tx("Conversas marcadas e não salvas")}</span>
                     </span>
                   )}
                 </button>

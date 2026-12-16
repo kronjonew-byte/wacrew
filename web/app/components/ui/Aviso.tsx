@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { cn } from "./cn";
 import { Icone } from "./Icone";
+import { useTx } from "@/app/components/I18nProvider";
 
 type Tom = "info" | "ok" | "erro";
 
@@ -30,6 +31,7 @@ export function Aviso({
   aoFechar?: () => void;
   className?: string;
 }) {
+  const tx = useTx();
   return (
     <div
       role={tom === "erro" ? "alert" : "status"}
@@ -43,7 +45,7 @@ export function Aviso({
             <button
               type="button"
               onClick={aoFechar}
-              aria-label="Fechar aviso"
+              aria-label={tx("Fechar aviso")}
               className="focus-ring grid h-7 w-7 place-items-center rounded-control text-current opacity-70 transition-opacity hover:opacity-100"
             >
               <Icone nome="x" tamanho={14} />

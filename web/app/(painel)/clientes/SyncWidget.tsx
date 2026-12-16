@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/app/components/ui";
 import { IcSincronizar } from "./icones";
+import { useTx } from "@/app/components/I18nProvider";
 
 interface Info {
   proximaExecucao: string | null;
@@ -15,6 +16,7 @@ interface Info {
  * sincronização automática e o clique como intervenção manual (não é o caminho normal).
  */
 export function SyncWidget({ className }: { className?: string }) {
+  const tx = useTx();
   const router = useRouter();
   const [info, setInfo] = useState<Info | null>(null);
   const [agora, setAgora] = useState(() => Date.now());
@@ -82,8 +84,7 @@ export function SyncWidget({ className }: { className?: string }) {
           "sincronizar"
         ) : (
           <>
-            <span className="font-mono tabular-nums">{faltamMin}</span> min
-          </>
+            <span className="font-mono tabular-nums">{faltamMin}</span> {tx("min")} </>
         )}
       </span>
     </button>

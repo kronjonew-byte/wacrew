@@ -10,6 +10,7 @@ import type { GroupWithTags } from "@/lib/config";
 import { comportamentoDeRolagem } from "@/lib/movimento";
 import { analisarNumero, formatarTelefone } from "@/lib/numero-whatsapp";
 import { slugify } from "@/lib/slug";
+import { useTx } from "@/app/components/I18nProvider";
 
 type Modo = "grupo" | "contato";
 
@@ -28,6 +29,7 @@ function soDigitos(s: string): string {
  * mandar a primeira mensagem. A mensagem sai na hora; o grupo passa a ser monitorado e a conversa abre.
  */
 export function NovaConversa({ modo }: { modo: Modo }) {
+  const tx = useTx();
   const router = useRouter();
 
   const [grupos, setGrupos] = useState<GroupWithTags[] | null>(null);
@@ -161,13 +163,13 @@ export function NovaConversa({ modo }: { modo: Modo }) {
     <>
       <CabecalhoPagina
         variante="barra"
-        titulo="Nova conversa"
+        titulo={tx("Nova conversa")}
         subtitulo={
           <span className="max-[860px]:hidden">{modo === "grupo" ? "Primeira mensagem num grupo" : "Mensagem direta para um contato ou número"}</span>
         }
         acoes={
           <Segmentado
-            rotulo="Conversa com"
+            rotulo={tx("Conversa com")}
             valor={modo}
             opcoes={[
               { valor: "grupo", rotulo: "Grupo", href: "/novo" },
@@ -188,8 +190,7 @@ export function NovaConversa({ modo }: { modo: Modo }) {
               modo === "contato" ? (
                 <Button variant="ghost" size="sm" onClick={digitarNumero}>
                   <Icone nome="phone" tamanho={14} />
-                  Digitar número
-                </Button>
+                  {tx("Digitar número")} </Button>
               ) : undefined
             }
           >
@@ -227,18 +228,18 @@ export function NovaConversa({ modo }: { modo: Modo }) {
               }}
             >
               <Card
-                titulo="Mensagem"
+                titulo={tx("Mensagem")}
                 icone={<Icone nome="send" />}
                 rodape={
                   <>
-                    <span className="min-w-0 truncate">Sai na hora, pelo seu número.</span>
+                    <span className="min-w-0 truncate">{tx("Sai na hora, pelo seu número.")}</span>
                     <Button type="submit" size="sm" className="ml-auto" disabled={!podeEnviar} loading={enviando}>
                       {enviando ? "Enviando…" : modo === "grupo" ? "Iniciar conversa" : "Enviar mensagem"}
                     </Button>
                   </>
                 }
               >
-                <span className="mb-1.5 block text-[12.5px] font-medium text-fg-dim">Para</span>
+                <span className="mb-1.5 block text-[12.5px] font-medium text-fg-dim">{tx("Para")}</span>
                 {modo === "grupo" ? (
                   grupo ? (
                     <Destino
@@ -248,18 +249,18 @@ export function NovaConversa({ modo }: { modo: Modo }) {
                       aoTrocar={() => setGrupo(null)}
                     />
                   ) : (
-                    <Vazio>Escolha um grupo na lista.</Vazio>
+                    <Vazio>{tx("Escolha um grupo na lista.")}</Vazio>
                   )
                 ) : manual ? (
                   <div>
                     <Field
-                      label="Número com DDI"
+                      label={tx("Número com DDI")}
                       htmlFor="novo-numero"
                       error={mostrarErroNumero && !analise.valido ? (analise.erro ?? "Informe o número com DDI.") : undefined}
                       hint={
                         analise.valido ? (
                           <>
-                            Vai para <span className="font-mono text-fg">{analise.exibicao}</span>.
+                            {tx("Vai para")} <span className="font-mono text-fg">{analise.exibicao}</span>.
                             {analise.aviso && <span className="mt-1 block text-warn">{analise.aviso}</span>}
                           </>
                         ) : (
@@ -284,8 +285,7 @@ export function NovaConversa({ modo }: { modo: Modo }) {
                       />
                     </Field>
                     <Button variant="ghost" size="sm" className="mt-1 -ml-2.5" onClick={() => setManual(false)}>
-                      Escolher da lista
-                    </Button>
+                      {tx("Escolher da lista")} </Button>
                   </div>
                 ) : contato ? (
                   <Destino
@@ -297,15 +297,14 @@ export function NovaConversa({ modo }: { modo: Modo }) {
                   />
                 ) : (
                   <Vazio>
-                    Escolha um contato na lista ou{" "}
+                    {tx("Escolha um contato na lista ou")}{" "}
                     <button type="button" onClick={digitarNumero} className="focus-ring rounded-tag font-medium text-accent hover:underline">
-                      digite o número
-                    </button>
+                      {tx("digite o número")} </button>
                     .
                   </Vazio>
                 )}
 
-                <Field label="Mensagem" htmlFor="novo-texto" error={erro ?? undefined} className="mt-4">
+                <Field label={tx("Mensagem")} htmlFor="novo-texto" error={erro ?? undefined} className="mt-4">
                   <Textarea
                     id="novo-texto"
                     ref={textoRef}
@@ -382,6 +381,7 @@ function Destino({
   alerta?: boolean;
   aoTrocar: () => void;
 }) {
+  const tx = useTx();
   return (
     <div className="flex items-center gap-3 rounded-control border border-line bg-surface-2 px-3 py-2.5">
       <Avatar nome={nome} tipo={tipo} tamanho="md" />
@@ -390,8 +390,7 @@ function Destino({
         <p className={cn("truncate text-[12.5px]", alerta ? "text-danger" : tipo === "dm" ? "font-mono text-fg-faint" : "text-fg-faint")}>{detalhe}</p>
       </div>
       <Button variant="ghost" size="sm" onClick={aoTrocar}>
-        Trocar
-      </Button>
+        {tx("Trocar")} </Button>
     </div>
   );
 }
@@ -416,12 +415,13 @@ function ListaGrupos({
   escolhido: string | null;
   aoEscolher: (g: GroupWithTags) => void;
 }) {
-  if (erro) return <p className="mt-4 text-[13px] text-danger">Não deu para carregar os grupos. {erro}</p>;
-  if (!grupos) return <p className="mt-4 text-[13px] text-fg-faint">Carregando os grupos…</p>;
+  const tx = useTx();
+  if (erro) return <p className="mt-4 text-[13px] text-danger">{tx("Não deu para carregar os grupos.")} {erro}</p>;
+  if (!grupos) return <p className="mt-4 text-[13px] text-fg-faint">{tx("Carregando os grupos…")}</p>;
   if (grupos.length === 0) {
-    return <EmptyState title="Nenhum grupo ainda" description="Conecte o WhatsApp em Configurações. Os grupos aparecem aqui sozinhos." />;
+    return <EmptyState title={tx("Nenhum grupo ainda")} description="Conecte o WhatsApp em Configurações. Os grupos aparecem aqui sozinhos." />;
   }
-  if (filtrados.length === 0) return <p className="py-8 text-center text-[13px] text-fg-faint">Nenhum grupo com esse nome.</p>;
+  if (filtrados.length === 0) return <p className="py-8 text-center text-[13px] text-fg-faint">{tx("Nenhum grupo com esse nome.")}</p>;
   return (
     <>
       <ul className="-mx-5 mt-3 max-h-[520px] overflow-y-auto border-t border-line">
@@ -435,8 +435,7 @@ function ListaGrupos({
                 <span className="min-w-0 flex-1 truncate text-[13.5px] text-fg">{g.name}</span>
                 {g.watch && (
                   <Badge variant="ok" dot>
-                    monitorado
-                  </Badge>
+                    {tx("monitorado")} </Badge>
                 )}
                 {atual && <Icone nome="check" className="text-accent" />}
               </button>
@@ -464,8 +463,9 @@ function ListaContatos({
   aoEscolher: (c: ContactEntry) => void;
   aoDigitar: () => void;
 }) {
-  if (erro) return <p className="mt-4 text-[13px] text-danger">Não deu para carregar os contatos. {erro}</p>;
-  if (!contatos) return <p className="mt-4 text-[13px] text-fg-faint">Carregando os contatos…</p>;
+  const tx = useTx();
+  if (erro) return <p className="mt-4 text-[13px] text-danger">{tx("Não deu para carregar os contatos.")} {erro}</p>;
+  if (!contatos) return <p className="mt-4 text-[13px] text-fg-faint">{tx("Carregando os contatos…")}</p>;
   if (filtrados.length === 0) {
     return (
       <EmptyState
@@ -473,8 +473,7 @@ function ListaContatos({
         description="Para falar com quem ainda não trocou mensagem com você, digite o número."
         acao={
           <Button size="sm" variant="subtle" onClick={aoDigitar}>
-            Digitar número
-          </Button>
+            {tx("Digitar número")} </Button>
         }
       />
     );
@@ -493,8 +492,8 @@ function ListaContatos({
                   <span className="block truncate text-[13.5px] text-fg">{c.name}</span>
                   <span className="block truncate font-mono text-[12px] text-fg-faint">{c.dmReady ? formatarTelefone(c.number) : "sem telefone"}</span>
                 </span>
-                {!c.dmReady && <Badge>sem DM</Badge>}
-                {c.role === "team" && <Badge variant="info">time</Badge>}
+                {!c.dmReady && <Badge>{tx("sem DM")}</Badge>}
+                {c.role === "team" && <Badge variant="info">{tx("time")}</Badge>}
                 {atual && <Icone nome="check" className="text-accent" />}
               </button>
             </li>
@@ -507,9 +506,10 @@ function ListaContatos({
 }
 
 function Excedente({ mostrados, total }: { mostrados: number; total: number }) {
+  const tx = useTx();
   return (
     <p className="mt-2 text-[12.5px] text-fg-faint">
-      Mostrando <span className="font-mono tabular-nums">{mostrados}</span> de{" "}
+      {tx("Mostrando")} <span className="font-mono tabular-nums">{mostrados}</span> {tx("de")}{" "}
       <span className="font-mono tabular-nums">{total.toLocaleString("pt-BR")}</span>. Refine a busca para achar o resto.
     </p>
   );

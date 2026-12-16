@@ -8,6 +8,7 @@ import { instanteLongo } from "@/lib/formatar-data";
 import { lerMinutos } from "@/lib/minutos";
 import { CampoMinutos, Carregando, FalhaAoCarregar, RodapeSalvar, useSalvar } from "./partes";
 import { ANCORA_CARD, type AoResumir } from "./secoes";
+import { useTx } from "@/app/components/I18nProvider";
 
 interface Reconciliador {
   intervaloMin?: number;
@@ -16,6 +17,7 @@ interface Reconciliador {
 
 /** Intervalo do reconciliador: confere nomes de grupo e busca buracos de histórico de tempos em tempos. */
 export function SincronizacaoCard({ aoResumir }: { aoResumir: AoResumir }) {
+  const tx = useTx();
   const { dados, erro, recarregar } = useCarregar<Reconciliador>("/api/reconciler");
   const [salvo, setSalvo] = useState("15");
   const [intervalo, setIntervalo] = useState("15");
@@ -49,7 +51,7 @@ export function SincronizacaoCard({ aoResumir }: { aoResumir: AoResumir }) {
 
   const ultima = dados?.status?.ultimaExecucao ?? null;
   const info = !dados ? null : ultima ? (
-    <span title={instanteLongo(ultima)}>Última execução {haQuanto(ultima)}</span>
+    <span title={instanteLongo(ultima)}>{tx("Última execução")} {haQuanto(ultima)}</span>
   ) : (
     "Ainda não rodou"
   );
@@ -59,7 +61,7 @@ export function SincronizacaoCard({ aoResumir }: { aoResumir: AoResumir }) {
       id="sincronizacao"
       largura="inteiro"
       className={ANCORA_CARD}
-      titulo="Sincronização automática"
+      titulo={tx("Sincronização automática")}
       icone={<Icone nome="refresh" />}
       rodape={
         dados ? (
@@ -74,10 +76,8 @@ export function SincronizacaoCard({ aoResumir }: { aoResumir: AoResumir }) {
       ) : (
         <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
           <p className="max-w-[56ch] min-w-0 flex-1 basis-[320px] text-[13.5px] leading-relaxed text-fg-dim">
-            De tempos em tempos o coletor confere os nomes dos grupos e busca buracos no histórico, direto do WhatsApp. Para
-            rodar fora de hora, use o botão de sincronizar em Clientes.
-          </p>
-          <Field label="Intervalo" htmlFor="sync-intervalo" error={invalido ?? undefined} className="w-44">
+            {tx("De tempos em tempos o coletor confere os nomes dos grupos e busca buracos no histórico, direto do WhatsApp. Para rodar fora de hora, use o botão de sincronizar em Clientes.")} </p>
+          <Field label={tx("Intervalo")} htmlFor="sync-intervalo" error={invalido ?? undefined} className="w-44">
             <CampoMinutos
               id="sync-intervalo"
               valor={intervalo}

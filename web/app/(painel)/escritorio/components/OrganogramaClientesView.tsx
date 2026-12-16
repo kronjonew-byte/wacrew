@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { MedidorUso } from '@/app/components/ui';
 import type { ClienteEscritorio } from '@/lib/escritorio-estado';
 import { CharSprite } from './CharSprite';
+import { useTx } from "@/app/components/I18nProvider";
 
 interface ItemOrganograma {
   id: number;
@@ -29,6 +30,7 @@ export function OrganogramaClientesView({
   selectedId,
   onSelectInOffice,
 }: OrganogramaClientesViewProps) {
+  const tx = useTx();
   const urgentes = itens.filter(
     (i) => i.cliente.aguardando && (i.cliente.band === 'hot' || i.cliente.band === 'warm'),
   );
@@ -85,12 +87,10 @@ export function OrganogramaClientesView({
                   👑 Central de Operações · WACrew
                 </span>
                 <span className="rounded border border-warn-mark/40 bg-warn-bg px-2 py-0.5 text-[11px] font-bold text-warn">
-                  {itens.length} clientes no escritório
-                </span>
+                  {itens.length} {tx("clientes no escritório")} </span>
               </div>
               <p className="mt-1 text-xs font-medium text-fg-dim">
-                {urgentes.length + aguardando.length} aguardando resposta · {emDia.length} em dia
-                {receitaTotal > 0 ? ` · MRR ${BRL.format(receitaTotal)}` : ''}
+                {urgentes.length + aguardando.length} {tx("aguardando resposta ·")} {emDia.length} {tx("em dia")} {receitaTotal > 0 ? ` · MRR ${BRL.format(receitaTotal)}` : ''}
               </p>
             </div>
           </div>
@@ -119,8 +119,7 @@ export function OrganogramaClientesView({
 
               {sec.lista.length === 0 ? (
                 <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-line py-10 text-xs font-medium text-fg-dim">
-                  Nenhum cliente nesta fila
-                </div>
+                  {tx("Nenhum cliente nesta fila")} </div>
               ) : (
                 <div className="space-y-2.5">
                   {sec.lista.map(({ id, palette, cliente, autonomo }) => {
@@ -221,16 +220,14 @@ export function OrganogramaClientesView({
                                 <div className="flex items-center gap-1.5">
                                   {autonomo && (
                                     <span className="rounded border border-accent-line bg-accent-soft px-1.5 py-0.5 text-[10px] font-bold text-info">
-                                      Autônomo
-                                    </span>
+                                      {tx("Autônomo")} </span>
                                   )}
                                   <Link
                                     href={`/g/${encodeURIComponent(cliente.slug)}`}
                                     onClick={(e) => e.stopPropagation()}
                                     className="rounded border border-line bg-surface px-2 py-0.5 text-[10px] font-semibold text-fg hover:border-accent"
                                   >
-                                    Abrir chat →
-                                  </Link>
+                                    {tx("Abrir chat →")} </Link>
                                 </div>
                               </div>
                             </div>

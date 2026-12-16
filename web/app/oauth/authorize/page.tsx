@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ErroOAuth, validarAutorizacao } from "@/lib/oauth/core";
 import { ehDono } from "@/lib/oauth/dono";
 import { comEstado } from "@/lib/oauth/store";
+import { Tx } from "@/app/components/I18nProvider";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: { absolute: "Conectar ao WACrew" } };
@@ -41,7 +42,7 @@ export default async function AutorizarPage({ searchParams }: { searchParams: Pr
   if (!(await ehDono())) {
     return (
       <Moldura>
-        <p className="text-[14.5px] text-fg-dim">Só o dono deste painel pode conectar apps a ele.</p>
+        <p className="text-[14.5px] text-fg-dim"><Tx>{"Só o dono deste painel pode conectar apps a ele."}</Tx></p>
       </Moldura>
     );
   }
@@ -55,7 +56,7 @@ export default async function AutorizarPage({ searchParams }: { searchParams: Pr
   } catch (err) {
     return (
       <Moldura>
-        <h1 className="text-[20px] font-medium text-fg">Não deu para conectar</h1>
+        <h1 className="text-[20px] font-medium text-fg"><Tx>{"Não deu para conectar"}</Tx></h1>
         <p className="mt-2 text-[14.5px] text-fg-dim">
           {err instanceof ErroOAuth ? err.descricao : "Pedido de conexão inválido."}
         </p>
@@ -74,10 +75,9 @@ export default async function AutorizarPage({ searchParams }: { searchParams: Pr
   return (
     <Moldura>
       <h1 className="text-balance text-[22px] font-medium leading-tight text-fg">
-        Conectar <span className="font-semibold">{nome}</span> a este WhatsApp?
-      </h1>
+        <Tx>{"Conectar"}</Tx> <span className="font-semibold">{nome}</span> <Tx>{"a este WhatsApp?"}</Tx> </h1>
       <p className="mt-2 text-[14px] text-fg-dim">
-        O app vai usar as ferramentas do WACrew por esta conta. Depois de permitir, você volta para{" "}
+        <Tx>{"O app vai usar as ferramentas do WACrew por esta conta. Depois de permitir, você volta para"}</Tx>{" "}
         <span className="font-medium text-fg">{destino}</span>.
       </p>
       <form method="post" action="/api/oauth/authorize" className="mt-6 space-y-3">
@@ -85,21 +85,20 @@ export default async function AutorizarPage({ searchParams }: { searchParams: Pr
           <input key={k} type="hidden" name={k} value={v} />
         ))}
         <fieldset className="space-y-2">
-          <legend className="sr-only">O que o app pode fazer</legend>
+          <legend className="sr-only"><Tx>{"O que o app pode fazer"}</Tx></legend>
           <label className="flex cursor-pointer gap-3 rounded-xl border border-line p-3.5 has-[:checked]:border-accent">
             <input type="radio" name="escopo" value="leitura" defaultChecked className="mt-1" />
             <span>
-              <span className="block text-[14px] font-medium text-fg">Só leitura</span>
-              <span className="block text-[13px] text-fg-dim">Ler conversas, buscar, resumir e ver mídia.</span>
+              <span className="block text-[14px] font-medium text-fg"><Tx>{"Só leitura"}</Tx></span>
+              <span className="block text-[13px] text-fg-dim"><Tx>{"Ler conversas, buscar, resumir e ver mídia."}</Tx></span>
             </span>
           </label>
           <label className="flex cursor-pointer gap-3 rounded-xl border border-line p-3.5 has-[:checked]:border-accent">
             <input type="radio" name="escopo" value="envio" className="mt-1" />
             <span>
-              <span className="block text-[14px] font-medium text-fg">Leitura e envio</span>
+              <span className="block text-[14px] font-medium text-fg"><Tx>{"Leitura e envio"}</Tx></span>
               <span className="block text-[13px] text-fg-dim">
-                Também responder e mudar o estado dos chats, sempre pelo anti-flood e pela revisão de texto.
-              </span>
+                <Tx>{"Também responder e mudar o estado dos chats, sempre pelo anti-flood e pela revisão de texto."}</Tx> </span>
             </span>
           </label>
         </fieldset>
@@ -110,19 +109,17 @@ export default async function AutorizarPage({ searchParams }: { searchParams: Pr
             value="permitir"
             className="h-10 flex-1 rounded-xl bg-ink text-[14px] font-medium text-on-ink transition-opacity hover:opacity-90"
           >
-            Permitir
-          </button>
+            <Tx>{"Permitir"}</Tx> </button>
           <button
             type="submit"
             name="decisao"
             value="negar"
             className="h-10 rounded-xl border border-line-2 px-4 text-[14px] text-fg transition-colors hover:bg-surface-2"
           >
-            Negar
-          </button>
+            <Tx>{"Negar"}</Tx> </button>
         </div>
       </form>
-      <p className="mt-4 text-[12.5px] text-fg-mute">Dá para desconectar a qualquer momento em Configurações.</p>
+      <p className="mt-4 text-[12.5px] text-fg-mute"><Tx>{"Dá para desconectar a qualquer momento em Configurações."}</Tx></p>
     </Moldura>
   );
 }

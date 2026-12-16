@@ -3,6 +3,7 @@
 import { useStatusColetor } from "@/app/components/ConnectionDot";
 import { type EstadoColetor, compromissosRestantes, fraseDoDia, resumoDaFila, textoDaFila } from "@/lib/hoje";
 import { useHoje } from "./ProvedorHoje";
+import { useTx } from "@/app/components/I18nProvider";
 
 /** A frase do cabeçalho: o que vem da nuvem entra quando chega (e fica de fora se não chegar). */
 export function FraseDoDia({ esperando }: { esperando: number }) {
@@ -49,9 +50,10 @@ export function ValorColetor({ inicial, grupos }: { inicial: EstadoColetor; grup
 
 /** Quantas conversas a IA tem na fila agora e o que vem em seguida. */
 export function ValorComIa() {
+  const tx = useTx();
   const { fila } = useHoje();
   if (fila.tipo === "carregando") {
-    return <small className="font-sans text-[12.5px] font-normal tracking-normal text-fg-faint">lendo a fila…</small>;
+    return <small className="font-sans text-[12.5px] font-normal tracking-normal text-fg-faint">{tx("lendo a fila…")}</small>;
   }
   const resumo = fila.tipo === "ok" ? resumoDaFila(fila.tickets) : null;
   return (

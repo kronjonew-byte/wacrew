@@ -19,6 +19,7 @@ import { BarraClientes, type FiltrosExtras } from "./BarraClientes";
 import { KanbanBoard } from "./KanbanBoard";
 import { MetricasResumo } from "./MetricasResumo";
 import { TabelaClientes } from "./TabelaClientes";
+import { useTx } from "@/app/components/I18nProvider";
 
 type Modo = "tabela" | "quadro";
 type Contexto = "trabalho" | "tudo";
@@ -54,6 +55,7 @@ function gravar(chave: string, valor: string | null) {
 
 /** Tabela e Quadro dos clientes, com os filtros, a ordem e as colunas guardados no navegador. */
 export function ClientesView({ linhas, kanban, agoraMs }: { linhas: ClienteLinha[]; kanban: KanbanState; agoraMs: number }) {
+  const tx = useTx();
   const router = useRouter();
   const [modo, setModo] = useState<Modo>("tabela");
   const [contexto, setContexto] = useState<Contexto>("trabalho");
@@ -137,12 +139,11 @@ export function ClientesView({ linhas, kanban, agoraMs }: { linhas: ClienteLinha
 
   const vazio = comFiltro ? (
     <EmptyState
-      title="Nenhum cliente com esses filtros"
+      title={tx("Nenhum cliente com esses filtros")}
       description="Tire um filtro ou mude a busca para ver mais gente."
       acao={
         <Button variant="subtle" size="sm" onClick={limparFiltros}>
-          Limpar filtros
-        </Button>
+          {tx("Limpar filtros")} </Button>
       }
     />
   ) : (
@@ -160,22 +161,21 @@ export function ClientesView({ linhas, kanban, agoraMs }: { linhas: ClienteLinha
     <div className="flex min-h-0 flex-1 flex-col">
       <CabecalhoPagina
         variante="barra"
-        titulo="Clientes"
+        titulo={tx("Clientes")}
         subtitulo={
           <span className="max-[860px]:hidden">
             {subtitulo}
             {esperando > 0 && (
               <>
                 {" · "}
-                <span className="font-mono tabular-nums">{esperando}</span> esperando resposta
-              </>
+                <span className="font-mono tabular-nums">{esperando}</span> {tx("esperando resposta")} </>
             )}
           </span>
         }
         acoes={
           <>
             <Segmentado<Modo>
-              rotulo="Exibição"
+              rotulo={tx("Exibição")}
               opcoes={[
                 { valor: "tabela", rotulo: "Tabela" },
                 { valor: "quadro", rotulo: "Quadro" },

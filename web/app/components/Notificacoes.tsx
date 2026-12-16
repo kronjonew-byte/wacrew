@@ -14,6 +14,7 @@ import { useRotas } from "./RotasPainel";
 import { haQuanto } from "./tempo";
 import { Avatar } from "./ui/Avatar";
 import { Icone } from "./ui/Icone";
+import { useTx } from "@/app/components/I18nProvider";
 
 export type GroupMeta = Pick<GroupSummary, "slug" | "name" | "avatarPath" | "muted">;
 
@@ -83,6 +84,7 @@ function tempoNotificacao(iso: string): string {
 }
 
 export function Notificacoes({ groups }: { groups: GroupMeta[] }) {
+  const tx = useTx();
   const router = useRouter();
   const pathname = usePathname();
   const rotas = useRotas();
@@ -438,12 +440,12 @@ export function Notificacoes({ groups }: { groups: GroupMeta[] }) {
         <div
           ref={painelRef}
           role="dialog"
-          aria-label="Notificações"
+          aria-label={tx("Notificações")}
           className="pop-in fixed bottom-3 left-[64px] z-50 flex max-h-[min(520px,calc(100dvh-24px))] w-[360px] flex-col overflow-hidden rounded-[12px] border border-line bg-surface [box-shadow:var(--float)] max-[860px]:inset-x-3 max-[860px]:bottom-[62px] max-[860px]:left-3 max-[860px]:w-auto"
         >
           <div className="flex items-center justify-between border-b border-line px-3.5 py-2.5">
             <div className="flex items-center gap-2">
-              <span className="text-[13.5px] font-semibold text-fg">Notificações</span>
+              <span className="text-[13.5px] font-semibold text-fg">{tx("Notificações")}</span>
               {itens.length > 0 && (
                 <span className="mono rounded-full bg-elevated px-1.5 py-0.5 text-[11px] text-fg-faint">
                   {itens.length}
@@ -456,12 +458,11 @@ export function Notificacoes({ groups }: { groups: GroupMeta[] }) {
                 onClick={marcarTodasComoLidas}
                 className="rounded-[6px] px-2 py-1 text-[11.5px] font-medium text-accent transition-colors hover:bg-accent-soft"
               >
-                Ler todas
-              </button>
+                {tx("Ler todas")} </button>
               <button
                 type="button"
                 onClick={() => setAberto(false)}
-                aria-label="Fechar notificações"
+                aria-label={tx("Fechar notificações")}
                 className="grid h-6 w-6 place-items-center rounded-[6px] text-fg-faint hover:bg-elevated hover:text-fg"
               >
                 <Icone nome="x" tamanho={14} />
@@ -470,7 +471,7 @@ export function Notificacoes({ groups }: { groups: GroupMeta[] }) {
           </div>
 
           <div className="flex items-center justify-between gap-2 border-b border-line bg-surface-2 px-2.5 py-1.5">
-            <div className="flex items-center gap-1" role="tablist" aria-label="Filtrar notificações">
+            <div className="flex items-center gap-1" role="tablist" aria-label={tx("Filtrar notificações")}>
               {(
                 [
                   { id: "todas", rotulo: "Todas" },
@@ -517,21 +518,19 @@ export function Notificacoes({ groups }: { groups: GroupMeta[] }) {
               } ${semNotificacao ? "cursor-not-allowed opacity-50" : ""}`}
             >
               <Icone nome="bell" tamanho={12} />
-              <span>Alerta do navegador</span>
+              <span>{tx("Alerta do navegador")}</span>
             </button>
           </div>
           {alertaBloqueado && !alertaNativo && !semNotificacao && (
             <p className="border-b border-line bg-surface-2 px-3.5 py-1.5 text-[11px] leading-snug text-fg-faint">
-              Notificações bloqueadas no navegador. Libere nas configurações do site para ativar
-              o alerta.
-            </p>
+              {tx("Notificações bloqueadas no navegador. Libere nas configurações do site para ativar o alerta.")} </p>
           )}
 
           <div className="min-h-0 flex-1 overflow-y-auto divide-y divide-line">
             {itensFiltrados.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-1.5 px-4 py-10 text-center">
                 <Icone nome="bell" tamanho={20} className="text-fg-mute" />
-                <p className="text-[12.5px] text-fg-faint">Nenhuma notificação recente</p>
+                <p className="text-[12.5px] text-fg-faint">{tx("Nenhuma notificação recente")}</p>
               </div>
             ) : (
               itensFiltrados.map((item) => {
@@ -641,7 +640,7 @@ export function Notificacoes({ groups }: { groups: GroupMeta[] }) {
                 <span className="truncate text-[12.5px] font-semibold text-fg">
                   {toast.chatNome}
                 </span>
-                <span className="mono text-[10px] text-fg-faint">agora</span>
+                <span className="mono text-[10px] text-fg-faint">{tx("agora")}</span>
               </div>
               <p className="mt-0.5 line-clamp-2 text-[12px] leading-[1.35] text-fg-dim">
                 {toast.tipo === "mensagem" &&
@@ -655,7 +654,7 @@ export function Notificacoes({ groups }: { groups: GroupMeta[] }) {
           <button
             type="button"
             onClick={() => setToast(null)}
-            aria-label="Fechar alerta"
+            aria-label={tx("Fechar alerta")}
             className="grid h-6 w-6 shrink-0 place-items-center rounded-[6px] text-fg-faint hover:bg-elevated hover:text-fg"
           >
             <Icone nome="x" tamanho={14} />

@@ -34,6 +34,7 @@ import {
   IcSilencio,
   IcSincronizar,
 } from "./icones";
+import { useTx } from "@/app/components/I18nProvider";
 
 const ICONE: Record<ColunaId | "cliente", ReactNode> = {
   cliente: <IcPessoas className="h-3.5 w-3.5" />,
@@ -94,6 +95,7 @@ export function TabelaClientes({
   /** Mostrado no lugar das linhas quando o filtro não deixa ninguém. */
   vazio: ReactNode;
 }) {
+  const tx = useTx();
   const algumLimite = linhas.some((l) => l.limite !== null);
   const rodape: Partial<Record<ColunaId, ReactNode>> = {
     contrato: totais.somaMensal > 0 ? `soma ${formatarReais(totais.somaMensal)}` : null,
@@ -108,7 +110,7 @@ export function TabelaClientes({
         <thead>
           <tr>
             <Cabecalho
-              rotulo="Cliente"
+              rotulo={tx("Cliente")}
               icone={ICONE.cliente}
               chave="nome"
               ordem={ordem}
@@ -225,6 +227,7 @@ function Linha({
   conhecidas: string[];
   agoraMs: number;
 }) {
+  const tx = useTx();
   const router = useRouter();
   const rotas = useRotas();
   const href = rotas.chat(l.slug);
@@ -250,15 +253,15 @@ function Linha({
           </Link>
           <Contador n={l.naoLidas} destaque={!l.silenciado} />
           {l.silenciado && (
-            <span title="Silenciado" className="text-fg-faint">
+            <span title={tx("Silenciado")} className="text-fg-faint">
               <IcSilencio className="h-3.5 w-3.5" />
-              <span className="sr-only">silenciado</span>
+              <span className="sr-only">{tx("silenciado")}</span>
             </span>
           )}
           {l.nota && (
             <span title={l.nota} className="text-fg-faint">
               <IcNota className="h-3.5 w-3.5" />
-              <span className="sr-only">nota: {l.nota}</span>
+              <span className="sr-only">{tx("nota:")} {l.nota}</span>
             </span>
           )}
         </span>
@@ -283,6 +286,7 @@ function Celula({
   conhecidas: string[];
   agoraMs: number;
 }) {
+  const tx = useTx();
   const classe = cn(TD, c.direita && "text-right", classeDaColuna(c, escolha));
   switch (c.id) {
     case "tipo":
@@ -310,7 +314,7 @@ function Celula({
       return (
         <td className={classe}>
           {l.limite === null ? (
-            <span className="text-[12.5px] text-fg-mute">sem limite</span>
+            <span className="text-[12.5px] text-fg-mute">{tx("sem limite")}</span>
           ) : (
             <MedidorUso
               compacto
@@ -341,9 +345,9 @@ function Celula({
         <td className={cn(classe, "font-mono tabular-nums text-fg-dim")} title={l.ultimaPreview ?? undefined}>
           <span className="inline-flex items-center gap-1.5">
             {l.desatualizado && (
-              <span title="O WhatsApp tem atividade mais nova que a última mensagem guardada; a sincronização vai buscar." className="text-warn">
+              <span title={tx("O WhatsApp tem atividade mais nova que a última mensagem guardada; a sincronização vai buscar.")} className="text-warn">
                 <IcSincronizar className="h-3.5 w-3.5" />
-                <span className="sr-only">pode estar desatualizado</span>
+                <span className="sr-only">{tx("pode estar desatualizado")}</span>
               </span>
             )}
             {rotuloUltimaMsg(l.ultimaTimestamp, agoraMs)}
@@ -383,6 +387,7 @@ function Celula({
 
 /** Etiquetas da linha: a célula toda abre o editor de sempre (sem botão extra ocupando largura). */
 function EtiquetasDaLinha({ slug, iniciais, conhecidas }: { slug: string; iniciais: string[]; conhecidas: string[] }) {
+  const tx = useTx();
   const [etiquetas, setEtiquetas] = useState(iniciais);
   const [editando, setEditando] = useState(false);
   const resto = etiquetas.slice(ETIQUETAS_NA_LINHA);
@@ -401,8 +406,7 @@ function EtiquetasDaLinha({ slug, iniciais, conhecidas }: { slug: string; inicia
             <span className="text-fg-mute group-hover:hidden [@media(hover:none)]:hidden">—</span>
             <span className="hidden items-center gap-1 text-[12px] text-fg-faint group-hover:inline-flex [@media(hover:none)]:inline-flex">
               <IcMais className="h-3 w-3" />
-              etiqueta
-            </span>
+              {tx("etiqueta")} </span>
           </>
         ) : (
           <>

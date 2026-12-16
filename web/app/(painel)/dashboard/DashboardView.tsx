@@ -9,6 +9,7 @@ import { dataCurta, instanteCurto, instanteLongo } from "@/lib/formatar-data";
 import type { SinalDoDia, TomSinal } from "@/lib/hoje";
 import { rotasPainel } from "@/lib/rotas-painel";
 import { FOCO } from "../_hoje/pecas";
+import { useTx } from "@/app/components/I18nProvider";
 
 async function postarTriagem(action: "resolved" | "muted" | "ignorarSinal", slug: string, value: string | boolean) {
   await fetch("/api/triage", {
@@ -97,6 +98,7 @@ export function DashboardView({
   sinais: SinalDoDia[];
   fotos: Record<string, string | null>;
 }) {
+  const tx = useTx();
   // null = estado inicial, mantém a ordem que já vem do modelo (montarDashboard):
   // mais sinais primeiro, depois mais mensagens de cliente, depois slug.
   const [coluna, setColuna] = useState<Coluna | null>(null);
@@ -164,11 +166,11 @@ export function DashboardView({
         <Card
           className="h-full"
           icone={<Icone nome="flag" />}
-          titulo="Sinais"
+          titulo={tx("Sinais")}
           meta={<span className="font-mono tabular-nums">{listaSinais.length}</span>}
           rodape={
             <>
-              <span>contrato, prazo e silêncio, o mais grave primeiro</span>
+              <span>{tx("contrato, prazo e silêncio, o mais grave primeiro")}</span>
               {listaSinais.length > SINAIS_INICIAIS && (
                 <button
                   type="button"
@@ -184,8 +186,7 @@ export function DashboardView({
         >
           {listaSinais.length === 0 ? (
             <p className="py-6 text-center text-[12.5px] text-fg-faint">
-              Nenhum sinal: contratos em dia e ninguém sem resposta há mais de 24 h.
-            </p>
+              {tx("Nenhum sinal: contratos em dia e ninguém sem resposta há mais de 24 h.")} </p>
           ) : (
             <ul>
               {(todosSinais ? listaSinais : listaSinais.slice(0, SINAIS_INICIAIS)).map((s) => (
@@ -211,7 +212,7 @@ export function DashboardView({
                   <span className="flex shrink-0 items-center gap-0.5">
                     <IconButton
                       size="sm"
-                      title="Ignorar este sinal"
+                      title={tx("Ignorar este sinal")}
                       aria-label={`Ignorar sinal de ${s.nome}`}
                       onClick={() => void ignorarSinal(s)}
                       className="h-7 w-7 text-fg-faint hover:text-fg"
@@ -220,7 +221,7 @@ export function DashboardView({
                     </IconButton>
                     <IconButton
                       size="sm"
-                      title="Silenciar conversa (ocultar de Sinais e da Caixa)"
+                      title={tx("Silenciar conversa (ocultar de Sinais e da Caixa)")}
                       aria-label={`Silenciar conversa ${s.nome}`}
                       onClick={() => void silenciarConversa(s.slug)}
                       className="h-7 w-7 text-fg-faint hover:text-fg"
@@ -235,7 +236,7 @@ export function DashboardView({
         </Card>
       </div>
 
-      <Card largura="p" icone={<Icone nome="table" />} titulo="Totais" meta="últimos 30 dias" className="self-start">
+      <Card largura="p" icone={<Icone nome="table" />} titulo={tx("Totais")} meta="últimos 30 dias" className="self-start">
         <Pares
           className="[&_dd]:font-mono [&_dd]:tabular-nums"
           itens={[
@@ -251,10 +252,10 @@ export function DashboardView({
       <Card
         largura="inteiro"
         icone={<Icone nome="package" />}
-        titulo="Contratos e entregas por cliente"
+        titulo={tx("Contratos e entregas por cliente")}
         meta="últimos 30 dias"
         className="[&>div]:px-0 [&>div]:pb-0"
-        rodape={<span className="font-mono tabular-nums">gerado em {instanteLongo(dados.geradoEm)}</span>}
+        rodape={<span className="font-mono tabular-nums">{tx("gerado em")} {instanteLongo(dados.geradoEm)}</span>}
       >
         <div className="overflow-x-auto border-t border-line">
           <table className="w-full min-w-[860px] border-separate border-spacing-0 text-[13px]">
@@ -292,8 +293,7 @@ export function DashboardView({
               {linhas.length === 0 ? (
                 <tr>
                   <td colSpan={COLUNAS.length} className="px-5 py-8 text-center text-[12.5px] text-fg-faint">
-                    Nenhum cliente com contrato ou entrega ainda. Os grupos monitorados aparecem aqui.
-                  </td>
+                    {tx("Nenhum cliente com contrato ou entrega ainda. Os grupos monitorados aparecem aqui.")} </td>
                 </tr>
               ) : (
                 linhas.map((l) => (
@@ -309,7 +309,7 @@ export function DashboardView({
                         <span aria-hidden className={cn("h-2 w-2 rounded-full", COR_ESTADO[l.contrato.estado])} />
                         {ROTULO_ESTADO[l.contrato.estado]}
                       </span>
-                      {l.contrato.fim && <span className="font-mono text-[12px] text-fg-faint"> · até {dataCurta(l.contrato.fim)}</span>}
+                      {l.contrato.fim && <span className="font-mono text-[12px] text-fg-faint"> {tx("· até")} {dataCurta(l.contrato.fim)}</span>}
                     </td>
                     <Numero>
                       {numero.format(l.msgsCliente30d)} / {numero.format(l.msgs30d)}

@@ -10,6 +10,7 @@ import { Button, Segmentado, cn, Icone } from "../ui";
 import { Kbd } from "../ui/Kbd";
 import { useListNav } from "../useListNav";
 import { InboxItem } from "./InboxItem";
+import { useTx } from "@/app/components/I18nProvider";
 
 export type DadosCaixa = DadosFila;
 
@@ -105,6 +106,7 @@ function Vazio({ titulo, children }: { titulo: string; children?: ReactNode }) {
  * cada 20 s); o que a IA está fazendo vem da fila de envio a cada 10 s.
  */
 export function ListaConversas({ dados, aviso, className }: { dados: DadosCaixa; aviso?: ReactNode; className?: string }) {
+  const tx = useTx();
   const rotas = useRotas();
   const dono = rotas.modo === "dono";
   const pathname = usePathname();
@@ -219,18 +221,18 @@ export function ListaConversas({ dados, aviso, className }: { dados: DadosCaixa;
   let posicao = -1;
 
   return (
-    <section aria-label="Caixa de entrada" className={cn("flex min-h-0 flex-col border-r border-line bg-surface max-[860px]:border-r-0", className)}>
+    <section aria-label={tx("Caixa de entrada")} className={cn("flex min-h-0 flex-col border-r border-line bg-surface max-[860px]:border-r-0", className)}>
       <header className="flex flex-col gap-3.5 border-b border-line px-5 pb-3.5 pt-5 max-[860px]:px-4 max-[860px]:pt-4">
         <div className="flex items-baseline gap-2.5">
-          <h1 className="whitespace-nowrap font-title text-[24px] font-medium leading-[1.1] tracking-[-0.01em] text-fg">Caixa de entrada</h1>
+          <h1 className="whitespace-nowrap font-title text-[24px] font-medium leading-[1.1] tracking-[-0.01em] text-fg">{tx("Caixa de entrada")}</h1>
           <span className="whitespace-nowrap font-mono text-[12px] tabular-nums text-fg-faint">
             {abertas === 0 ? "tudo em dia" : `${abertas} ${abertas === 1 ? "aberta" : "abertas"}`}
           </span>
           {dono && (
             <Link
               href="/novo"
-              title="Nova conversa"
-              aria-label="Nova conversa"
+              title={tx("Nova conversa")}
+              aria-label={tx("Nova conversa")}
               className="-my-1.5 ml-auto grid h-8 w-8 shrink-0 place-items-center self-center rounded-control text-fg-dim transition-colors hover:bg-elevated hover:text-fg max-[860px]:h-10 max-[860px]:w-10"
             >
               <Icone nome="plus" />
@@ -238,7 +240,7 @@ export function ListaConversas({ dados, aviso, className }: { dados: DadosCaixa;
           )}
         </div>
         <Segmentado
-          rotulo="Mostrar"
+          rotulo={tx("Mostrar")}
           valor={vista}
           aoMudar={mudarVista}
           className="max-[860px]:[&>button]:h-9"
@@ -250,7 +252,7 @@ export function ListaConversas({ dados, aviso, className }: { dados: DadosCaixa;
         />
         <label className="flex h-[34px] items-center gap-2 rounded-control border border-line-2 bg-surface px-2.5 text-fg-faint transition-colors focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--color-accent-soft)] max-[860px]:h-10">
           <Icone nome="search" />
-          <span className="sr-only">Filtrar a fila</span>
+          <span className="sr-only">{tx("Filtrar a fila")}</span>
           <input
             value={filtro}
             onChange={(e) => setFiltro(e.target.value)}
@@ -260,7 +262,7 @@ export function ListaConversas({ dados, aviso, className }: { dados: DadosCaixa;
                 e.currentTarget.blur();
               }
             }}
-            placeholder="Filtrar por cliente ou etiqueta…"
+            placeholder={tx("Filtrar por cliente ou etiqueta…")}
             autoComplete="off"
             spellCheck={false}
             className="min-w-0 flex-1 bg-transparent text-[14px] text-fg outline-none placeholder:text-fg-mute max-[860px]:text-[16px]"
@@ -269,7 +271,7 @@ export function ListaConversas({ dados, aviso, className }: { dados: DadosCaixa;
             <button
               type="button"
               onClick={() => setFiltro("")}
-              aria-label="Limpar filtro"
+              aria-label={tx("Limpar filtro")}
               className="-mr-1 grid h-6 w-6 place-items-center rounded-[6px] text-fg-faint hover:bg-elevated hover:text-fg"
             >
               <Icone nome="x" tamanho={14} />
@@ -280,39 +282,35 @@ export function ListaConversas({ dados, aviso, className }: { dados: DadosCaixa;
 
       {aviso}
 
-      <nav ref={listaRef} aria-label="Conversas da fila" className="min-h-0 flex-1 overflow-y-auto">
+      <nav ref={listaRef} aria-label={tx("Conversas da fila")} className="min-h-0 flex-1 overflow-y-auto">
         {fila.ordem.length === 0 && fila.secoes.every((s) => s.id !== "arquivadas" && s.id !== "paradas") ? (
           filtro.trim() ? (
             <Vazio titulo={`Nada encontrado para “${filtro.trim()}”`}>
-              <p>Tente outro nome ou etiqueta, ou procure em Todas.</p>
+              <p>{tx("Tente outro nome ou etiqueta, ou procure em Todas.")}</p>
               <Button variant="ghost" size="sm" className="mt-3" onClick={() => setFiltro("")}>
-                Limpar filtro
-              </Button>
+                {tx("Limpar filtro")} </Button>
             </Vazio>
           ) : vista === "esperando" ? (
-            <Vazio titulo="Ninguém esperando você">
-              <p>Quem escrever e ficar sem resposta aparece aqui, o mais antigo primeiro.</p>
+            <Vazio titulo={tx("Ninguém esperando você")}>
+              <p>{tx("Quem escrever e ficar sem resposta aparece aqui, o mais antigo primeiro.")}</p>
               <Button variant="ghost" size="sm" className="mt-3" onClick={() => mudarVista("todas")}>
-                Ver todas as conversas
-              </Button>
+                {tx("Ver todas as conversas")} </Button>
             </Vazio>
           ) : vista === "ia" ? (
-            <Vazio titulo="A IA não está cuidando de nenhuma conversa">
-              <p>Respostas agendadas ou saindo e perguntas esperando o seu OK aparecem aqui.</p>
+            <Vazio titulo={tx("A IA não está cuidando de nenhuma conversa")}>
+              <p>{tx("Respostas agendadas ou saindo e perguntas esperando o seu OK aparecem aqui.")}</p>
             </Vazio>
           ) : dono ? (
-            <Vazio titulo="Nenhuma conversa ainda">
+            <Vazio titulo={tx("Nenhuma conversa ainda")}>
               <p>
-                Conecte o WhatsApp em{" "}
+                {tx("Conecte o WhatsApp em")}{" "}
                 <Link href="/config" className="text-accent underline-offset-2 hover:underline">
-                  Configurações
-                </Link>{" "}
-                e ligue a captura dos grupos que você acompanha.
-              </p>
+                  {tx("Configurações")} </Link>{" "}
+                {tx("e ligue a captura dos grupos que você acompanha.")} </p>
             </Vazio>
           ) : (
-            <Vazio titulo="Nenhuma conversa liberada para você">
-              <p>Peça ao responsável para liberar os chats que você atende.</p>
+            <Vazio titulo={tx("Nenhuma conversa liberada para você")}>
+              <p>{tx("Peça ao responsável para liberar os chats que você atende.")}</p>
             </Vazio>
           )
         ) : (
@@ -333,8 +331,7 @@ export function ListaConversas({ dados, aviso, className }: { dados: DadosCaixa;
               />
               {s.id === "esperando" && s.total === 0 && !filtro.trim() && (
                 <p className="px-5 py-4 text-[13px] text-fg-faint max-[860px]:px-4">
-                  Ninguém esperando há menos de 7 dias. As conversas paradas ficam logo abaixo.
-                </p>
+                  {tx("Ninguém esperando há menos de 7 dias. As conversas paradas ficam logo abaixo.")} </p>
               )}
               {s.linhas.map((l) => {
                 posicao += 1;
@@ -361,18 +358,15 @@ export function ListaConversas({ dados, aviso, className }: { dados: DadosCaixa;
         <span className="inline-flex items-center gap-1.5">
           <Kbd>J</Kbd>
           <Kbd>K</Kbd>
-          navegar
-        </span>
+          {tx("navegar")} </span>
         {dono && (
           <span className="inline-flex items-center gap-1.5">
             <Kbd>E</Kbd>
-            resolver
-          </span>
+            {tx("resolver")} </span>
         )}
         <span className="inline-flex items-center gap-1.5">
           <Kbd>]</Kbd>
-          painel do cliente
-        </span>
+          {tx("painel do cliente")} </span>
       </footer>
     </section>
   );

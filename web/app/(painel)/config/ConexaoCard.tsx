@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { Badge, Card, Icone } from "@/app/components/ui";
 import type { CollectorStatus } from "@/lib/config";
 import { ANCORA_CARD, type AoResumir, type Resumo } from "./secoes";
+import { useTx } from "@/app/components/I18nProvider";
 
 type Conn = CollectorStatus["connection"];
 
@@ -52,6 +53,7 @@ function explicacao(conn: Conn, status: CollectorStatus | null): ReactNode {
 
 /** Conexão do coletor com o WhatsApp: estado ao vivo (a cada 2,5 s) e o QR quando é preciso parear. */
 export function ConexaoCard({ aoResumir }: { aoResumir: AoResumir }) {
+  const tx = useTx();
   const [status, setStatus] = useState<CollectorStatus | null>(null);
 
   useEffect(() => {
@@ -85,7 +87,7 @@ export function ConexaoCard({ aoResumir }: { aoResumir: AoResumir }) {
       id="conexao"
       largura="inteiro"
       className={ANCORA_CARD}
-      titulo="Conexão com o WhatsApp"
+      titulo={tx("Conexão com o WhatsApp")}
       icone={<Icone nome="phone" />}
       acoes={
         <Badge variant={estado.badge} dot>
@@ -109,6 +111,7 @@ const PASSOS = [
 ];
 
 function Pareamento({ qr }: { qr: string }) {
+  const tx = useTx();
   const [src, setSrc] = useState<string | null>(null);
 
   useEffect(() => {
@@ -122,9 +125,9 @@ function Pareamento({ qr }: { qr: string }) {
       <div className="grid h-[232px] w-[232px] shrink-0 place-items-center overflow-hidden rounded-card border border-line bg-surface-2">
         {src ? (
           // biome-ignore lint/performance/noImgElement: data URL local, next/image não cabe
-          <img src={src} alt="QR code para conectar o WhatsApp" width={232} height={232} />
+          <img src={src} alt={tx("QR code para conectar o WhatsApp")} width={232} height={232} />
         ) : (
-          <span className="text-[12.5px] text-fg-faint">Gerando o QR…</span>
+          <span className="text-[12.5px] text-fg-faint">{tx("Gerando o QR…")}</span>
         )}
       </div>
       <div className="min-w-[220px] flex-1">
@@ -139,9 +142,7 @@ function Pareamento({ qr }: { qr: string }) {
           ))}
         </ol>
         <p className="mt-4 max-w-[52ch] text-[12.5px] leading-relaxed text-fg-faint">
-          Use o celular do número que este painel atende. O código se renova sozinho; deixe esta tela aberta até aparecer
-          Conectado.
-        </p>
+          {tx("Use o celular do número que este painel atende. O código se renova sozinho; deixe esta tela aberta até aparecer Conectado.")} </p>
       </div>
     </div>
   );

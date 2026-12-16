@@ -23,6 +23,7 @@ import { PresenceLine } from "./PresenceLine";
 import { comportamentoDeRolagem } from "@/lib/movimento";
 import { checarSessao, useRotas } from "./RotasPainel";
 import { Avatar, Button, IconButton, Segmentado, cn, Icone } from "./ui";
+import { useTx } from "@/app/components/I18nProvider";
 
 function SeparadorDia({ iso, agora }: { iso: string; agora: number }) {
   return (
@@ -119,6 +120,7 @@ export function Timeline({
   /** O botão da IA no compositor abre o copiloto quando ele está desligado neste chat. */
   onAbrirCopiloto?: () => void;
 }) {
+  const tx = useTx();
   const [messages, setMessages] = useState<MessageView[]>(initial);
   const [totalCount, setTotalCount] = useState(total ?? initial.length);
   const [loadingOlder, setLoadingOlder] = useState(false);
@@ -402,8 +404,8 @@ export function Timeline({
     <>
       <header className="flex min-h-16 shrink-0 items-center gap-3 border-b border-line bg-surface px-5 max-[860px]:gap-2 max-[860px]:px-3">
         <IconButton
-          title="Voltar para a fila"
-          aria-label="Voltar para a fila"
+          title={tx("Voltar para a fila")}
+          aria-label={tx("Voltar para a fila")}
           onClick={() => router.push(rotas.caixa)}
           className="-ml-1 min-[861px]:hidden max-[860px]:h-10 max-[860px]:w-10"
         >
@@ -436,8 +438,8 @@ export function Timeline({
         {filterOptions.length > 1 && (
           <IconButton
             size="sm"
-            title="Mostrar só um tipo de mídia"
-            aria-label="Mostrar só um tipo de mídia"
+            title={tx("Mostrar só um tipo de mídia")}
+            aria-label={tx("Mostrar só um tipo de mídia")}
             aria-pressed={filtroAberto || filtroAtivo}
             active={filtroAberto || filtroAtivo}
             onClick={() => setFiltroAberto((v) => !v)}
@@ -451,7 +453,7 @@ export function Timeline({
 
       {(filtroAberto || filtroAtivo) && filterOptions.length > 1 && (
         <div className="flex shrink-0 items-center gap-3 border-b border-line bg-surface px-5 py-2 max-[860px]:px-3">
-          <Segmentado rotulo="Tipo de mensagem" valor={mediaFilter} aoMudar={setMediaFilter} opcoes={filterOptions} />
+          <Segmentado rotulo={tx("Tipo de mensagem")} valor={mediaFilter} aoMudar={setMediaFilter} opcoes={filterOptions} />
         </div>
       )}
 
@@ -471,8 +473,7 @@ export function Timeline({
                 <Button variant="ghost" size="sm" onClick={loadOlder} disabled={loadingOlder}>
                   {loadingOlder ? "Carregando…" : (
                     <>
-                      Carregar anteriores
-                      <span className="font-mono tabular-nums text-fg-faint">{new Intl.NumberFormat("pt-BR").format(Math.max(0, totalCount - messages.length))}</span>
+                      {tx("Carregar anteriores")} <span className="font-mono tabular-nums text-fg-faint">{new Intl.NumberFormat("pt-BR").format(Math.max(0, totalCount - messages.length))}</span>
                     </>
                   )}
                 </Button>
@@ -525,7 +526,7 @@ export function Timeline({
           <button
             type="button"
             onClick={jumpToBottom}
-            aria-label="Descer para o fim"
+            aria-label={tx("Descer para o fim")}
             className={cn(
               "pop-in absolute bottom-4 right-5 grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-fg-dim [box-shadow:var(--float)] transition-colors hover:text-fg",
             )}
