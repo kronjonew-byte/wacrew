@@ -171,7 +171,7 @@ export function QuemRespondeuRosca({ quem }: { quem: Painel["quem"] }) {
           {numero.format(total)}
         </text>
         <text x="80" y="99" textAnchor="middle" className="fill-fg-faint font-sans text-[11.5px]">
-          {total === 1 ? "resposta" : "respostas"}
+          <Tx>{total === 1 ? "resposta" : "respostas"}</Tx>
         </text>
       </svg>
       <div className="flex min-w-0 flex-col justify-center gap-1 self-stretch max-[480px]:w-full">
@@ -187,7 +187,7 @@ export function QuemRespondeuRosca({ quem }: { quem: Painel["quem"] }) {
               <span className="grid h-[22px] w-[22px] place-items-center rounded-[6px] bg-[color-mix(in_srgb,var(--c)_var(--tint),var(--color-surface))] text-[var(--c)]">
                 <Icone nome={e.icone} tamanho={13} />
               </span>
-              <b className="truncate font-medium">{q.rotulo}</b>
+              <b className="truncate font-medium"><Tx>{q.rotulo}</Tx></b>
               <span className="font-mono text-[12.5px] font-medium tabular-nums">
                 {q.pct}%<small className="ml-1.5 font-normal text-fg-faint">{numero.format(q.n)}</small>
               </span>
