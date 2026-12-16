@@ -94,7 +94,7 @@ export function TimeCard({ aoResumir }: { aoResumir: AoResumir }) {
           <CampoBusca valor={busca} aoMudar={setBusca} placeholder={tx("Buscar pessoa")} rotulo={tx("Buscar pessoa pelo nome")} className="mt-4 w-full max-w-[320px]" />
           {mostrados.length === 0 ? (
             <p className="py-6 text-center text-[13px] text-fg-faint">
-              {vista === "time" && !busca ? "Ninguém marcado ainda." : "Ninguém com esse nome."}
+              {vista === "time" && !busca ? tx("Ninguém marcado ainda.") : tx("Ninguém com esse nome.")}
             </p>
           ) : (
             <ul className="mt-3 -mr-2 max-h-[360px] overflow-y-auto border-t border-line pr-2">

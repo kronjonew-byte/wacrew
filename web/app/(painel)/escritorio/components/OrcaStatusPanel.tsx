@@ -294,7 +294,7 @@ export function OrcaStatusPanel({ snapshot, info, onClose, onRefresh }: OrcaStat
                 <span className="shrink-0 font-mono text-[10px] text-fg-dim">
                   {h.kind}
                   {h.platform ? ` · ${h.platform}` : ''}
-                  {h.connected ? '' : ' · desconectado'}
+                  {h.connected ? '' : " " + tx("· desconectado")}
                 </span>
               </li>
             ))}

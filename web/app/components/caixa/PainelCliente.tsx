@@ -257,7 +257,7 @@ export function PainelCliente({
           )}
           {dono.contrato?.nota && <p className="mt-3 text-[12.5px] leading-relaxed text-fg-dim">{dono.contrato.nota}</p>}
           <Button variant="ghost" size="sm" className="-ml-2.5 mt-2" aria-expanded={editandoContrato} onClick={() => setEditandoContrato((v) => !v)}>
-            {editandoContrato ? "Fechar edição" : "Editar contrato"}
+            {editandoContrato ? tx("Fechar edição") : tx("Editar contrato")}
           </Button>
           {editandoContrato && <ContratoForm slug={dados.slug} aoSalvar={onSalvo} />}
         </Secao>
@@ -278,7 +278,7 @@ export function PainelCliente({
               <li
                 key={p.id}
                 className="flex items-center gap-2 text-[13px]"
-                title={`${p.mensagens} ${p.mensagens === 1 ? "mensagem" : "mensagens"}, a última ${quandoCurto(p.ultimaEm, agora)}`}
+                title={`${p.mensagens} ${p.mensagens === 1 ? tx("mensagem") : tx("mensagens")}, a última ${quandoCurto(p.ultimaEm, agora)}`}
               >
                 <Avatar nome={p.nome} tipo="dm" tamanho="xs" />
                 <span className="min-w-0 flex-1 truncate text-fg">{p.nome}</span>

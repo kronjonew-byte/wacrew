@@ -59,7 +59,7 @@ export function LinkLinha({
           value={agente}
           onChange={(e) => aoAgente(e.target.value as ModoAgente)}
           disabled={!entrada.github}
-          title={entrada.github ? undefined : "Informe o repositório no GitHub para ligar o agente."}
+          title={entrada.github ? undefined : tx("Informe o repositório no GitHub para ligar o agente.")}
         >
           <option value="off">{tx("Sem agente")}</option>
           <option value="issue">Abre issue</option>

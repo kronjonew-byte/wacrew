@@ -16,11 +16,11 @@ export function ConectarGoogle({ configurado, aviso }: { configurado: boolean; a
       <CabecalhoPagina
         variante="barra"
         titulo={tx("Agenda")}
-        subtitulo={configurado ? "Google Agenda desconectado" : "Google Agenda ainda não configurado"}
+        subtitulo={configurado ? tx("Google Agenda desconectado") : tx("Google Agenda ainda não configurado")}
       />
       <div className="grid flex-1 place-items-center overflow-y-auto bg-bg p-8 max-[860px]:p-4">
         <Card
-          titulo={configurado ? "Conecte o Google Agenda" : "Configure o Google Agenda"}
+          titulo={configurado ? tx("Conecte o Google Agenda") : tx("Configure o Google Agenda")}
           icone={<IcCalendario />}
           className="w-full max-w-[480px]"
         >

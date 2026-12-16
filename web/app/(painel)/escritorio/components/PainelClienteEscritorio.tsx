@@ -487,7 +487,7 @@ export function PainelClienteEscritorio({
 
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             <span className="rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-fg-dim">
-              {cliente.tipo === 'dm' ? 'DM' : 'Grupo'}
+              {cliente.tipo === 'dm' ? 'DM' : tx("Grupo")}
             </span>
             {cliente.aguardando ? (
               <span
@@ -553,7 +553,7 @@ export function PainelClienteEscritorio({
         >
           {contatoCanalAtivo
             ? `Abrir DM: ${contatoCanalAtivo.nome.split(' ')[0]} →`
-            : 'Abrir conversa →'}
+            : tx("Abrir conversa →")}
         </Link>
 
         {cliente.aguardando && (
@@ -648,7 +648,7 @@ export function PainelClienteEscritorio({
             )
           ) : (
             <span className="rounded border border-line bg-elevated px-1.5 py-0.2 text-[9px] font-medium text-fg-dim">
-              {orcaAvailable ? 'Sem repo' : 'Offline'}
+              {orcaAvailable ? tx("Sem repo") : 'Offline'}
             </span>
           )}
         </button>
@@ -770,7 +770,7 @@ export function PainelClienteEscritorio({
                           {agenteSelecionado.state === 'working'
                             ? 'Trabalhando'
                             : agenteSelecionado.workingMode === 'monitoring'
-                              ? 'Plantão'
+                              ? tx("Plantão")
                               : 'Aguardando prompt'}
                         </span>
                         {agenteSelecionado.toolName && (
@@ -951,7 +951,7 @@ export function PainelClienteEscritorio({
                           <span className="font-mono font-medium text-fg-dim">
                             {agenteSelecionado.state === 'working'
                               ? '⚡ Gerando / Codando…'
-                              : 'Última resposta'}
+                              : tx("Última resposta")}
                           </span>
                         </div>
                         <div className="max-h-[300px] overflow-y-auto overscroll-contain whitespace-pre-wrap break-words font-sans text-[12px] leading-relaxed text-fg">
@@ -1112,7 +1112,7 @@ export function PainelClienteEscritorio({
               onClick={() => setMostrarFormContato((v) => !v)}
               className="rounded border border-line bg-surface px-2 py-0.5 text-[10px] font-semibold text-fg-dim hover:text-fg"
             >
-              {mostrarFormContato ? 'Cancelar' : '+ Vincular'}
+              {mostrarFormContato ? tx("Cancelar") : '+ Vincular'}
             </button>
           </div>
 
@@ -1163,7 +1163,7 @@ export function PainelClienteEscritorio({
                 disabled={salvandoContato}
                 className="w-full rounded bg-accent py-1 text-[11px] font-semibold text-accent-ink hover:opacity-90 disabled:opacity-50"
               >
-                {salvandoContato ? 'Vinculando…' : 'Salvar vínculo no projeto'}
+                {salvandoContato ? 'Vinculando…' : tx("Salvar vínculo no projeto")}
               </button>
             </form>
           )}
@@ -1240,7 +1240,7 @@ export function PainelClienteEscritorio({
                               dmUrgente ? 'bg-red-500' : 'bg-amber-500'
                             }`}
                           />
-                          {ct.waitingLabel ?? 'Aguardando'}
+                          {ct.waitingLabel ?? tx("Aguardando")}
                         </span>
                       ) : temDm ? (
                         <span className="font-mono text-[10px] font-medium text-fg-dim">
@@ -1282,7 +1282,7 @@ export function PainelClienteEscritorio({
                               aria-label={`Confirmar remoção de ${ct.nome}`}
                               className="rounded px-1 text-[10px] font-semibold text-danger hover:underline disabled:opacity-60"
                             >
-                              {removendoContato === ct.nome ? 'Removendo…' : 'Remover?'}
+                              {removendoContato === ct.nome ? 'Removendo…' : tx("Remover?")}
                             </button>
                             <button
                               type="button"
@@ -1396,7 +1396,7 @@ export function PainelClienteEscritorio({
                 onClick={handleSalvarNota}
                 className="rounded bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-ink hover:opacity-90 disabled:opacity-50"
               >
-                {salvandoNota ? 'Salvando…' : 'Salvar'}
+                {salvandoNota ? tx("Salvando…") : 'Salvar'}
               </button>
             )}
           </div>
@@ -1451,7 +1451,7 @@ export function PainelClienteEscritorio({
                   >
                     <div className="mb-0.5 flex items-center justify-between gap-2 text-[10.5px] text-fg-dim">
                       <span className="truncate font-bold text-fg">
-                        {ehMinha ? 'Você' : m.senderName || 'Cliente'}
+                        {ehMinha ? tx("Você") : m.senderName || tx("Cliente")}
                       </span>
                       <div className="flex shrink-0 items-center gap-1.5">
                         {!ehMinha && m.text && orcaInfo && (

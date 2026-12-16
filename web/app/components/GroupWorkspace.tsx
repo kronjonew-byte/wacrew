@@ -159,9 +159,9 @@ export function GroupWorkspace({
       {dono && (
         <span
           className="inline-flex h-[22px] shrink-0 items-center whitespace-nowrap rounded-tag px-2 text-[12px] font-medium text-fg-dim shadow-[inset_0_0_0_1px_var(--color-line-2)] max-[1180px]:hidden"
-          title={dono.autonomo ? "A IA envia direto nesta conversa" : "A IA mostra o texto e espera o seu OK antes de enviar"}
+          title={dono.autonomo ? tx("A IA envia direto nesta conversa") : "A IA mostra o texto e espera o seu OK antes de enviar"}
         >
-          {dono.autonomo ? "autônomo" : "com confirmação"}
+          {dono.autonomo ? "autônomo" : tx("com confirmação")}
         </span>
       )}
       {dono && (
@@ -170,8 +170,8 @@ export function GroupWorkspace({
           aria-pressed={silenciado}
           active={silenciado}
           onClick={silenciar}
-          title={silenciado ? "Voltar a mostrar esta conversa em Esperando você" : "Silenciar: a conversa sai de Esperando você"}
-          aria-label={silenciado ? "Deixar de silenciar a conversa" : "Silenciar a conversa"}
+          title={silenciado ? tx("Voltar a mostrar esta conversa em Esperando você") : tx("Silenciar: a conversa sai de Esperando você")}
+          aria-label={silenciado ? tx("Deixar de silenciar a conversa") : tx("Silenciar a conversa")}
           className="max-[860px]:hidden"
         >
           <Icone nome="mute" />
@@ -196,7 +196,7 @@ export function GroupWorkspace({
         active={painelVisivel}
         onClick={alternarPainel}
         title={tx("Painel do cliente (])")}
-        aria-label={painelVisivel ? "Fechar o painel do cliente" : "Abrir o painel do cliente"}
+        aria-label={painelVisivel ? tx("Fechar o painel do cliente") : tx("Abrir o painel do cliente")}
         className="max-[860px]:h-10 max-[860px]:w-10"
       >
         <Icone nome="panel" />

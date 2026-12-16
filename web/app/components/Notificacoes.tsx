@@ -420,8 +420,8 @@ export function Notificacoes({ groups }: { groups: GroupMeta[] }) {
         aria-haspopup="dialog"
         aria-expanded={aberto}
         onClick={alternarPainel}
-        title={naoLidas > 0 ? `Notificações (${naoLidas} novas)` : "Notificações"}
-        aria-label={naoLidas > 0 ? `Notificações, ${naoLidas} não lidas` : "Notificações"}
+        title={naoLidas > 0 ? `Notificações (${naoLidas} novas)` : tx("Notificações")}
+        aria-label={naoLidas > 0 ? `Notificações, ${naoLidas} não lidas` : tx("Notificações")}
         className={`relative grid h-[38px] w-[38px] place-items-center rounded-[9px] transition-colors ${
           aberto
             ? "bg-accent-soft text-accent"
@@ -474,8 +474,8 @@ export function Notificacoes({ groups }: { groups: GroupMeta[] }) {
             <div className="flex items-center gap-1" role="tablist" aria-label={tx("Filtrar notificações")}>
               {(
                 [
-                  { id: "todas", rotulo: "Todas" },
-                  { id: "mensagens", rotulo: "Mensagens" },
+                  { id: "todas", rotulo: tx("Todas") },
+                  { id: "mensagens", rotulo: tx("Mensagens") },
                   { id: "sistema", rotulo: "Sistema" },
                 ] as const
               ).map((t) => {
@@ -508,8 +508,8 @@ export function Notificacoes({ groups }: { groups: GroupMeta[] }) {
               onClick={alternarAlertaNativo}
               title={
                 semNotificacao
-                  ? "Notificações nativas não são suportadas neste navegador"
-                  : "Disparar notificação nativa do navegador quando chegar mensagem nova"
+                  ? tx("Notificações nativas não são suportadas neste navegador")
+                  : tx("Disparar notificação nativa do navegador quando chegar mensagem nova")
               }
               className={`flex items-center gap-1 rounded-[6px] px-2 py-1 text-[11px] font-medium transition-colors ${
                 alertaNativo

@@ -210,7 +210,7 @@ function PollCard({ poll }: { poll: PollView }) {
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-accent" aria-hidden>
           <path d="M18 20V10M12 20V4M6 20v-6" />
         </svg>
-        {tx("Enquete")}{poll.multiSelect ? ", várias respostas" : ""}
+        {tx("Enquete")}{poll.multiSelect ? tx(", várias respostas") : ""}
       </div>
       <p className="mb-2.5 font-medium leading-snug text-fg">{poll.question}</p>
       <ul className="space-y-1.5">
@@ -627,7 +627,7 @@ function Transcribe({
           {longa && !inteira ? `${transcript.slice(0, TRANSCRICAO_CURTA).trimEnd()}… ` : `${transcript} `}
           {longa && (
             <button type="button" onClick={() => setInteira((v) => !v)} className="text-[12.5px] font-medium text-accent hover:underline">
-              {inteira ? "ver menos" : "ver tudo"}
+              {inteira ? tx("ver menos") : "ver tudo"}
             </button>
           )}
         </p>

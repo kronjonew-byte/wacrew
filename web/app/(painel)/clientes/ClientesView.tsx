@@ -148,7 +148,7 @@ export function ClientesView({ linhas, kanban, agoraMs }: { linhas: ClienteLinha
     />
   ) : (
     <EmptyState
-      title={contexto === "trabalho" ? "Nenhum cliente ainda" : "Nenhuma conversa ainda"}
+      title={contexto === "trabalho" ? tx("Nenhum cliente ainda") : tx("Nenhuma conversa ainda")}
       description={
         contexto === "trabalho"
           ? "Grupos monitorados e conversas com etiqueta de empresa, contrato ou entrega aparecem aqui. As outras ficam em Todas as conversas."

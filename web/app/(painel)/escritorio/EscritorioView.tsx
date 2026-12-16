@@ -1349,9 +1349,9 @@ export function EscritorioView({
                   : 'border-line bg-elevated text-fg-dim';
             const titulo =
               tom === 'off'
-                ? 'Orca offline: sem CLI local nem snapshot sincronizado. Clique para detalhes.'
+                ? tx("Orca offline: sem CLI local nem snapshot sincronizado. Clique para detalhes.")
                 : tom === 'warn'
-                  ? 'Snapshot remoto do Orca parado há mais de 1 min. Clique para detalhes.'
+                  ? tx("Snapshot remoto do Orca parado há mais de 1 min. Clique para detalhes.")
                   : `Conectado ao Orca (${orcaSnapshot?.source === 'local-cli' ? 'CLI local' : `remoto via ${orcaSnapshot?.hostLabel ?? 'Mac'}`}) · ${orcaSnapshot?.allWorktreesCount ?? 0} worktrees. Clique para detalhes.`;
             return (
               <div className="relative hidden xl:block">
@@ -1525,7 +1525,7 @@ export function EscritorioView({
                 <button
                   type="button"
                   aria-pressed={natalAtivo}
-                  aria-label={natalAtivo ? 'Desativar decoração de Natal' : 'Ativar decoração de Natal'}
+                  aria-label={natalAtivo ? tx("Desativar decoração de Natal") : tx("Ativar decoração de Natal")}
                   onClick={handleToggleNatal}
                   className={`inline-flex h-full items-center gap-1 rounded-md px-2 text-[11px] font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     natalAtivo
@@ -1563,7 +1563,7 @@ export function EscritorioView({
                       >
                         <span aria-hidden="true">{musicaAtiva ? '🎵' : '🎧'}</span>
                         <span className="hidden sm:inline">
-                          {musicaAtiva ? st.shortLabel : 'Rádio'}
+                          {musicaAtiva ? st.shortLabel : tx("Rádio")}
                         </span>
                       </button>
                       <button
@@ -1585,8 +1585,8 @@ export function EscritorioView({
                   aria-pressed={somAtivo}
                   aria-label={
                     somAtivo
-                      ? 'Alerta sonoro ativado. Clique para silenciar'
-                      : 'Alerta sonoro silenciado. Clique para ativar'
+                      ? tx("Alerta sonoro ativado. Clique para silenciar")
+                      : tx("Alerta sonoro silenciado. Clique para ativar")
                   }
                   onClick={handleToggleSound}
                   className={`hidden h-full items-center gap-1 rounded-md px-2 text-[11px] font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:inline-flex ${
@@ -1630,12 +1630,12 @@ export function EscritorioView({
                 }`}
                 title={
                   editor.isEditMode
-                    ? 'Sair do modo de edição do mapa (Esc)'
-                    : 'Editar móveis, paredes e pisos do escritório'
+                    ? tx("Sair do modo de edição do mapa (Esc)")
+                    : tx("Editar móveis, paredes e pisos do escritório")
                 }
               >
                 <span aria-hidden="true">{editor.isEditMode ? '✓' : '🛠️'}</span>
-                <span>{editor.isEditMode ? 'Concluir' : 'Editar'}</span>
+                <span>{editor.isEditMode ? tx("Concluir") : tx("Editar")}</span>
               </button>
             </>
           )}
@@ -1750,7 +1750,7 @@ export function EscritorioView({
                               ? `aguardando resposta ${c.waitingLabel ?? 'pendente'}`
                               : dmsPendentes > 0
                                 ? `${dmsPendentes} DM aguardando`
-                                : 'em dia'
+                                : tx("em dia")
                           }`}
                           onClick={toggleProjeto}
                           onKeyDown={(e) => {
@@ -1841,7 +1841,7 @@ export function EscritorioView({
                                     <span aria-hidden="true">·</span>
                                     <span>
                                       {working
-                                        ? `⚡ ${ag?.toolName || 'Codando'}`
+                                        ? `⚡ ${ag?.toolName || tx("Codando")}`
                                         : monitoring
                                           ? '👁️ Plantão'
                                           : `${orcaProj.liveTerminalCount} term`}
@@ -1926,7 +1926,7 @@ export function EscritorioView({
                                   key={ct.id}
                                   role="button"
                                   tabIndex={0}
-                                  aria-label={`Contato ${ct.nome} (${temDm ? 'DM' : 'Grupo'})`}
+                                  aria-label={`Contato ${ct.nome} (${temDm ? 'DM' : tx("Grupo")})`}
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     selectContato();

@@ -105,7 +105,7 @@ export function GruposCard({ aoResumir }: { aoResumir: AoResumir }) {
             {n > 0 && (
               <div className="ml-auto flex flex-wrap items-center gap-2">
                 <Button size="sm" variant="subtle" onClick={() => void enviar({ ids: filtrados.map((g) => g.id), watch: true })}>
-                  {todos ? "Monitorar todos" : `Monitorar ${n}`}
+                  {todos ? tx("Monitorar todos") : `Monitorar ${n}`}
                 </Button>
                 <BotaoConfirmar
                   variante="ghost"
@@ -113,7 +113,7 @@ export function GruposCard({ aoResumir }: { aoResumir: AoResumir }) {
                   confirmar="Parar"
                   aoConfirmar={() => enviar({ ids: filtrados.map((g) => g.id), watch: false })}
                 >
-                  {todos ? "Parar todos" : `Parar ${n}`}
+                  {todos ? tx("Parar todos") : `Parar ${n}`}
                 </BotaoConfirmar>
               </div>
             )}

@@ -78,7 +78,7 @@ export function LiveAudio({ src }: { src: string }) {
       <button
         type="button"
         onClick={alternar}
-        aria-label={tocando ? "Pausar áudio" : duracao > 0 ? `Ouvir áudio de ${tempo(duracao)}` : "Ouvir áudio"}
+        aria-label={tocando ? tx("Pausar áudio") : duracao > 0 ? `Ouvir áudio de ${tempo(duracao)}` : tx("Ouvir áudio")}
         className="focus-ring grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink text-on-ink transition-colors hover:bg-ink/85"
       >
         <Icone nome={tocando ? "pause" : "play"} tamanho={12} />
@@ -106,7 +106,7 @@ export function LiveAudio({ src }: { src: string }) {
         ))}
       </div>
       <span className="shrink-0 font-mono text-[12px] tabular-nums text-fg-faint">
-        {falhou ? "indisponível" : tempo(tocando || posicao > 0 ? posicao : duracao)}
+        {falhou ? tx("indisponível") : tempo(tocando || posicao > 0 ? posicao : duracao)}
       </span>
       {/* biome-ignore lint/a11y/useMediaCaption: nota de voz não tem legenda */}
       <audio

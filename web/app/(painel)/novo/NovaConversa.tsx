@@ -165,7 +165,7 @@ export function NovaConversa({ modo }: { modo: Modo }) {
         variante="barra"
         titulo={tx("Nova conversa")}
         subtitulo={
-          <span className="max-[860px]:hidden">{modo === "grupo" ? "Primeira mensagem num grupo" : "Mensagem direta para um contato ou número"}</span>
+          <span className="max-[860px]:hidden">{modo === "grupo" ? tx("Primeira mensagem num grupo") : tx("Mensagem direta para um contato ou número")}</span>
         }
         acoes={
           <Segmentado
@@ -182,9 +182,9 @@ export function NovaConversa({ modo }: { modo: Modo }) {
         <Grade12 className="items-start">
           <Card
             largura="g"
-            titulo={modo === "grupo" ? "Escolha o grupo" : "Escolha o contato"}
+            titulo={modo === "grupo" ? tx("Escolha o grupo") : "Escolha o contato"}
             icone={<Icone nome={modo === "grupo" ? "users" : "user"} />}
-            meta={<span className="max-[860px]:hidden">{modo === "grupo" ? "mesmo sem histórico" : "quem já trocou mensagem com você"}</span>}
+            meta={<span className="max-[860px]:hidden">{modo === "grupo" ? tx("mesmo sem histórico") : tx("quem já trocou mensagem com você")}</span>}
             rodape={contagemLista({ modo, busca, grupos, gruposFiltrados, contatos, contatosFiltrados }) ?? undefined}
             acoes={
               modo === "contato" ? (
@@ -197,8 +197,8 @@ export function NovaConversa({ modo }: { modo: Modo }) {
             <CampoBusca
               valor={busca}
               aoMudar={setBusca}
-              placeholder={modo === "grupo" ? "Buscar grupo" : "Buscar por nome ou número"}
-              rotulo={modo === "grupo" ? "Buscar grupo" : "Buscar contato por nome ou número"}
+              placeholder={modo === "grupo" ? tx("Buscar grupo") : tx("Buscar por nome ou número")}
+              rotulo={modo === "grupo" ? tx("Buscar grupo") : tx("Buscar contato por nome ou número")}
             />
             {modo === "grupo" ? (
               <ListaGrupos
@@ -234,7 +234,7 @@ export function NovaConversa({ modo }: { modo: Modo }) {
                   <>
                     <span className="min-w-0 truncate">{tx("Sai na hora, pelo seu número.")}</span>
                     <Button type="submit" size="sm" className="ml-auto" disabled={!podeEnviar} loading={enviando}>
-                      {enviando ? "Enviando…" : modo === "grupo" ? "Iniciar conversa" : "Enviar mensagem"}
+                      {enviando ? "Enviando…" : modo === "grupo" ? tx("Iniciar conversa") : tx("Enviar mensagem")}
                     </Button>
                   </>
                 }
@@ -311,7 +311,7 @@ export function NovaConversa({ modo }: { modo: Modo }) {
                     value={texto}
                     onChange={(e) => setTexto(e.target.value)}
                     rows={5}
-                    placeholder={modo === "grupo" ? "Primeira mensagem…" : "Mensagem…"}
+                    placeholder={modo === "grupo" ? tx("Primeira mensagem…") : tx("Mensagem…")}
                   />
                 </Field>
               </Card>
@@ -469,7 +469,7 @@ function ListaContatos({
   if (filtrados.length === 0) {
     return (
       <EmptyState
-        title={contatos.length === 0 ? "Nenhum contato ainda" : "Ninguém com esse nome ou número"}
+        title={contatos.length === 0 ? tx("Nenhum contato ainda") : tx("Ninguém com esse nome ou número")}
         description="Para falar com quem ainda não trocou mensagem com você, digite o número."
         acao={
           <Button size="sm" variant="subtle" onClick={aoDigitar}>
@@ -490,7 +490,7 @@ function ListaContatos({
                 <Avatar nome={c.name} tipo="dm" tamanho="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] text-fg">{c.name}</span>
-                  <span className="block truncate font-mono text-[12px] text-fg-faint">{c.dmReady ? formatarTelefone(c.number) : "sem telefone"}</span>
+                  <span className="block truncate font-mono text-[12px] text-fg-faint">{c.dmReady ? formatarTelefone(c.number) : tx("sem telefone")}</span>
                 </span>
                 {!c.dmReady && <Badge>{tx("sem DM")}</Badge>}
                 {c.role === "team" && <Badge variant="info">{tx("time")}</Badge>}

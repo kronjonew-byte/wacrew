@@ -101,7 +101,7 @@ export function CartaoCliente({
         {editarEtiquetas && (
           <button
             type="button"
-            aria-label={etiquetas.length ? "Editar etiquetas" : "Pôr etiqueta"}
+            aria-label={etiquetas.length ? tx("Editar etiquetas") : tx("Pôr etiqueta")}
             aria-expanded={editando}
             onClick={() => setEditando((v) => !v)}
             className={cn(
@@ -110,7 +110,7 @@ export function CartaoCliente({
             )}
           >
             <IcEtiqueta className="h-3 w-3" />
-            {etiquetas.length ? "Etiquetas" : "Etiqueta"}
+            {etiquetas.length ? tx("Etiquetas") : tx("Etiqueta")}
           </button>
         )}
         {editando && (

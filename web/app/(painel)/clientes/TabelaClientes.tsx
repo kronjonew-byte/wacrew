@@ -290,7 +290,7 @@ function Celula({
   const classe = cn(TD, c.direita && "text-right", classeDaColuna(c, escolha));
   switch (c.id) {
     case "tipo":
-      return <td className={classe}>{l.tipo === "dm" ? "DM" : "Grupo"}</td>;
+      return <td className={classe}>{l.tipo === "dm" ? "DM" : tx("Grupo")}</td>;
     case "etiquetas":
       return (
         <td className={classe}>
@@ -395,9 +395,9 @@ function EtiquetasDaLinha({ slug, iniciais, conhecidas }: { slug: string; inicia
     <span className="relative inline-flex" data-editor>
       <button
         type="button"
-        aria-label={etiquetas.length ? `Editar etiquetas: ${etiquetas.join(", ")}` : "Pôr etiqueta"}
+        aria-label={etiquetas.length ? `Editar etiquetas: ${etiquetas.join(", ")}` : tx("Pôr etiqueta")}
         aria-expanded={editando}
-        title={etiquetas.length ? "Editar etiquetas" : "Pôr etiqueta"}
+        title={etiquetas.length ? tx("Editar etiquetas") : tx("Pôr etiqueta")}
         onClick={() => setEditando((v) => !v)}
         className="-mx-1.5 flex min-h-7 items-center gap-1 rounded-[6px] px-1.5 transition-colors hover:bg-elevated focus-visible:outline-2 focus-visible:outline-accent"
       >

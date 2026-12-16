@@ -176,7 +176,7 @@ function DetalheDoEvento({
       <div>
         <Badge>
           <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: ev.cor }} />
-          {agenda?.nome ?? "Agenda"}
+          {agenda?.nome ?? tx("Agenda")}
         </Badge>
         <h2 className="mb-1 mt-2 text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-fg">{ev.titulo}</h2>
         <p className="font-mono text-[13px] leading-[1.4] text-fg-dim">{rotuloDoEvento(ev)}</p>
@@ -234,7 +234,7 @@ function DetalheDoEvento({
         <p className="text-[12.5px] text-fg-faint">
           {ev.organizador
             ? `Quem organizou (${ev.organizador}) é quem pode alterar este evento.`
-            : "Esta agenda é só de leitura."}
+            : tx("Esta agenda é só de leitura.")}
         </p>
       )}
       {erro && <p className="text-[12.5px] text-danger">{erro}</p>}

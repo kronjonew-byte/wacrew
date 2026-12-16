@@ -178,7 +178,7 @@ export function DashboardView({
                   onClick={() => setTodosSinais((t) => !t)}
                   className={cn("ml-auto shrink-0 rounded-[4px] font-medium text-accent hover:underline", FOCO)}
                 >
-                  {todosSinais ? "Mostrar menos" : `Ver todos os ${listaSinais.length}`}
+                  {todosSinais ? tx("Mostrar menos") : `Ver todos os ${listaSinais.length}`}
                 </button>
               )}
             </>
@@ -236,7 +236,7 @@ export function DashboardView({
         </Card>
       </div>
 
-      <Card largura="p" icone={<Icone nome="table" />} titulo={tx("Totais")} meta="últimos 30 dias" className="self-start">
+      <Card largura="p" icone={<Icone nome="table" />} titulo={tx("Totais")} meta={tx("últimos 30 dias")} className="self-start">
         <Pares
           className="[&_dd]:font-mono [&_dd]:tabular-nums"
           itens={[
@@ -253,7 +253,7 @@ export function DashboardView({
         largura="inteiro"
         icone={<Icone nome="package" />}
         titulo={tx("Contratos e entregas por cliente")}
-        meta="últimos 30 dias"
+        meta={tx("últimos 30 dias")}
         className="[&>div]:px-0 [&>div]:pb-0"
         rodape={<span className="font-mono tabular-nums">{tx("gerado em")} {instanteLongo(dados.geradoEm)}</span>}
       >

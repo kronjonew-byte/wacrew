@@ -80,13 +80,13 @@ export function EventoModal({ rascunho, agendas, aoFechar, aoSalvar, aoRecarrega
         }}
       >
         <h2 id="ev-modal-titulo" className="text-[16px] font-semibold tracking-[-0.01em] text-fg">
-          {novo ? "Novo evento" : leitura ? "Evento" : "Editar evento"}
+          {novo ? tx("Novo evento") : leitura ? tx("Evento") : tx("Editar evento")}
         </h2>
         {leitura && (
           <p className="text-[12.5px] text-fg-dim">
             {r.organizador
               ? `Quem organizou (${r.organizador}) é quem pode alterar este evento.`
-              : "Esta agenda é só de leitura."}
+              : tx("Esta agenda é só de leitura.")}
           </p>
         )}
         {r.recorrente && !leitura && (
@@ -171,11 +171,11 @@ export function EventoModal({ rascunho, agendas, aoFechar, aoSalvar, aoRecarrega
                 {tx("Apagar")} </Button>
             ))}
           <Button type="button" variant="ghost" size="sm" className="ml-auto" onClick={aoFechar}>
-            {leitura ? "Fechar" : "Cancelar"}
+            {leitura ? tx("Fechar") : tx("Cancelar")}
           </Button>
           {!leitura && (
             <Button type="submit" size="sm" disabled={ocupado || !r.titulo.trim()}>
-              {ocupado ? "Salvando…" : "Salvar"}
+              {ocupado ? tx("Salvando…") : "Salvar"}
             </Button>
           )}
         </div>

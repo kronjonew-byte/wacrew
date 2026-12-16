@@ -260,7 +260,7 @@ function AgendaConectada({
               size="sm"
               className={TOQUE}
               disabled={!principal}
-              title={principal ? undefined : "Nenhuma agenda aceita evento novo"}
+              title={principal ? undefined : tx("Nenhuma agenda aceita evento novo")}
               onClick={() => principal && setRascunho(rascunhoNovo(dias.includes(hoje) ? hoje : segunda, 9 * 60, principal.id))}
             >
               <IcMais className="h-3.5 w-3.5" />

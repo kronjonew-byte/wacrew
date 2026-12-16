@@ -149,7 +149,7 @@ export function SuggestionCard({
       <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[12px] text-fg-faint">
         <span className="inline-flex items-center gap-1 font-semibold text-id-ia">
           <Icone nome="spark" tamanho={14} />
-          {followup ? "Acompanhamento da IA" : "Rascunho da IA"}
+          {followup ? "Acompanhamento da IA" : tx("Rascunho da IA")}
         </span>
         {meta && <span>{meta}</span>}
       </div>
@@ -173,7 +173,7 @@ export function SuggestionCard({
         >
           {tx("Usar texto")} </Button>
         <Button variant="subtle" size="sm" disabled={loading} onClick={() => void run(true)}>
-          {error ? "Tentar de novo" : "Outra versão"}
+          {error ? tx("Tentar de novo") : tx("Outra versão")}
         </Button>
         <Button variant="ghost" size="sm" onClick={dismiss}>
           {tx("Descartar")} </Button>

@@ -48,13 +48,13 @@ export function LinkForm({
     >
       <Card
         id="form-link"
-        titulo={editando ? "Editar link" : "Novo link"}
+        titulo={editando ? tx("Editar link") : tx("Novo link")}
         icone={<Icone nome="link" />}
         rodape={
           <>
             {(form.slug || form.repoPath || form.github || form.cliente || form.notas) && (
               <Button variant="ghost" size="sm" className="-ml-2.5" onClick={aoLimpar}>
-                {editando ? "Cancelar" : "Limpar"}
+                {editando ? tx("Cancelar") : "Limpar"}
               </Button>
             )}
             <Button type="submit" size="sm" className="ml-auto" variant={pronto ? "primary" : "subtle"} disabled={!pronto} loading={salvando}>

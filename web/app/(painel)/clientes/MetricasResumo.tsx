@@ -87,7 +87,7 @@ export function MetricasResumo() {
         <div className="grid grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.4fr)] rounded-card border border-line bg-surface [box-shadow:var(--shadow-card)] max-[1020px]:grid-cols-1">
           <Celula titulo={tx("Quem mais manda mensagem")}>
             <p className="mt-1 truncate text-[13.5px] font-medium text-fg" title={dados.maisAtivo?.nome}>
-              {dados.maisAtivo ? dados.maisAtivo.nome : "Ninguém nessa janela"}
+              {dados.maisAtivo ? dados.maisAtivo.nome : tx("Ninguém nessa janela")}
             </p>
             {dados.maisAtivo && (
               <p className="truncate text-[12px] text-fg-dim">
@@ -110,7 +110,7 @@ export function MetricasResumo() {
                 <>
                   <span className="font-mono tabular-nums">{dados.adormecidos.length}</span> {tx("conversas")} </>
               ) : (
-                "Nenhuma"
+                tx("Nenhuma")
               )}
             </p>
             {dados.adormecidos.length > 0 && (

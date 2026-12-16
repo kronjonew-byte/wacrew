@@ -80,11 +80,11 @@ export function ContaCard({
         <>
           <span className="min-w-0 truncate">
             {alterado ? (
-              "Alterações não salvas"
+              tx("Alterações não salvas")
             ) : (
               <>
                 <span className="font-mono tabular-nums">{conta.chats.length}</span>{" "}
-                {conta.chats.length === 1 ? "conversa liberada" : "conversas liberadas"}
+                {conta.chats.length === 1 ? tx("conversa liberada") : tx("conversas liberadas")}
               </>
             )}
           </span>
@@ -161,7 +161,7 @@ export function ContaCard({
           variant="subtle"
           size="sm"
           loading={ocupado === "ativo"}
-          title={conta.ativo ? "A sessão aberta cai na hora." : undefined}
+          title={conta.ativo ? tx("A sessão aberta cai na hora.") : undefined}
           onClick={() => void comOcupado("ativo", async () => void (await rodar({ acao: "ativo", login: conta.login, ativo: !conta.ativo })))}
         >
           {conta.ativo ? "Desativar" : "Ativar"}

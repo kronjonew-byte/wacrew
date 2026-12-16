@@ -105,7 +105,7 @@ export function QuickActionHud({
           <span className="block truncate text-[10.5px] font-medium text-white/65">
             {baiaIndex > 0 ? `Baia #${baiaIndex}` : 'Lounge'} ·{' '}
             {cliente.aguardando
-              ? `${isCritico ? 'Crítico' : 'Sem resposta'} (${cliente.waitingLabel ?? 'pendente'})`
+              ? `${isCritico ? tx("Crítico") : tx("Sem resposta")} (${cliente.waitingLabel ?? 'pendente'})`
               : dmsPendentes > 0
                 ? `${dmsPendentes} DM sem resposta`
                 : 'Em dia'}

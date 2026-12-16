@@ -220,7 +220,7 @@ export function Composer({
             }
           }}
           rows={1}
-          placeholder={semDestino ? "Ainda não há mensagem nesta conversa para responder" : "Responder como você…"}
+          placeholder={semDestino ? tx("Ainda não há mensagem nesta conversa para responder") : tx("Responder como você…")}
           {...atributosDoCampo({ sending, semDestino })}
           aria-busy={sending}
           className="block max-h-40 min-h-[46px] w-full resize-none bg-transparent px-3.5 pb-1 pt-3 text-[14px] leading-[1.5] text-fg outline-none placeholder:text-fg-mute disabled:opacity-60 read-only:opacity-60 max-[860px]:text-[16px]"

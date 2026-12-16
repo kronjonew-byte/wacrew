@@ -88,8 +88,8 @@ export function BarraClientes({
         largura="w-72"
         conteudoGatilho={
           <>
-            <span className="max-[860px]:hidden">{contexto === "trabalho" ? "Todos os clientes" : "Todas as conversas"}</span>
-            <span className="hidden max-[860px]:inline">{contexto === "trabalho" ? "Clientes" : "Todas"}</span>
+            <span className="max-[860px]:hidden">{contexto === "trabalho" ? tx("Todos os clientes") : tx("Todas as conversas")}</span>
+            <span className="hidden max-[860px]:inline">{contexto === "trabalho" ? tx("Clientes") : tx("Todas")}</span>
             <IcSetaBaixo className="h-3.5 w-3.5 text-fg-faint" />
           </>
         }
@@ -252,7 +252,7 @@ export function BarraClientes({
         <button
           type="button"
           aria-pressed={metricasAbertas}
-          title={metricasAbertas ? "Esconder o resumo de atividade" : "Mostrar o resumo de atividade (quem mais e quem menos conversa)"}
+          title={metricasAbertas ? "Esconder o resumo de atividade" : tx("Mostrar o resumo de atividade (quem mais e quem menos conversa)")}
           onClick={aoAlternarMetricas}
           className={cn(BOTAO_FANTASMA, "px-2 max-[860px]:w-10 max-[860px]:justify-center", metricasAbertas && "bg-elevated text-fg")}
         >

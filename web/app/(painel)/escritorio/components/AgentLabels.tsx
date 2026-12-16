@@ -8,6 +8,7 @@ import { offsetPuloPx } from '../office/engine/characters';
 import type { OfficeState } from '../office/engine/officeState';
 import { LEADER_ID, PLAYER_ID } from '../office/engine/officeState';
 import { CharacterState, TILE_SIZE } from '../office/types';
+import { useTx } from "@/app/components/I18nProvider";
 
 export interface AgentLabelMeta {
   nome: string;
@@ -40,6 +41,7 @@ export function AgentLabels({
   onSelectAgent,
   playerLabel = 'Você',
 }: AgentLabelsProps) {
+  const tx = useTx();
   const [, setTick] = useState(0);
   useEffect(() => {
     let rafId = 0;
@@ -124,7 +126,7 @@ export function AgentLabels({
         }
 
         const rawLabel = isLeader
-          ? 'Recepção'
+          ? tx("Recepção")
           : isPlayer
             ? playerLabel
             : isSub

@@ -421,7 +421,7 @@ export function Timeline({
           <h2 className="truncate text-[16px] font-semibold leading-tight tracking-[-0.01em] text-fg">{groupName}</h2>
           <div className="truncate text-[12.5px] text-fg-faint">
             {cabecalho.tipo === "dm"
-              ? "conversa direta"
+              ? tx("conversa direta")
               : `grupo · ${cabecalho.pessoas} ${cabecalho.pessoas === 1 ? "pessoa" : "pessoas"}`}
             {" · "}
             <PresenceLine
@@ -429,7 +429,7 @@ export function Timeline({
               nomeDe={nomeDe}
               fallback={
                 <span>
-                  <span className="font-mono tabular-nums">{contagem}</span> {totalCount === 1 ? "mensagem" : "mensagens"}
+                  <span className="font-mono tabular-nums">{contagem}</span> {totalCount === 1 ? tx("mensagem") : tx("mensagens")}
                 </span>
               }
             />
@@ -471,7 +471,7 @@ export function Timeline({
             {hasMore && mediaFilter === "all" && shown.length > 0 && (
               <div className="mt-4 flex justify-center">
                 <Button variant="ghost" size="sm" onClick={loadOlder} disabled={loadingOlder}>
-                  {loadingOlder ? "Carregando…" : (
+                  {loadingOlder ? tx("Carregando…") : (
                     <>
                       {tx("Carregar anteriores")} <span className="font-mono tabular-nums text-fg-faint">{new Intl.NumberFormat("pt-BR").format(Math.max(0, totalCount - messages.length))}</span>
                     </>
@@ -481,7 +481,7 @@ export function Timeline({
             )}
             {shown.length === 0 ? (
               <p className="mt-16 text-center text-[13.5px] text-fg-faint">
-                {mediaFilter === "all" ? "Nenhuma mensagem capturada ainda nesta conversa." : "Nada deste tipo nas mensagens carregadas."}
+                {mediaFilter === "all" ? tx("Nenhuma mensagem capturada ainda nesta conversa.") : tx("Nada deste tipo nas mensagens carregadas.")}
               </p>
             ) : (
               itens.map((item, i) => {

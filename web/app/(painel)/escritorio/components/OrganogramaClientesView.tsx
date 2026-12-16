@@ -173,7 +173,7 @@ export function OrganogramaClientesView({
                               <p className="mt-1 text-[11px] text-fg-dim">
                                 {cliente.atividadeLabel
                                   ? `Última interação ${cliente.atividadeLabel}`
-                                  : 'Sem mensagens recentes'}
+                                  : tx("Sem mensagens recentes")}
                               </p>
                             )}
 
@@ -192,7 +192,7 @@ export function OrganogramaClientesView({
                                     title={
                                       ct.dmSlug
                                         ? `DM monitorada: ${ct.dmSlug}${ct.atividadeLabel ? ` · ${ct.atividadeLabel}` : ''}`
-                                        : `Contato no grupo (${ct.papel ?? 'Cliente'})`
+                                        : `Contato no grupo (${ct.papel ?? tx("Cliente")})`
                                     }
                                   >
                                     <span>{ct.dmSlug ? '💬' : '👤'}</span>
