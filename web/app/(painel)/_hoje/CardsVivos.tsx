@@ -151,7 +151,7 @@ export function CardIa({ ia, chats }: { ia: DadosHoje["ia"]; chats: DadosHoje["c
       icone={<Icone nome="spark" />}
       titulo={tx("IA trabalhando")}
       meta={fila.tipo === "ok" ? <span className="font-mono tabular-nums">{tickets.length}</span> : undefined}
-      rodape={<span>{ia.autonomo > 0 ? "nos outros chats, envio com confirmação" : "envio com confirmação em todos os chats"}</span>}
+      rodape={<span>{tx(ia.autonomo > 0 ? "nos outros chats, envio com confirmação" : "envio com confirmação em todos os chats")}</span>}
     >
       <div className="flex h-full flex-col">
         <div className="min-h-0 flex-1">

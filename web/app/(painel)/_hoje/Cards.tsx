@@ -23,7 +23,7 @@ export function CardEsperando({ esperando }: { esperando: DadosHoje["esperando"]
       altura="padrao"
       icone={<Icone nome="inbox" />}
       titulo={tx("Esperando você")}
-      meta="mais antigo primeiro"
+      meta={tx("mais antigo primeiro")}
       rodape={
         <>
           <span className="font-mono tabular-nums">

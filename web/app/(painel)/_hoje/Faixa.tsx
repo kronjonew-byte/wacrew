@@ -80,11 +80,15 @@ export function Faixa({ d }: { d: DadosHoje }) {
       >
         {esperando.total}
         <Apoio>
-          {esperando.total === 0
-            ? "fila limpa"
-            : esperando.acimaDe4h === 0
-              ? "nenhum há mais de 4 h"
-              : `${esperando.acimaDe4h} há mais de 4 h`}
+          {esperando.total === 0 ? (
+            <Tx>{"fila limpa"}</Tx>
+          ) : esperando.acimaDe4h === 0 ? (
+            <Tx>{"nenhum há mais de 4 h"}</Tx>
+          ) : (
+            <>
+              {esperando.acimaDe4h} <Tx>{"há mais de 4 h"}</Tx>
+            </>
+          )}
         </Apoio>
       </Celula>
       <Celula

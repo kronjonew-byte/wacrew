@@ -30,6 +30,7 @@ const COR_COLETOR: Record<EstadoColetor, string> = {
  * consulta de 5 s do ponto de conexão do trilho.
  */
 export function ValorColetor({ inicial, grupos }: { inicial: EstadoColetor; grupos: number }) {
+  const tx = useTx();
   const vivo = useStatusColetor();
   const estado: EstadoColetor = !vivo.carregado ? inicial : vivo.open ? "conectado" : vivo.pairing ? "pareando" : "desconectado";
   const cor = COR_COLETOR[estado];
@@ -40,9 +41,9 @@ export function ValorColetor({ inicial, grupos }: { inicial: EstadoColetor; grup
         className="h-2 w-2 shrink-0 self-center rounded-full"
         style={{ background: cor, boxShadow: `0 0 0 3px color-mix(in srgb, ${cor} 22%, transparent)` }}
       />
-      <span className="font-sans text-[17px] font-semibold leading-[26px] tracking-[-0.01em]">{estado}</span>
+      <span className="font-sans text-[17px] font-semibold leading-[26px] tracking-[-0.01em]">{tx(estado)}</span>
       <small className="truncate font-sans text-[12.5px] font-normal tracking-normal text-fg-faint">
-        {grupos} {grupos === 1 ? "grupo" : "grupos"}
+        {grupos} {tx(grupos === 1 ? "grupo" : "grupos")}
       </small>
     </>
   );
