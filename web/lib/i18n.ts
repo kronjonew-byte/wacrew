@@ -365,9 +365,146 @@ export function getMessages(locale: Locale): Messages {
   return DICT[locale] ?? DICT[DEFAULT_LOCALE];
 }
 
+const MONTHS_MAP: Record<string, { id: string; en: string }> = {
+  janeiro: { id: "Januari", en: "January" },
+  fevereiro: { id: "Februari", en: "February" },
+  março: { id: "Maret", en: "March" },
+  abril: { id: "April", en: "April" },
+  maio: { id: "Mei", en: "May" },
+  junho: { id: "Juni", en: "June" },
+  julho: { id: "Juli", en: "July" },
+  agosto: { id: "Agustus", en: "August" },
+  setembro: { id: "September", en: "September" },
+  outubro: { id: "Oktober", en: "October" },
+  novembro: { id: "November", en: "November" },
+  dezembro: { id: "Desember", en: "December" },
+  jan: { id: "Jan", en: "Jan" },
+  fev: { id: "Feb", en: "Feb" },
+  mar: { id: "Mar", en: "Mar" },
+  abr: { id: "Apr", en: "Apr" },
+  mai: { id: "Mei", en: "May" },
+  jun: { id: "Jun", en: "Jun" },
+  jul: { id: "Jul", en: "Jul" },
+  ago: { id: "Agu", en: "Aug" },
+  set: { id: "Sep", en: "Sep" },
+  out: { id: "Okt", en: "Oct" },
+  nov: { id: "Nov", en: "Nov" },
+  dez: { id: "Des", en: "Dec" },
+};
+
+const WEEKDAYS_MAP: Record<string, { id: string; en: string }> = {
+  domingo: { id: "Minggu", en: "Sunday" },
+  segunda: { id: "Senin", en: "Monday" },
+  terça: { id: "Selasa", en: "Tuesday" },
+  quarta: { id: "Rabu", en: "Wednesday" },
+  quinta: { id: "Kamis", en: "Thursday" },
+  sexta: { id: "Jumat", en: "Friday" },
+  sábado: { id: "Sabtu", en: "Saturday" },
+  dom: { id: "Min", en: "Sun" },
+  seg: { id: "Sen", en: "Mon" },
+  ter: { id: "Sel", en: "Tue" },
+  qua: { id: "Rab", en: "Wed" },
+  qui: { id: "Kam", en: "Thu" },
+  sex: { id: "Jum", en: "Fri" },
+  sáb: { id: "Sab", en: "Sat" },
+};
+
+function translateMonth(locale: "id" | "en", raw: string): string {
+  const m = MONTHS_MAP[raw.trim().toLowerCase()];
+  return m ? m[locale] : raw;
+}
+
 export function translatePhrase(locale: Locale, ptText: string): string {
-  if (locale === "pt-BR") return ptText;
+  if (locale === "pt-BR" || !ptText) return ptText;
   const entry = PHRASES[ptText];
-  if (!entry) return ptText;
-  return entry[locale] ?? ptText;
+  if (entry) return entry[locale] ?? ptText;
+
+  const trimmed = ptText.trim();
+  const entryTrimmed = PHRASES[trimmed];
+  if (entryTrimmed) return entryTrimmed[locale] ?? ptText;
+
+  // Month & weekday standalone
+  const mMonth = MONTHS_MAP[trimmed.toLowerCase()];
+  if (mMonth) return mMonth[locale];
+  const mDay = WEEKDAYS_MAP[trimmed.toLowerCase()];
+  if (mDay) return mDay[locale];
+
+  // "Quarta, 17 de dezembro"
+  const dateExt = /^(Domingo|Segunda|Terça|Quarta|Quinta|Sexta|Sábado),\s*(\d+)\s+de\s+([a-zç]+)$/i.exec(trimmed);
+  if (dateExt) {
+    const wd = WEEKDAYS_MAP[dateExt[1].toLowerCase()]?.[locale] ?? dateExt[1];
+    const mo = translateMonth(locale, dateExt[3]);
+    return locale === "id" ? `${wd}, ${dateExt[2]} ${mo}` : `${wd}, ${mo} ${dateExt[2]}`;
+  }
+
+  // Dashboard indicator footers & periods
+  let m = /^nenhuma nos (\d+) dias anteriores$/i.exec(trimmed);
+  if (m) return locale === "id" ? `tidak ada dalam ${m[1]} hari sebelumnya` : `none in the previous ${m[1]} days`;
+
+  m = /^vs\. (\d+) dias anteriores$/i.exec(trimmed);
+  if (m) return locale === "id" ? `vs. ${m[1]} hari sebelumnya` : `vs. previous ${m[1]} days`;
+
+  m = /^sem respostas nos (\d+) dias anteriores$/i.exec(trimmed);
+  if (m) return locale === "id" ? `belum ada balasan dalam ${m[1]} hari sebelumnya` : `no replies in previous ${m[1]} days`;
+
+  m = /^igual aos (\d+) dias anteriores$/i.exec(trimmed);
+  if (m) return locale === "id" ? `sama dengan ${m[1]} hari sebelumnya` : `same as previous ${m[1]} days`;
+
+  if (trimmed === "mais rápido que antes") return locale === "id" ? "lebih cepat dari sebelumnya" : "faster than before";
+  if (trimmed === "mais lento que antes") return locale === "id" ? "lebih lambat dari sebelumnya" : "slower than before";
+
+  m = /^nenhuma em (.+)$/i.exec(trimmed);
+  if (m) return locale === "id" ? `tidak ada di ${translateMonth(locale, m[1])}` : `none in ${translateMonth(locale, m[1])}`;
+
+  m = /^(\d+) em (.+)$/i.exec(trimmed);
+  if (m) return locale === "id" ? `${m[1]} di ${translateMonth(locale, m[2])}` : `${m[1]} in ${translateMonth(locale, m[2])}`;
+
+  m = /^(\d+)\s+dias?$/i.exec(trimmed);
+  if (m) return locale === "id" ? `${m[1]} hari` : `${m[1]} ${m[1] === "1" ? "day" : "days"}`;
+
+  // Relative time ("há 12min", "há 3h", "há 1 dia", "há 2 dias")
+  m = /^há\s+(\d+)\s*min$/i.exec(trimmed);
+  if (m) return locale === "id" ? `${m[1]} mnt lalu` : `${m[1]}m ago`;
+  m = /^há\s+(\d+)\s*h$/i.exec(trimmed);
+  if (m) return locale === "id" ? `${m[1]} j lalu` : `${m[1]}h ago`;
+  m = /^há\s+(\d+)\s+dias?$/i.exec(trimmed);
+  if (m) return locale === "id" ? `${m[1]} hari lalu` : `${m[1]} ${m[1] === "1" ? "day" : "days"} ago`;
+
+  // Counts
+  m = /^(\d+)\s+mensage(?:m|ns)$/i.exec(trimmed);
+  if (m) return locale === "id" ? `${m[1]} pesan` : `${m[1]} ${m[1] === "1" ? "message" : "messages"}`;
+  m = /^(\d+)\s+clientes?$/i.exec(trimmed);
+  if (m) return locale === "id" ? `${m[1]} klien` : `${m[1]} ${m[1] === "1" ? "client" : "clients"}`;
+  m = /^(\d+)\s+conversas?$/i.exec(trimmed);
+  if (m) return locale === "id" ? `${m[1]} percakapan` : `${m[1]} ${m[1] === "1" ? "conversation" : "conversations"}`;
+  m = /^(\d+)\s+respostas?$/i.exec(trimmed);
+  if (m) return locale === "id" ? `${m[1]} balasan` : `${m[1]} ${m[1] === "1" ? "reply" : "replies"}`;
+  m = /^(\d+)\s+na fila$/i.exec(trimmed);
+  if (m) return locale === "id" ? `${m[1]} dalam antrean` : `${m[1]} in queue`;
+  if (trimmed === "fila vazia") return locale === "id" ? "antrean kosong" : "queue empty";
+
+  // Signals & contracts
+  m = /^renova em (\d+) dias?$/i.exec(trimmed);
+  if (m) return locale === "id" ? `perpanjangan ${m[1]} hari lagi` : `renews in ${m[1]} days`;
+
+  // Hoje header sentence (fraseDoDia)
+  if (trimmed.includes("esperando resposta") && (trimmed.includes("a IA") || trimmed.includes("compromisso"))) {
+    let out = trimmed;
+    out = out.replace(/Ninguém esperando resposta/g, locale === "id" ? "Tidak ada yang menunggu balasan" : "Nobody waiting for a reply");
+    out = out.replace(/(\d+)\s+clientes?\s+esperando resposta/g, (_, n) =>
+      locale === "id" ? `${n} klien menunggu balasan` : `${n} ${n === "1" ? "client" : "clients"} waiting for a reply`,
+    );
+    out = out.replace(/a IA sem envios na fila/g, locale === "id" ? "AI tidak ada antrean kirim" : "AI has no queued sends");
+    out = out.replace(/a IA cuidando de (\d+)\s+conversas?/g, (_, n) =>
+      locale === "id" ? `AI menangani ${n} percakapan` : `AI handling ${n} ${n === "1" ? "conversation" : "conversations"}`,
+    );
+    out = out.replace(/nenhum compromisso até o fim do dia/g, locale === "id" ? "tidak ada jadwal hari ini" : "no appointments for the rest of the day");
+    out = out.replace(/(\d+)\s+compromissos?\s+até o fim do dia/g, (_, n) =>
+      locale === "id" ? `${n} jadwal hari ini` : `${n} ${n === "1" ? "appointment" : "appointments"} remaining today`,
+    );
+    out = out.replace(/\s+e\s+/g, locale === "id" ? ", dan " : ", and ");
+    return out;
+  }
+
+  return ptText;
 }

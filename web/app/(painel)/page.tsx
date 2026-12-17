@@ -10,18 +10,20 @@ import { LinkBotao } from "./_hoje/LinkBotao";
 import { ProvedorHoje } from "./_hoje/ProvedorHoje";
 import { FraseDoDia } from "./_hoje/Vivos";
 import { Tx } from "@/app/components/I18nProvider";
+import { getServerTx } from "@/lib/i18n-server";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Hoje" };
 
 /** A porta de entrada: quem espera, o que a IA faz, a agenda e o que pede decisão hoje. */
 export default async function HojePage() {
+  const tx = await getServerTx();
   const d = await montarHojeAtual();
   return (
     <ProvedorHoje agoraMs={d.agoraMs}>
       <CorpoPagina>
         <CabecalhoPagina
-          titulo={d.data}
+          titulo={tx(d.data)}
           subtitulo={<FraseDoDia esperando={d.esperando.total} />}
           acoes={
             <>

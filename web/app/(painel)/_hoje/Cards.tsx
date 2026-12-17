@@ -133,8 +133,8 @@ export function CardSinais({ sinais }: { sinais: DadosHoje["sinais"] }) {
           <Linha key={s.chave} className="gap-2">
             <Link href={rotas.chat(s.slug)} className={cn("group flex min-w-0 flex-1 items-center gap-3 py-1", FOCO)}>
               <Avatar nome={s.nome} tipo={tipoPeloSlug(s.slug)} fotoUrl={foto(s.avatarPath)} tamanho="sm" />
-              <Texto titulo={<span className="truncate">{s.nome}</span>} apoio={s.explicacao} />
-              <Badge variant={VARIANTE_TOM[s.tom]}>{s.texto}</Badge>
+              <Texto titulo={<span className="truncate">{s.nome}</span>} apoio={tx(s.explicacao)} />
+              <Badge variant={VARIANTE_TOM[s.tom]}>{tx(s.texto)}</Badge>
             </Link>
             <span className="flex shrink-0 items-center gap-0.5">
               <IconButton

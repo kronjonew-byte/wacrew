@@ -9,11 +9,13 @@ import { erroDaVolta, saudacaoDoMomento } from "@/lib/login-tela";
 import { LoginForm } from "./LoginForm";
 import { VitrineBalcao } from "./VitrineBalcao";
 import { Tx } from "@/app/components/I18nProvider";
+import { getServerTx } from "@/lib/i18n-server";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: { absolute: "Entrar no WACrew" } };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ erro?: string }> }) {
+  const tx = await getServerTx();
   const { erro } = await searchParams;
   // No servidor e pela hora de Brasília: a saudação não muda na hidratação.
   const saudacao = saudacaoDoMomento(new Date());
@@ -36,14 +38,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
 
         <div className="surgir mx-auto flex w-full max-w-[360px] flex-1 flex-col justify-center py-12 max-[860px]:flex-none max-[860px]:justify-start max-[860px]:pb-10 max-[860px]:pt-8">
           <h1 className="text-balance font-title text-[36px] font-medium leading-[1.05] tracking-[-0.02em] text-fg max-[860px]:text-[30px]">
-            {saudacao}
+            <Tx>{saudacao}</Tx>
           </h1>
           <p className="mt-2.5 text-[14.5px] text-fg-dim">
-            {googleAtivo || codigoAtivo ? "Como você quer entrar?" : "Entre com o seu usuário e a sua senha."}
+            <Tx>{googleAtivo || codigoAtivo ? "Como você quer entrar?" : "Entre com o seu usuário e a sua senha."}</Tx>
           </p>
           <div className="mt-8">
             <Suspense>
-              <LoginForm googleAtivo={googleAtivo} codigoAtivo={codigoAtivo} erroInicial={erroDaVolta(erro)} />
+              <LoginForm googleAtivo={googleAtivo} codigoAtivo={codigoAtivo} erroInicial={(() => { const e = erroDaVolta(erro); return e ? tx(e) : null; })()} />
             </Suspense>
           </div>
         </div>

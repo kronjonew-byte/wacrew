@@ -24,7 +24,7 @@ export function EstadoDaIa({ ia, className }: { ia: EstadoIa; className?: string
       {partes.map(([t, num], i) => (
         <Fragment key={t}>
           {i > 0 && " "}
-          <span className={num ? "font-mono tabular-nums" : undefined}>{t}</span>
+          <span className={num ? "font-mono tabular-nums" : undefined}>{num ? t : <Tx>{t}</Tx>}</span>
         </Fragment>
       ))}
     </span>

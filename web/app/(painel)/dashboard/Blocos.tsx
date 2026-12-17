@@ -107,7 +107,7 @@ export function FaixasResposta({ faixas, total }: { faixas: Painel["faixas"]; to
         >
           <span className="flex items-center gap-2 whitespace-nowrap text-fg-dim">
             <span aria-hidden className="h-2 w-2 shrink-0 rounded-[2px] bg-[var(--c)]" />
-            {f.rotulo}
+            <Tx>{f.rotulo}</Tx>
           </span>
           <span role="img" aria-label={`${f.rotulo}: ${f.pct}%, ${f.n} respostas`} className="relative h-2.5 overflow-hidden rounded-[5px] bg-elevated">
             <i className="absolute inset-y-0 left-0 rounded-[5px] bg-[var(--c)]" style={{ width: `${(f.pct / maior) * 100}%` }} />

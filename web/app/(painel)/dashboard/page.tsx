@@ -83,7 +83,7 @@ export default async function PainelPage({
             }
           />
         </Card>
-        <Card largura="p" altura="compacta" icone={<Icone nome="package" />} titulo={tx("Entregas")} meta={p.entregas.nomeMes}>
+        <Card largura="p" altura="compacta" icone={<Icone nome="package" />} titulo={tx("Entregas")} meta={tx(p.entregas.nomeMes)}>
           <Indicador
             grande={numero.format(p.entregas.atual)}
             rodape={{ ...rodapes.entregas, texto: tx(rodapes.entregas.texto) }}

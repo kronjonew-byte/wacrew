@@ -7,14 +7,17 @@ import { useTx } from "@/app/components/I18nProvider";
 
 /** A frase do cabeçalho: o que vem da nuvem entra quando chega (e fica de fora se não chegar). */
 export function FraseDoDia({ esperando }: { esperando: number }) {
+  const tx = useTx();
   const { agoraMs, fila, agenda } = useHoje();
   return (
     <>
-      {fraseDoDia({
-        esperando,
-        comIa: fila.tipo === "ok" ? resumoDaFila(fila.tickets).total : null,
-        compromissos: agenda.tipo === "ok" ? compromissosRestantes(agenda.eventos, agoraMs) : null,
-      })}
+      {tx(
+        fraseDoDia({
+          esperando,
+          comIa: fila.tipo === "ok" ? resumoDaFila(fila.tickets).total : null,
+          compromissos: agenda.tipo === "ok" ? compromissosRestantes(agenda.eventos, agoraMs) : null,
+        }),
+      )}
     </>
   );
 }
@@ -60,7 +63,7 @@ export function ValorComIa() {
   return (
     <>
       {resumo ? resumo.total : "—"}
-      <small className="truncate font-sans text-[12.5px] font-normal tracking-normal text-fg-faint">{textoDaFila(resumo)}</small>
+      <small className="truncate font-sans text-[12.5px] font-normal tracking-normal text-fg-faint">{tx(textoDaFila(resumo))}</small>
     </>
   );
 }
