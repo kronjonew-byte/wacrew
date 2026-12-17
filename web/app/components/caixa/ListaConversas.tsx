@@ -226,7 +226,7 @@ export function ListaConversas({ dados, aviso, className }: { dados: DadosCaixa;
         <div className="flex items-baseline gap-2.5">
           <h1 className="whitespace-nowrap font-title text-[24px] font-medium leading-[1.1] tracking-[-0.01em] text-fg">{tx("Caixa de entrada")}</h1>
           <span className="whitespace-nowrap font-mono text-[12px] tabular-nums text-fg-faint">
-            {abertas === 0 ? "tudo em dia" : `${abertas} ${abertas === 1 ? "aberta" : "abertas"}`}
+            {abertas === 0 ? tx("tudo em dia") : `${abertas} ${tx(abertas === 1 ? "aberta" : "abertas")}`}
           </span>
           {dono && (
             <Link
@@ -245,9 +245,9 @@ export function ListaConversas({ dados, aviso, className }: { dados: DadosCaixa;
           aoMudar={mudarVista}
           className="max-[860px]:[&>button]:h-9"
           opcoes={[
-            { valor: "esperando" as const, rotulo: "Esperando", num: fila.contagens.esperando },
-            ...(dono ? [{ valor: "ia" as const, rotulo: "Com a IA", num: fila.contagens.ia }] : []),
-            { valor: "todas" as const, rotulo: "Todas" },
+            { valor: "esperando" as const, rotulo: tx("Esperando"), num: fila.contagens.esperando },
+            ...(dono ? [{ valor: "ia" as const, rotulo: tx("Com a IA"), num: fila.contagens.ia }] : []),
+            { valor: "todas" as const, rotulo: tx("Todas") },
           ]}
         />
         <label className="flex h-[34px] items-center gap-2 rounded-control border border-line-2 bg-surface px-2.5 text-fg-faint transition-colors focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--color-accent-soft)] max-[860px]:h-10">

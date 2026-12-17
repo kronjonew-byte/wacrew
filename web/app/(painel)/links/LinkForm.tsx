@@ -54,7 +54,7 @@ export function LinkForm({
           <>
             {(form.slug || form.repoPath || form.github || form.cliente || form.notas) && (
               <Button variant="ghost" size="sm" className="-ml-2.5" onClick={aoLimpar}>
-                {editando ? tx("Cancelar") : "Limpar"}
+                {editando ? tx("Cancelar") : tx("Limpar")}
               </Button>
             )}
             <Button type="submit" size="sm" className="ml-auto" variant={pronto ? "primary" : "subtle"} disabled={!pronto} loading={salvando}>
@@ -63,9 +63,10 @@ export function LinkForm({
         }
       >
         <p className="text-[12.5px] leading-relaxed text-fg-faint">
-          Liga um repositório a um grupo ou DM. Grava o índice aqui e, no repositório, o{" "}
-          <code className="font-mono text-[12px] text-fg-dim">.claude/whatsapp.json</code> e uma linha no{" "}
-          <code className="font-mono text-[12px] text-fg-dim">CLAUDE.md</code>, para o Claude já saber o link ao abrir o projeto.
+          {tx("Liga um repositório a um grupo ou DM. Grava o índice aqui e, no repositório, o")}{" "}
+          <code className="font-mono text-[12px] text-fg-dim">.claude/whatsapp.json</code> {tx("e uma linha no")}{" "}
+          <code className="font-mono text-[12px] text-fg-dim">CLAUDE.md</code>
+          {tx(", para o Claude já saber o link ao abrir o projeto.")}
         </p>
         <div className="mt-4 flex flex-col gap-4">
           <Field label={tx("Conversa")} htmlFor="link-conversa">
@@ -79,7 +80,7 @@ export function LinkForm({
               ))}
             </Select>
           </Field>
-          <Field label={tx("Caminho do repositório")} htmlFor="link-repo" hint="Caminho absoluto, como /Users/voce/projetos/cliente-x.">
+          <Field label={tx("Caminho do repositório")} htmlFor="link-repo" hint={tx("Caminho absoluto, como /Users/voce/projetos/cliente-x.")}>
             <Input
               id="link-repo"
               value={form.repoPath}
@@ -89,7 +90,7 @@ export function LinkForm({
               className="font-mono"
             />
           </Field>
-          <Field label={tx("Repositório no GitHub")} htmlFor="link-github" hint="owner/repo, onde o agente de triagem abre as issues.">
+          <Field label={tx("Repositório no GitHub")} htmlFor="link-github" hint={tx("owner/repo, onde o agente de triagem abre as issues.")}>
             <Input
               id="link-github"
               value={form.github}
@@ -108,7 +109,7 @@ export function LinkForm({
               rotulo={tx("Tipo do link")}
               valor={form.tipo}
               aoMudar={(tipo) => aoMudar({ ...form, tipo })}
-              opcoes={TIPOS.map((t) => ({ valor: t, rotulo: ROTULO_TIPO[t] }))}
+              opcoes={TIPOS.map((t) => ({ valor: t, rotulo: tx(ROTULO_TIPO[t]) }))}
             />
           </div>
           <Field label={tx("Notas")} htmlFor="link-notas" error={erro ?? undefined}>

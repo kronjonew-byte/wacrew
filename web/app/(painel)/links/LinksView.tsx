@@ -61,7 +61,7 @@ export function LinksView() {
   async function salvar() {
     if (salvando) return;
     if (!form.slug || !form.repoPath.trim()) {
-      setErroForm("Escolha uma conversa e informe o caminho do repositório.");
+      setErroForm(tx("Escolha uma conversa e informe o caminho do repositório."));
       return;
     }
     setSalvando(true);
@@ -105,9 +105,9 @@ export function LinksView() {
 
   const subtitulo = dados
     ? links.length === 0
-      ? "Nenhum link ainda"
-      : `${links.length} ${links.length === 1 ? "link" : "links"} · ${comAgente} com agente de triagem`
-    : "Repositórios ligados a conversas";
+      ? tx("Nenhum link ainda")
+      : `${links.length} ${tx(links.length === 1 ? "link" : "links")} · ${comAgente} ${tx("com agente de triagem")}`
+    : tx("Repositórios ligados a conversas");
 
   return (
     <>
@@ -147,8 +147,8 @@ export function LinksView() {
               rodape={
                 links.length > 0 ? (
                   <span>
-                    Agente de triagem: <b className="font-medium text-fg-dim">Abre issue</b> e espera o seu ok;{" "}
-                    <b className="font-medium text-fg-dim">Issue e PR</b> já marca para o executor abrir o PR. Precisa do GitHub.
+                    {tx("Agente de triagem:")} <b className="font-medium text-fg-dim">{tx("Abre issue")}</b> {tx("e espera o seu ok;")}{" "}
+                    <b className="font-medium text-fg-dim">{tx("Issue e PR")}</b> {tx("já marca para o executor abrir o PR. Precisa do GitHub.")}
                   </span>
                 ) : undefined
               }
@@ -158,7 +158,7 @@ export function LinksView() {
               ) : links.length === 0 ? (
                 <EmptyState
                   title={tx("Nenhum link ainda")}
-                  description="Escolha uma conversa e o repositório do cliente no formulário ao lado."
+                  description={tx("Escolha uma conversa e o repositório do cliente no formulário ao lado.")}
                 />
               ) : (
                 <ul className="border-t border-line">

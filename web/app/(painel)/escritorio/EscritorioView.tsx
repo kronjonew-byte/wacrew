@@ -1597,7 +1597,7 @@ export function EscritorioView({
                   title={tx("Aviso sonoro quando um cliente entrar em espera")}
                 >
                   <span aria-hidden="true">{somAtivo ? '🔔' : '🔕'}</span>
-                  <span className="hidden xl:inline">{somAtivo ? 'Som' : 'Mudo'}</span>
+                  <span className="hidden xl:inline">{somAtivo ? tx("Som") : tx("Mudo")}</span>
                 </button>
               </div>
 
@@ -1678,7 +1678,7 @@ export function EscritorioView({
                 <div className="flex items-center justify-between border-b border-line bg-surface-2 px-3 py-2.5">
                   <div>
                     <span className="text-[11px] font-bold tracking-wider uppercase text-fg">
-                      🪑 Nas Mesas ({clientesVisiveis.length}/{TOTAL_MESAS_ESCRITORIO})
+                      🪑 {tx("Nas Mesas")} ({clientesVisiveis.length}/{TOTAL_MESAS_ESCRITORIO})
                     </span>
                     <div className="text-[11px] font-medium tabular-nums text-fg-dim">
                       {contadores.mesasVazias} {tx("baias vazias no escritório")} </div>
