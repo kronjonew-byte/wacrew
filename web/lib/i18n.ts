@@ -485,6 +485,12 @@ export function translatePhrase(locale: Locale, ptText: string): string {
   m = /^(\d+)\s+na fila$/i.exec(trimmed);
   if (m) return locale === "id" ? `${m[1]} dalam antrean` : `${m[1]} in queue`;
   if (trimmed === "fila vazia") return locale === "id" ? "antrean kosong" : "queue empty";
+  if (trimmed === "nada na fila") return locale === "id" ? "tidak ada di antrean" : "nothing in queue";
+  if (trimmed === "fila indisponível") return locale === "id" ? "antrean tidak tersedia" : "queue unavailable";
+  m = /^(\d+)\s+entregando agora$/i.exec(trimmed);
+  if (m) return locale === "id" ? `${m[1]} mengirim sekarang` : `${m[1]} sending now`;
+  m = /^próxima às (.+)$/i.exec(trimmed);
+  if (m) return locale === "id" ? `berikutnya pukul ${m[1]}` : `next at ${m[1]}`;
 
   // Signals & contracts
   m = /^renova em (\d+) dias?$/i.exec(trimmed);

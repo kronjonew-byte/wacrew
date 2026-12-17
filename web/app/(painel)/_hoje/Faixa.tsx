@@ -125,12 +125,12 @@ export function Faixa({ d }: { d: DadosHoje }) {
         rotulo={
           <>
             <Icone nome="package" className="text-fg-faint" />
-            <Tx>{"Entregas em"}</Tx> {entregas.nomeMes}
+            <Tx>{"Entregas em"}</Tx> <Tx>{entregas.nomeMes}</Tx>
           </>
         }
       >
         {entregas.atual}
-        <Apoio>{textoEntregasAnteriores(entregas.anterior, entregas.nomeMesAnterior)}</Apoio>
+        <Apoio><Tx>{textoEntregasAnteriores(entregas.anterior, entregas.nomeMesAnterior)}</Tx></Apoio>
       </Celula>
     </section>
   );
