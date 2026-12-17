@@ -27,7 +27,7 @@ export function ContextoCard({ dados, onEtiquetas }: { dados: PainelCliente; onE
         <Avatar nome={dados.nome} tipo={dados.tipo} fotoUrl={dados.avatarPath ? rotas.midia(dados.avatarPath) : null} tamanho="md" />
         <div className="min-w-0">
           <b className="block truncate text-[15px] font-semibold leading-snug text-fg">{dados.nome}</b>
-          <small className="block text-[12.5px] text-fg-faint">{dados.desde ?? (dados.tipo === "dm" ? tx("conversa direta") : "grupo")}</small>
+          <small className="block text-[12.5px] text-fg-faint">{dados.desde ? tx(dados.desde) : (dados.tipo === "dm" ? tx("conversa direta") : tx("grupo"))}</small>
         </div>
       </div>
       {dono && (
@@ -45,8 +45,8 @@ export function ContextoCard({ dados, onEtiquetas }: { dados: PainelCliente; onE
             {etiquetas.length === 0 ? tx("Etiqueta") : <span className="sr-only">{tx("Editar etiquetas")}</span>}
           </button>
           {dono.sinais.map((s) => (
-            <span key={s.id} title={s.explicacao}>
-              <Badge variant={VARIANTE[s.tom]}>{s.texto}</Badge>
+            <span key={s.id} title={tx(s.explicacao)}>
+              <Badge variant={VARIANTE[s.tom]}>{tx(s.texto)}</Badge>
             </span>
           ))}
           {editando && (

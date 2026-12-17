@@ -267,7 +267,7 @@ export function Composer({
             className="max-[860px]:h-10"
           >
             {!sending && <Icone nome="send" tamanho={15} />}
-            {sending ? "Enviando…" : "Enviar"}
+            {sending ? tx("Enviando…") : tx("Enviar")}
           </Button>
         </div>
       </div>

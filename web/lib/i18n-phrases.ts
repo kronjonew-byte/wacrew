@@ -992,4 +992,9 @@ export const PHRASES: Record<string, { id: string; en: string }> = {
   "Fechar barra de ações rápidas (Esc)": { id: "Tutup bilah aksi cepat (Esc)", en: "Close quick action bar (Esc)" },
   "Fechar barra rápida (Esc)": { id: "Tutup bilah cepat (Esc)", en: "Close quick bar (Esc)" },
   "Centralizar câmera no seu personagem": { id: "Pusatkan kamera ke karakter Anda", en: "Center camera on your character" },
+  "Enviar": { id: "Kirim", en: "Send" },
+  "Enviando…": { id: "Mengirim…", en: "Sending…" },
+  "Plano": { id: "Paket", en: "Plan" },
+  "Renova": { id: "Diperpanjang", en: "Renews" },
+  "Envio da IA": { id: "Pengiriman AI", en: "AI delivery" },
 };

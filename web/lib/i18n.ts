@@ -459,6 +459,9 @@ export function translatePhrase(locale: Locale, ptText: string): string {
   m = /^(\d+) em (.+)$/i.exec(trimmed);
   if (m) return locale === "id" ? `${m[1]} di ${translateMonth(locale, m[2])}` : `${m[1]} in ${translateMonth(locale, m[2])}`;
 
+  m = /^conversa desde ([a-zç]+)\s+(\d{4})$/i.exec(trimmed);
+  if (m) return locale === "id" ? `percakapan sejak ${translateMonth(locale, m[1])} ${m[2]}` : `chat since ${translateMonth(locale, m[1])} ${m[2]}`;
+
   m = /^(\d+)\s+dias?$/i.exec(trimmed);
   if (m) return locale === "id" ? `${m[1]} hari` : `${m[1]} ${m[1] === "1" ? "day" : "days"}`;
 

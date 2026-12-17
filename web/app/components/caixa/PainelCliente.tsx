@@ -201,18 +201,18 @@ export function PainelCliente({
           <Pares
             itens={[
               {
-                rotulo: "Situação",
+                rotulo: tx("Situação"),
                 valor: (
                   <span className="inline-flex items-center gap-1.5">
                     <span className={cn("h-2 w-2 rounded-full", PONTO[dono.resumo.estado.tom])} aria-hidden />
-                    {dono.resumo.estado.rotulo}
+                    {tx(dono.resumo.estado.rotulo)}
                   </span>
                 ),
               },
               ...(dono.resumo.valor
                 ? [
                     {
-                      rotulo: "Plano",
+                      rotulo: tx("Plano"),
                       valor: (() => {
                         const [periodo, preco] = (dono.resumo.valor as string).split(" · ");
                         return (
@@ -224,10 +224,10 @@ export function PainelCliente({
                     },
                   ]
                 : []),
-              ...(dono.resumo.inicio ? [{ rotulo: "Início", valor: dono.resumo.inicio }] : []),
-              ...(dono.resumo.renova ? [{ rotulo: "Renova", valor: dono.resumo.renova }] : []),
+              ...(dono.resumo.inicio ? [{ rotulo: tx("Início"), valor: dono.resumo.inicio }] : []),
+              ...(dono.resumo.renova ? [{ rotulo: tx("Renova"), valor: dono.resumo.renova }] : []),
               {
-                rotulo: "Entregas",
+                rotulo: tx("Entregas"),
                 valor: (
                   <>
                     <span className="font-mono tabular-nums">{dono.entregas.d30}</span> {tx("em 30 dias,")}{" "}
@@ -298,7 +298,7 @@ export function PainelCliente({
             className="mt-4"
             itens={[
               {
-                rotulo: "Equipe",
+                rotulo: tx("Equipe"),
                 valor:
                   dono.equipe.length > 0 ? (
                     <span className="flex flex-col gap-1.5">
@@ -317,7 +317,7 @@ export function PainelCliente({
                     </span>
                   ),
               },
-              { rotulo: "Envio da IA", valor: dono.autonomo ? "autônomo" : "com confirmação" },
+              { rotulo: tx("Envio da IA"), valor: tx(dono.autonomo ? "autônomo" : "com confirmação") },
             ]}
           />
         )}
