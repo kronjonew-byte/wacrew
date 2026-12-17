@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { type RefObject, useEffect, useRef } from "react";
-import { LanguageSwitcher, useI18n } from "./I18nProvider";
+import { LanguageSwitcher, useI18n, useTx } from "./I18nProvider";
 import { usePromptInstalacao } from "./InstallButton";
 import { useTema } from "./ThemeToggle";
 
@@ -38,6 +38,7 @@ export function MenuConta({
   const { escuro, alternar } = useTema();
   const { podeInstalar, instalar } = usePromptInstalacao();
   const { t } = useI18n();
+  const tx = useTx();
 
   useEffect(() => {
     if (!aberto) return;
@@ -82,7 +83,7 @@ export function MenuConta({
       className={`pop-in absolute z-50 w-60 rounded-[12px] border border-line bg-surface p-1.5 [box-shadow:var(--float)] ${posicao}`}
     >
       <div className="px-3 pb-2 pt-1.5 text-[12.5px] text-fg-faint">
-        {t.menu.signedInAs} <span className="font-medium text-fg">{usuario}</span>
+        {t.menu.signedInAs} <span className="font-medium text-fg">{usuario === "você" ? tx("você") : usuario}</span>
       </div>
       <button
         type="button"
