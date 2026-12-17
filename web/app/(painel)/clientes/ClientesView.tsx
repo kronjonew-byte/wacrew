@@ -134,13 +134,13 @@ export function ClientesView({ linhas, kanban, agoraMs }: { linhas: ClienteLinha
   const total = doContexto.length;
   const subtitulo =
     contexto === "trabalho"
-      ? `${total} ${total === 1 ? "cliente" : "clientes"}`
-      : `${total} ${total === 1 ? "conversa" : "conversas"}, pessoais incluídas`;
+      ? `${total} ${tx(total === 1 ? "cliente" : "clientes")}`
+      : `${total} ${tx(total === 1 ? "conversa" : "conversas")}, ${tx("pessoais incluídas")}`;
 
   const vazio = comFiltro ? (
     <EmptyState
       title={tx("Nenhum cliente com esses filtros")}
-      description="Tire um filtro ou mude a busca para ver mais gente."
+      description={tx("Tire um filtro ou mude a busca para ver mais gente.")}
       acao={
         <Button variant="subtle" size="sm" onClick={limparFiltros}>
           {tx("Limpar filtros")} </Button>
@@ -149,11 +149,11 @@ export function ClientesView({ linhas, kanban, agoraMs }: { linhas: ClienteLinha
   ) : (
     <EmptyState
       title={contexto === "trabalho" ? tx("Nenhum cliente ainda") : tx("Nenhuma conversa ainda")}
-      description={
+      description={tx(
         contexto === "trabalho"
           ? "Grupos monitorados e conversas com etiqueta de empresa, contrato ou entrega aparecem aqui. As outras ficam em Todas as conversas."
-          : "As conversas aparecem aqui assim que o coletor guardar a primeira mensagem."
-      }
+          : "As conversas aparecem aqui assim que o coletor guardar a primeira mensagem.",
+      )}
     />
   );
 
@@ -177,8 +177,8 @@ export function ClientesView({ linhas, kanban, agoraMs }: { linhas: ClienteLinha
             <Segmentado<Modo>
               rotulo={tx("Exibição")}
               opcoes={[
-                { valor: "tabela", rotulo: "Tabela" },
-                { valor: "quadro", rotulo: "Quadro" },
+                { valor: "tabela", rotulo: tx("Tabela") },
+                { valor: "quadro", rotulo: tx("Quadro") },
               ]}
               valor={modo}
               aoMudar={trocarModo}

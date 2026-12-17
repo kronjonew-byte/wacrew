@@ -182,13 +182,14 @@ function Cabecalho({
   direita?: boolean;
   className?: string;
 }) {
+  const tx = useTx();
   const ativa = chave !== undefined && ordem.chave === chave;
   // "Esperando" é a ordem do servidor: não tem sentido crescente.
   const sentido = ativa && chave !== "espera" ? (ordem.desc ? "descending" : "ascending") : undefined;
   const conteudo = (
     <span className="inline-flex items-center gap-1.5">
       <span className="text-fg-faint">{icone}</span>
-      <span>{rotulo}</span>
+      <span>{tx(rotulo)}</span>
       {ativa && (
         <span aria-hidden className="text-[10px] text-accent">
           {chave === "espera" ? "●" : ordem.desc ? "▼" : "▲"}
@@ -202,7 +203,7 @@ function Cabecalho({
         <button
           type="button"
           onClick={() => aoOrdenar(chave)}
-          title={`Ordenar por ${(descricao ?? rotulo).toLowerCase()}`}
+          title={`${tx("Ordenar por")} ${tx(descricao ?? rotulo).toLowerCase()}`}
           className={cn("rounded-[4px] hover:text-fg focus-visible:outline-2 focus-visible:outline-accent", ativa && "text-fg")}
         >
           {conteudo}

@@ -75,9 +75,9 @@ export function EquipeView() {
   const ativas = usuarios.filter((u) => u.ativo).length;
   const subtitulo = dados
     ? usuarios.length === 0
-      ? "Nenhuma conta ainda"
-      : `${usuarios.length} ${usuarios.length === 1 ? "conta" : "contas"} · ${ativas} ${ativas === 1 ? "ativa" : "ativas"}`
-    : "Quem atende pelo seu WhatsApp";
+      ? tx("Nenhuma conta ainda")
+      : `${usuarios.length} ${tx(usuarios.length === 1 ? "conta" : "contas")} · ${ativas} ${tx(ativas === 1 ? "ativa" : "ativas")}`
+    : tx("Quem atende pelo seu WhatsApp");
 
   return (
     <>

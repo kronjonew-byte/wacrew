@@ -178,7 +178,7 @@ export function DashboardView({
                   onClick={() => setTodosSinais((t) => !t)}
                   className={cn("ml-auto shrink-0 rounded-[4px] font-medium text-accent hover:underline", FOCO)}
                 >
-                  {todosSinais ? tx("Mostrar menos") : `Ver todos os ${listaSinais.length}`}
+                  {todosSinais ? tx("Mostrar menos") : `${tx("Ver todos os")} ${listaSinais.length}`}
                 </button>
               )}
             </>
@@ -203,10 +203,10 @@ export function DashboardView({
                       <span className="flex items-center gap-2">
                         <b className="min-w-0 truncate font-medium group-hover:text-accent">{s.nome}</b>
                         <Badge variant={VARIANTE_TOM[s.tom]} className="ml-auto shrink-0">
-                          {s.texto}
+                          {tx(s.texto)}
                         </Badge>
                       </span>
-                      <small className="mt-0.5 block text-[12.5px] text-fg-faint">{s.explicacao}</small>
+                      <small className="mt-0.5 block text-[12.5px] text-fg-faint">{tx(s.explicacao)}</small>
                     </span>
                   </Link>
                   <span className="flex shrink-0 items-center gap-0.5">
@@ -240,11 +240,11 @@ export function DashboardView({
         <Pares
           className="[&_dd]:font-mono [&_dd]:tabular-nums"
           itens={[
-            { rotulo: "Clientes", valor: numero.format(dados.totais.clientes) },
-            { rotulo: "Contratos ativos", valor: numero.format(dados.totais.ativos) },
-            { rotulo: "Encerrados", valor: numero.format(dados.totais.encerrados) },
-            { rotulo: "Entregas", valor: numero.format(dados.totais.features30d) },
-            { rotulo: "Com sinal", valor: numero.format(dados.totais.comSinal) },
+            { rotulo: tx("Clientes"), valor: numero.format(dados.totais.clientes) },
+            { rotulo: tx("Contratos ativos"), valor: numero.format(dados.totais.ativos) },
+            { rotulo: tx("Encerrados"), valor: numero.format(dados.totais.encerrados) },
+            { rotulo: tx("Entregas"), valor: numero.format(dados.totais.features30d) },
+            { rotulo: tx("Com sinal"), valor: numero.format(dados.totais.comSinal) },
           ]}
         />
       </Card>
@@ -281,7 +281,7 @@ export function DashboardView({
                           ativa ? "text-fg" : "text-fg-dim hover:text-fg",
                         )}
                       >
-                        {c.rotulo}
+                        {tx(c.rotulo)}
                         {ativa && <span aria-hidden>{ordem === "asc" ? "▲" : "▼"}</span>}
                       </button>
                     </th>
@@ -307,7 +307,7 @@ export function DashboardView({
                     <td className="h-12 whitespace-nowrap border-b border-line px-3.5 text-fg-dim group-last/linha:border-b-0">
                       <span className="inline-flex items-center gap-1.5">
                         <span aria-hidden className={cn("h-2 w-2 rounded-full", COR_ESTADO[l.contrato.estado])} />
-                        {ROTULO_ESTADO[l.contrato.estado]}
+                        {tx(ROTULO_ESTADO[l.contrato.estado])}
                       </span>
                       {l.contrato.fim && <span className="font-mono text-[12px] text-fg-faint"> {tx("· até")} {dataCurta(l.contrato.fim)}</span>}
                     </td>

@@ -76,8 +76,9 @@ export function BarraClientes({
 }) {
   const tx = useTx();
   const mudar = (p: Partial<FiltrosExtras>) => aoMudarFiltros({ ...filtros, ...p });
-  const contrato = filtros.contrato ? CONTRATOS.find((c) => c.valor === filtros.contrato)?.rotulo ?? filtros.contrato : null;
-  const rotuloOrdem = ORDENS.find((o) => o.chave === ordem.chave)?.rotulo ?? "Ordem";
+  const contratoRaw = filtros.contrato ? CONTRATOS.find((c) => c.valor === filtros.contrato)?.rotulo ?? filtros.contrato : null;
+  const contrato = contratoRaw ? tx(contratoRaw) : null;
+  const rotuloOrdem = tx(ORDENS.find((o) => o.chave === ordem.chave)?.rotulo ?? "Ordem");
   const telaLarga = typeof window !== "undefined" && window.matchMedia("(min-width: 1600px)").matches;
 
   return (
@@ -99,7 +100,7 @@ export function BarraClientes({
             <ItemMenu
               tipo="radio"
               marcado={contexto === "trabalho"}
-              dica="Grupos e conversas com empresa, contrato ou entrega"
+              dica={tx("Grupos e conversas com empresa, contrato ou entrega")}
               aoEscolher={() => {
                 aoMudarContexto("trabalho");
                 fechar();
@@ -109,7 +110,7 @@ export function BarraClientes({
             <ItemMenu
               tipo="radio"
               marcado={contexto === "tudo"}
-              dica="Inclui as pessoais e as conversas soltas"
+              dica={tx("Inclui as pessoais e as conversas soltas")}
               aoEscolher={() => {
                 aoMudarContexto("tudo");
                 fechar();
@@ -124,9 +125,9 @@ export function BarraClientes({
         rotulo={tx("Recorte")}
         className="max-[860px]:order-2 max-[860px]:my-1"
         opcoes={[
-          { valor: "todos", rotulo: "Todos", num: contagem.todos },
-          { valor: "esperando", rotulo: "Esperando", num: contagem.esperando },
-          { valor: "grupos", rotulo: "Grupos", num: contagem.grupos },
+          { valor: "todos", rotulo: tx("Todos"), num: contagem.todos },
+          { valor: "esperando", rotulo: tx("Esperando"), num: contagem.esperando },
+          { valor: "grupos", rotulo: tx("Grupos"), num: contagem.grupos },
           { valor: "dms", rotulo: "DMs", num: contagem.dms },
         ]}
         valor={filtros.segmento}
@@ -198,7 +199,9 @@ export function BarraClientes({
         {(fechar) => (
           <>
             <SecaoMenu>{tx("Contrato")}</SecaoMenu>
-            {CONTRATOS.map((c) => (
+            {CONTRATOS.map((c) => {
+              const r = tx(c.rotulo);
+              return (
               <ItemMenu
                 key={c.valor}
                 tipo="radio"
@@ -208,9 +211,10 @@ export function BarraClientes({
                   fechar();
                 }}
               >
-                {c.rotulo.charAt(0).toUpperCase() + c.rotulo.slice(1)}
+                {r.charAt(0).toUpperCase() + r.slice(1)}
               </ItemMenu>
-            ))}
+              );
+            })}
             {etiquetas.length > 0 && (
               <>
                 <DivisorMenu />
@@ -252,7 +256,7 @@ export function BarraClientes({
         <button
           type="button"
           aria-pressed={metricasAbertas}
-          title={metricasAbertas ? "Esconder o resumo de atividade" : tx("Mostrar o resumo de atividade (quem mais e quem menos conversa)")}
+          title={metricasAbertas ? tx("Esconder o resumo de atividade") : tx("Mostrar o resumo de atividade (quem mais e quem menos conversa)")}
           onClick={aoAlternarMetricas}
           className={cn(BOTAO_FANTASMA, "px-2 max-[860px]:w-10 max-[860px]:justify-center", metricasAbertas && "bg-elevated text-fg")}
         >
@@ -262,7 +266,7 @@ export function BarraClientes({
 
         <MenuSuspenso
           rotulo={tx("Ordenar clientes")}
-          dica={`Ordem: ${rotuloOrdem}`}
+          dica={`${tx("Ordem")}: ${rotuloOrdem}`}
           alinhar="direita"
           classeGatilho={BOTAO_FANTASMA}
           conteudoGatilho={
@@ -279,13 +283,13 @@ export function BarraClientes({
                   key={o.chave}
                   tipo="radio"
                   marcado={ordem.chave === o.chave}
-                  dica={o.dica}
+                  dica={o.dica ? tx(o.dica) : undefined}
                   aoEscolher={() => {
                     aoOrdenar({ chave: o.chave, desc: o.chave !== "nome" });
                     fechar();
                   }}
                 >
-                  {o.rotulo}
+                  {tx(o.rotulo)}
                 </ItemMenu>
               ))}
               {ordem.chave !== "espera" && (
@@ -300,7 +304,7 @@ export function BarraClientes({
                       fechar();
                     }}
                   >
-                    {ordem.chave === "nome" ? "De Z a A" : "Maior primeiro"}
+                    {tx(ordem.chave === "nome" ? "De Z a A" : "Maior primeiro")}
                   </ItemMenu>
                   <ItemMenu
                     tipo="radio"
@@ -310,7 +314,7 @@ export function BarraClientes({
                       fechar();
                     }}
                   >
-                    {ordem.chave === "nome" ? "De A a Z" : "Menor primeiro"}
+                    {tx(ordem.chave === "nome" ? "De A a Z" : "Menor primeiro")}
                   </ItemMenu>
                 </>
               )}
@@ -321,7 +325,7 @@ export function BarraClientes({
         {mostrarColunas && (
           <MenuSuspenso
             rotulo={tx("Colunas da tabela")}
-            dica="Escolher as colunas da tabela"
+            dica={tx("Escolher as colunas da tabela")}
             alinhar="direita"
             classeGatilho={BOTAO_FANTASMA}
             conteudoGatilho={
@@ -335,7 +339,7 @@ export function BarraClientes({
               <>
                 {COLUNAS.map((c) => (
                   <ItemMenu key={c.id} tipo="caixa" marcado={colunaVisivel(c, escolha, telaLarga)} aoEscolher={() => aoAlternarColuna(c.id)}>
-                    {c.rotulo}
+                    {tx(c.rotulo)}
                   </ItemMenu>
                 ))}
                 {escolha && (
