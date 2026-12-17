@@ -264,7 +264,7 @@ export function NovaConversa({ modo }: { modo: Modo }) {
                             {analise.aviso && <span className="mt-1 block text-warn">{analise.aviso}</span>}
                           </>
                         ) : (
-                          "Só dígitos, com o código do país. Ex.: 5511999999999."
+                          tx("Só dígitos, com o código do país. Ex.: 5511999999999.")
                         )
                       }
                     >
@@ -419,7 +419,7 @@ function ListaGrupos({
   if (erro) return <p className="mt-4 text-[13px] text-danger">{tx("Não deu para carregar os grupos.")} {erro}</p>;
   if (!grupos) return <p className="mt-4 text-[13px] text-fg-faint">{tx("Carregando os grupos…")}</p>;
   if (grupos.length === 0) {
-    return <EmptyState title={tx("Nenhum grupo ainda")} description="Conecte o WhatsApp em Configurações. Os grupos aparecem aqui sozinhos." />;
+    return <EmptyState title={tx("Nenhum grupo ainda")} description={tx("Conecte o WhatsApp em Configurações. Os grupos aparecem aqui sozinhos.")} />;
   }
   if (filtrados.length === 0) return <p className="py-8 text-center text-[13px] text-fg-faint">{tx("Nenhum grupo com esse nome.")}</p>;
   return (
@@ -470,7 +470,7 @@ function ListaContatos({
     return (
       <EmptyState
         title={contatos.length === 0 ? tx("Nenhum contato ainda") : tx("Ninguém com esse nome ou número")}
-        description="Para falar com quem ainda não trocou mensagem com você, digite o número."
+        description={tx("Para falar com quem ainda não trocou mensagem com você, digite o número.")}
         acao={
           <Button size="sm" variant="subtle" onClick={aoDigitar}>
             {tx("Digitar número")} </Button>

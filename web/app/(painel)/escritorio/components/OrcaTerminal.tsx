@@ -234,7 +234,7 @@ export function OrcaTerminal({
           >
             {rotuloStatus}
           </span>
-          <span className="shrink-0 font-mono text-[9px]" title="Conexão do stream da tela">
+          <span className="shrink-0 font-mono text-[9px]" title={tx("Conexão do stream da tela")}>
             {bolinha} {rotuloConexao}
           </span>
         </div>

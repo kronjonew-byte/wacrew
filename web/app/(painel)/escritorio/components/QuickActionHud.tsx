@@ -108,7 +108,7 @@ export function QuickActionHud({
               ? `${isCritico ? tx("Crítico") : tx("Sem resposta")} (${cliente.waitingLabel ?? 'pendente'})`
               : dmsPendentes > 0
                 ? `${dmsPendentes} DM sem resposta`
-                : 'Em dia'}
+                : tx("Em dia")}
           </span>
         </div>
       </div>
@@ -135,7 +135,7 @@ export function QuickActionHud({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Abrir app em produção (${linkProd})`}
-            title="Abrir site/app em produção"
+            title={tx("Abrir site/app em produção")}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-2.5 text-[11px] font-semibold text-cyan-300 transition-colors hover:bg-cyan-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 active:scale-[0.98] sm:text-xs"
           >
             <span aria-hidden="true">🌐</span>
@@ -150,7 +150,7 @@ export function QuickActionHud({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Abrir repositório GitHub de ${cliente.nome}`}
-            title="Abrir repositório no GitHub"
+            title={tx("Abrir repositório no GitHub")}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 text-[11px] font-medium text-white/85 transition-colors hover:bg-white/12 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 active:scale-[0.98] sm:text-xs"
           >
             <span aria-hidden="true">📦</span>
@@ -175,7 +175,7 @@ export function QuickActionHud({
           type="button"
           onClick={onWalkTo}
           aria-label={`Caminhar até a mesa de ${cliente.nome}`}
-          title="Caminhar até a mesa do cliente"
+          title={tx("Caminhar até a mesa do cliente")}
           className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 text-[11px] font-medium text-white/85 transition-colors hover:bg-white/12 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 active:scale-[0.98] sm:text-xs"
         >
           <span aria-hidden="true">🚶</span>
@@ -188,7 +188,7 @@ export function QuickActionHud({
             type="button"
             onClick={onOpenOrca}
             aria-label={`Abrir agente Orca de ${cliente.nome}`}
-            title="Abrir chat e terminal do Agente Orca deste projeto"
+            title={tx("Abrir chat e terminal do Agente Orca deste projeto")}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-500/50 bg-emerald-500/20 px-2.5 text-[11px] font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 active:scale-[0.98] sm:text-xs"
           >
             <span aria-hidden="true">🐋</span>
@@ -201,7 +201,7 @@ export function QuickActionHud({
           type="button"
           onClick={onOpenDrawer}
           aria-label={`Abrir ficha lateral de ${cliente.nome}`}
-          title="Abrir ficha e conversas completas na lateral"
+          title={tx("Abrir ficha e conversas completas na lateral")}
           className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-blue-500/45 bg-blue-500/20 px-2.5 text-[11px] font-semibold text-blue-200 transition-colors hover:bg-blue-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 active:scale-[0.98] sm:text-xs"
         >
           <span aria-hidden="true">📖</span>
@@ -212,8 +212,8 @@ export function QuickActionHud({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Fechar barra de ações rápidas (Esc)"
-          title="Fechar barra rápida (Esc)"
+          aria-label={tx("Fechar barra de ações rápidas (Esc)")}
+          title={tx("Fechar barra rápida (Esc)")}
           className="ml-0.5 flex h-8 w-8 items-center justify-center rounded-lg text-white/55 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
         >
           ✕

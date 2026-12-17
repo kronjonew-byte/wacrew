@@ -818,8 +818,8 @@ export function PainelClienteEscritorio({
                 </p>
                 <p className="mt-1 text-[11px] text-fg-dim">
                   {orcaAvailable
-                    ? 'Escolha o worktree do Orca que corresponde a este projeto para conversar com o agente daqui.'
-                    : 'O Orca Desktop local não está acessível neste momento.'}
+                    ? tx("Escolha o worktree do Orca que corresponde a este projeto para conversar com o agente daqui.")
+                    : tx("O Orca Desktop local não está acessível neste momento.")}
                 </p>
                 {orcaAvailable && orcaWorktrees.length > 0 && (
                   <form
@@ -832,7 +832,7 @@ export function PainelClienteEscritorio({
                     <select
                       value={pastaParaVincular}
                       onChange={(e) => setPastaParaVincular(e.target.value)}
-                      aria-label="Worktree do Orca para vincular"
+                      aria-label={tx("Worktree do Orca para vincular")}
                       className="h-8 min-w-0 flex-1 rounded border border-line bg-surface px-2 text-left text-[11px] text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <option value="">{tx("Escolher worktree…")}</option>
@@ -1084,7 +1084,7 @@ export function PainelClienteEscritorio({
                   <span className="text-[10.5px] font-medium text-fg-dim">
                     {terminalHandleAtivo
                       ? `Terminal: ${terminalHandleAtivo.slice(0, 13)}…`
-                      : 'Abre novo terminal Claude no Orca'}
+                      : tx("Abre novo terminal Claude no Orca")}
                   </span>
                   <button
                     type="submit"
@@ -1134,7 +1134,7 @@ export function PainelClienteEscritorio({
                   type="text"
                   value={novoContatoPapel}
                   onChange={(e) => setNovoContatoPapel(e.target.value)}
-                  placeholder="Papel (ex: Cliente)"
+                  placeholder={tx("Papel (ex: Cliente)")}
                   className="rounded border border-line bg-elevated px-2 py-1 text-[11px] text-fg placeholder:text-fg-faint focus:outline-none"
                 />
               </div>
@@ -1396,7 +1396,7 @@ export function PainelClienteEscritorio({
                 onClick={handleSalvarNota}
                 className="rounded bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-ink hover:opacity-90 disabled:opacity-50"
               >
-                {salvandoNota ? tx("Salvando…") : 'Salvar'}
+                {salvandoNota ? tx("Salvando…") : tx("Salvar")}
               </button>
             )}
           </div>
@@ -1463,7 +1463,7 @@ export function PainelClienteEscritorio({
                               );
                               setAbaAtiva('orca');
                             }}
-                            title="Encaminhar esta mensagem do cliente para o Agente no Orca"
+                            title={tx("Encaminhar esta mensagem do cliente para o Agente no Orca")}
                             className="rounded border border-ok/40 bg-ok-bg px-1.5 py-0.5 text-[9.5px] font-bold text-ok hover:opacity-90"
                           >
                             🐋 Mandar pro Agente

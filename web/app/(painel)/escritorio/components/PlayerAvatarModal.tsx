@@ -82,7 +82,7 @@ export function PlayerAvatarModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar janela de personalização (Esc)"
+            aria-label={tx("Fechar janela de personalização (Esc)")}
             title={tx("Fechar (Esc)")}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
           >
@@ -120,7 +120,7 @@ export function PlayerAvatarModal({
         {/* Grade de Seleção de Paletas */}
         <div
           role="group"
-          aria-label="Paletas de personagem disponíveis"
+          aria-label={tx("Paletas de personagem disponíveis")}
           className="grid grid-cols-6 gap-2"
         >
           {Array.from({ length: PALETTE_COUNT }).map((_, idx) => {

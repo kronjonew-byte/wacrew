@@ -78,7 +78,7 @@ export function TranscricaoCard({ aoResumir }: { aoResumir: AoResumir }) {
               ))}
             </Select>
           </Field>
-          <Field label={tx("Idioma")} htmlFor="transcricao-idioma" error={idiomaVazio ? "Informe o idioma." : undefined} hint="Código, como pt ou en.">
+          <Field label={tx("Idioma")} htmlFor="transcricao-idioma" error={idiomaVazio ? "Informe o idioma." : undefined} hint={tx("Código, como pt ou en.")}>
             <Input
               id="transcricao-idioma"
               value={campos.language}

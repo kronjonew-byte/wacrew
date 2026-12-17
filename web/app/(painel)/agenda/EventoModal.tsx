@@ -139,7 +139,7 @@ export function EventoModal({ rascunho, agendas, aoFechar, aoSalvar, aoRecarrega
           <Field label={tx("Descrição")} htmlFor="ev-desc">
             <Textarea id="ev-desc" rows={3} value={r.descricao} onChange={(e) => mudar("descricao", e.target.value)} />
           </Field>
-          <Field label={tx("Convidados")} htmlFor="ev-conv" hint="E-mails separados por vírgula. O Google manda convite para eles.">
+          <Field label={tx("Convidados")} htmlFor="ev-conv" hint={tx("E-mails separados por vírgula. O Google manda convite para eles.")}>
             <Input id="ev-conv" value={r.convidados} onChange={(e) => mudar("convidados", e.target.value)} />
           </Field>
           {r.linkMeet ? (
@@ -175,7 +175,7 @@ export function EventoModal({ rascunho, agendas, aoFechar, aoSalvar, aoRecarrega
           </Button>
           {!leitura && (
             <Button type="submit" size="sm" disabled={ocupado || !r.titulo.trim()}>
-              {ocupado ? tx("Salvando…") : "Salvar"}
+              {ocupado ? tx("Salvando…") : tx("Salvar")}
             </Button>
           )}
         </div>

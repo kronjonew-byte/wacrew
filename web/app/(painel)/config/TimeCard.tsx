@@ -81,7 +81,7 @@ export function TimeCard({ aoResumir }: { aoResumir: AoResumir }) {
       ) : !dados ? (
         <Carregando linhas={4} rotulo={tx("Carregando as pessoas…")} />
       ) : dados.length === 0 ? (
-        <EmptyState title={tx("Ninguém ainda")} description="Aparece aqui quem mandar mensagem nos grupos." />
+        <EmptyState title={tx("Ninguém ainda")} description={tx("Aparece aqui quem mandar mensagem nos grupos.")} />
       ) : (
         <>
           <p className="max-w-[72ch] text-[13.5px] leading-relaxed text-fg-dim">

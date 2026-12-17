@@ -627,7 +627,7 @@ function Transcribe({
           {longa && !inteira ? `${transcript.slice(0, TRANSCRICAO_CURTA).trimEnd()}… ` : `${transcript} `}
           {longa && (
             <button type="button" onClick={() => setInteira((v) => !v)} className="text-[12.5px] font-medium text-accent hover:underline">
-              {inteira ? tx("ver menos") : "ver tudo"}
+              {inteira ? tx("ver menos") : tx("ver tudo")}
             </button>
           )}
         </p>

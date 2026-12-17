@@ -186,7 +186,7 @@ export function GroupWorkspace({
           className="max-[860px]:h-10"
         >
           {resolucao !== "salvando" && <Icone nome="check" tamanho={15} />}
-          {resolucao === "feita" ? "Resolvida" : resolucao === "erro" ? "Tente de novo" : "Resolver"}
+          {resolucao === "feita" ? "Resolvida" : resolucao === "erro" ? tx("Tente de novo") : "Resolver"}
         </Button>
       )}
       <IconButton

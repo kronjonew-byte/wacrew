@@ -28,7 +28,7 @@ export function MenuMoverColuna({
       classeGatilho="inline-flex h-6 items-center gap-1 rounded-full border border-line-strong px-2 text-[11px] font-medium text-fg-muted transition-colors hover:border-accent hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
       alinhar="direita"
       largura="w-56"
-      dica="Mover para outra coluna"
+      dica={tx("Mover para outra coluna")}
     >
       {(fechar) => (
         <>

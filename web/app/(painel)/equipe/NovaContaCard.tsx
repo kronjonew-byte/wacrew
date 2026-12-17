@@ -64,7 +64,7 @@ export function NovaContaCard({
         <p className="max-w-[64ch] text-[13.5px] leading-relaxed text-fg-dim">
           {tx("Cada pessoa da equipe tem login e senha próprios e só enxerga as conversas que você liberar, sem notas, contrato nem copiloto. O que ela envia sai como você, passando pelos mesmos bloqueios de texto.")} </p>
         <div className="mt-4 grid grid-cols-2 gap-4 max-[860px]:grid-cols-1">
-          <Field label={tx("Login")} htmlFor="nova-login" hint="De 2 a 32 letras minúsculas, números, ponto, hífen ou _.">
+          <Field label={tx("Login")} htmlFor="nova-login" hint={tx("De 2 a 32 letras minúsculas, números, ponto, hífen ou _.")}>
             <Input
               id="nova-login"
               value={login}
@@ -77,10 +77,10 @@ export function NovaContaCard({
               className="font-mono"
             />
           </Field>
-          <Field label={tx("Nome")} htmlFor="nova-nome" hint="Como aparece nas mensagens que a pessoa enviar.">
+          <Field label={tx("Nome")} htmlFor="nova-nome" hint={tx("Como aparece nas mensagens que a pessoa enviar.")}>
             <Input id="nova-nome" value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Ana Souza" autoComplete="off" required />
           </Field>
-          <Field label={tx("Senha")} htmlFor="nova-senha" hint="Deixe vazio para gerar uma senha forte. Se digitar, use pelo menos 8 caracteres.">
+          <Field label={tx("Senha")} htmlFor="nova-senha" hint={tx("Deixe vazio para gerar uma senha forte. Se digitar, use pelo menos 8 caracteres.")}>
             <Input id="nova-senha" type="password" value={senha} onChange={(e) => setSenha(e.target.value)} autoComplete="new-password" />
           </Field>
         </div>
